@@ -4864,3 +4864,22 @@ footer .social-icons a {
     border-color: #FFD074;
     color: #4A241D;
 }
+
+/* Buttons in the darker gold (2026-12-07, the user's request). The title gold #A07A22 gave 3.9:1 with white text, so the buttons use --gold-on-light (#8F6B14, 4.9:1 with
+   white). The italic title words keep #A07A22. Hover stays the light gold with dark brown text. */
+.soins .flex a,
+.nous_trouver .btn.cta,
+.contact-form button {
+    background-color: var(--gold-on-light);
+    border-color: var(--gold-on-light);
+}
+
+.soins .flex a:hover,
+.soins .flex a:focus-visible,
+.nous_trouver .btn.cta:hover,
+.nous_trouver .btn.cta:focus-visible,
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    background-color: #FFD074;
+    border-color: #FFD074;
+}
