@@ -4841,3 +4841,26 @@ footer .social-icons a {
 .formation_certificate p {
     text-wrap: balance;
 }
+
+/* Buttons in the gold of the titles (2026-12-07, the user's request: the buttons take the colour of "de l'âme", "du bien-être"). The Réserver buttons of Nos soins,
+   "Nous trouver" and "Envoyer le message" use var(--gold-numeral-on-light) (#A07A22, the italic words) with white text, instead of dark brown. Known cost: white on
+   #A07A22 is 3.9:1 for 14px text (4.5:1 is the target); #8F6B14 (--gold-on-light) would pass at 4.9:1 but is not the colour of the titles. The hover stays the light
+   gold with dark brown text. The dark header and the Savoir-faire band keep their own buttons. */
+.soins .flex a,
+.nous_trouver .btn.cta,
+.contact-form button {
+    background-color: var(--gold-numeral-on-light);
+    border-color: var(--gold-numeral-on-light);
+    color: #fff;
+}
+
+.soins .flex a:hover,
+.soins .flex a:focus-visible,
+.nous_trouver .btn.cta:hover,
+.nous_trouver .btn.cta:focus-visible,
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    background-color: #FFD074;
+    border-color: #FFD074;
+    color: #4A241D;
+}
