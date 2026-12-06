@@ -4780,3 +4780,64 @@ footer .social-icons a {
 .soins {
     background-color: #fff;
 }
+
+/* Tablet fixes and the Head Spa photo (2026-12-07, the user's request after the tablet check).
+   1. Head Spa photo: the subject (the hair under the arch) sat at 68% of the 1000px file, so it looked pushed to the right of its box and the 4:3 file only
+      leaves vertical slack, so object-position could not move it. A new file asset/service-head-spa-centered.jpg (700 x 433, the 1.618 : 1 of the tile) is cut
+      from the right side of the original with the subject in the middle; index.html uses it. The original file stays in asset/.
+   2. Nos soins on tablets (768 to 1099px): the four tiles have the same height (the tallest one, the last text), so the rows line up. The two row wrappers
+      become `display: contents` and the container is a grid with one header row and four equal rows.
+   3. Son parcours photo on tablets (768 to 999px): it keeps its portrait 1 : 1.618 but sits in the free space beside the text on the golden ratio
+      (0.382 above, 0.618 below, as the Immersion photo does) instead of leaving a blank column under it. The shadow moves from the box to the image.
+   4. Certification card title and text are balanced, so "Certification Be Chill" breaks as "Certification / Be Chill" and the text has no one-word last line. */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+
+    .soins_container {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: auto repeat(4, 1fr);
+    }
+
+    .soins_container > div:not(.soins_header) {
+        display: contents;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+    .formation_bio_photo {
+        grid-row: 2 / span 5;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: auto;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .formation_bio_photo::before,
+    .formation_bio_photo::after {
+        content: "";
+        flex: 0.382 1 0;
+    }
+
+    .formation_bio_photo::after {
+        flex-grow: 0.618;
+    }
+
+    .formation_bio_photo img {
+        position: static;
+        flex: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.618;
+        border-radius: 5px;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+}
+
+.formation_certificate h3,
+.formation_certificate p {
+    text-wrap: balance;
+}
