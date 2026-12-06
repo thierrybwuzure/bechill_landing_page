@@ -4760,12 +4760,18 @@ footer .social-icons a {
 
     .soins .flex,
     .soins.flex_reverse .flex {
-        padding-inline: max(3.75rem, calc(25% - 15.5rem));
+        padding-inline: max(2.618rem, calc(25% - 15.5rem));
     }
 
     .soins .flex::before,
     .soins .flex::after {
         flex-grow: 1;
+    }
+
+    /* Tablet check (2026-12-07): the 60px minimum left the text only 257px wide at 768px and broke "anti-/âge"; the minimum is the 2.618rem step (42px)
+       and the titles are balanced, so "Soins visage & anti-âge" breaks as "Soins visage" / "& anti-âge". */
+    .soins .flex h3 {
+        text-wrap: balance;
     }
 }
 
