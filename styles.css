@@ -4963,3 +4963,127 @@ footer .social-icons a {
         padding-block: 6.854rem;
     }
 }
+
+/* Design pass (2026-12-07, the user's request: better placement, coherence of positions and type sizes, bigger hero text, regular alignment between sections).
+   Audit at 1440px found: the hero text at 34px with a 100-weight subtitle and a 14px button; section padding 96/120 (Philosophie), 60/99 (Immersion) and 72/110 (Contact)
+   against 110/110 elsewhere; the Immersion numerals centred in their column (left edge 187 to 193px, the title at 164px); half of the titles in pure black and half in the
+   dark brown #4A241D; body text #8A7A6A on white (4.2:1) next to #5E4F44 elsewhere; line heights from 1.0 to 2.0 in the same kind of paragraph. Rules:
+   - titles all #4A241D, body copy on light sections #5E4F44 (7.8:1);
+   - every full section has the same padding above and below (110px desktop, 68px phone: 6.854rem / 4.236rem of the golden scale);
+   - numerals and text share the left edge of the 1112px column. */
+
+.philo_container h2,
+.immersion_header h2,
+#programme h2,
+.faq-section h2 {
+    color: #4A241D;
+}
+
+.philo_container p,
+.immersion_texte p {
+    color: #5E4F44;
+}
+
+@media (min-width: 768px) {
+
+    .philo_container {
+        padding-block: 6.854rem;
+    }
+
+    .philo_container h2 {
+        line-height: 1.15;
+    }
+
+    .immersion_header {
+        padding-top: 6.854rem;
+    }
+
+    .contact-section {
+        padding-top: 6.854rem;
+    }
+
+    /* the numerals start on the column edge, like the section title and label (they are flex items centred in their column) */
+    .immersion_num {
+        justify-content: flex-start;
+    }
+
+    .immersion_container {
+        padding-bottom: 11px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .philo_container {
+        padding-block: 4.236rem;
+    }
+
+    .immersion_header {
+        padding-top: 4.236rem;
+    }
+
+    .contact-section {
+        padding-top: 4.236rem;
+        padding-bottom: 4.236rem;
+    }
+
+    .immersion_container {
+        padding-bottom: 43px;
+    }
+}
+
+/* Hero, bigger text (2026-12-07, the user's request "all the text should be bigger"). Desktop: the title column may now reach 53% of the width (the model's face starts at about
+   57%), title up to 2.9rem (46px; was 2.15rem), subtitle 1.5rem at weight 300 (was 20px at weight 100, which is too thin over the photo), button 16px (was 14px), logo 10.5rem.
+   Phones: subtitle 20px at weight 300 (was 18px at 100), button 17px; the title keeps its 4 lines. */
+
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+
+    .hero-p1 {
+        font-size: clamp(1.75rem, min(3.1vw, calc((53vw - max(24px, (100vw - 1112px) / 2) - 1.5rem) / 12.9)), 2.9rem);
+    }
+
+    .hero-p2 {
+        font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+        font-weight: 300;
+        line-height: 1.5;
+    }
+
+    .hero-container > *:not(.hero-video) {
+        max-width: min(40rem, calc(53vw - max(24px, (100vw - 1112px) / 2) - 1.5rem));
+    }
+
+    .logo_typo {
+        width: 10.5rem;
+    }
+
+    .hero-container small {
+        font-size: 1rem;
+    }
+
+    .cta1 {
+        font-size: 1rem;
+        padding: 1rem 2rem;
+    }
+}
+
+@media (max-width: 999px) and (orientation: portrait), (max-width: 699px) {
+
+    .hero-p2 {
+        font-size: 1.25rem;
+        font-weight: 300;
+    }
+
+    .hero-container small {
+        font-size: 0.9375rem;
+    }
+
+    .cta1 {
+        font-size: 1.0625rem;
+    }
+}
+
+/* Same dark brown for the item titles of Immersion and the FAQ questions (they were pure black next to #4A241D section titles) */
+.immersion_texte h3,
+.faq-item summary {
+    color: #4A241D;
+}
