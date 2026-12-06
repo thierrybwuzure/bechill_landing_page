@@ -4646,3 +4646,108 @@ footer .social-icons a {
     color: #4A241D;
 }
 
+/* White and gold, step 2 (2026-12-07, the user's request: the other brown sections take the cream of the Nos soins banner, so they stay
+   distinct from the whiter sections). One block, so deleting it brings the browns back.
+   1. Son parcours, Certification, Nous trouver and Contact are cream paper #faf8f3 (no grain, glow or vignette), with the type of the
+      Nos soins banner: label #7F5E10, title #4A241D, italic words #A07A22, body #5E4F44. The header and the footer stay dark.
+   2. The page now alternates white and cream: Immersion (white), Savoir-faire (photo), Son parcours (cream), Programme (white),
+      Certification (cream), FAQ (white, was cream), Nous trouver (cream), Avis (white), Contact (cream), footer (dark). The FAQ list keeps its
+      white box, now with a fine border since the section is white. */
+.formation_band_bio,
+.formation_band_students,
+.nous_trouver,
+.contact-section,
+#contact {
+    background-color: #faf8f3;
+    background-image: none;
+}
+
+.formation_band_bio .section_title,
+.formation_band_students .section_title,
+.nous_trouver .section_title,
+.contact-section .section_title,
+.contact-section h2 {
+    color: #4A241D;
+}
+
+.formation_band_students .section_label,
+.nous_trouver .section_label,
+.contact-section .section_label,
+.nous_trouver small,
+.nous_trouver .info_label,
+.contact-section small,
+.contact-section label,
+.contact-section .field span {
+    color: #7F5E10;
+}
+
+.formation_band_students .section_title i,
+.formation_band_students .section_title span,
+.nous_trouver .section_title i,
+.nous_trouver .section_title span,
+.contact-section h2 span {
+    color: var(--gold-numeral-on-light);
+}
+
+.formation_band_bio p,
+.nous_trouver p,
+.nous_trouver .horaires_note {
+    color: #5E4F44;
+}
+
+.formation_band_bio .formation_divider {
+    background-color: rgba(160, 122, 34, 0.4);
+}
+
+.nous_trouver a {
+    color: #4A241D;
+}
+
+.nous_trouver .horaires_note a {
+    color: #7F5E10;
+}
+
+.nous_trouver .btn.cta {
+    background-color: #4A241D;
+    border-color: #4A241D;
+    color: #fff;
+}
+
+.nous_trouver .btn.cta:hover,
+.nous_trouver .btn.cta:focus-visible {
+    background-color: #FFD074;
+    border-color: #FFD074;
+    color: #4A241D;
+}
+
+.nous_trouver .horaire-item {
+    border-color: rgba(44, 40, 34, 0.12);
+}
+
+.nous_trouver .jour,
+.nous_trouver .heure {
+    color: #4A241D;
+}
+
+.nous_trouver .jour.dimanche,
+.nous_trouver .heure.dimanche {
+    color: #6F6155;
+}
+
+.nous_trouver .nous_map {
+    border-color: rgba(44, 40, 34, 0.15);
+}
+
+.contact-section input,
+.contact-section textarea {
+    border: 1px solid rgba(44, 40, 34, 0.2);
+}
+
+.faq-section {
+    background-color: #fff;
+    background-image: none;
+}
+
+.faq-list {
+    border: 1px solid rgba(44, 40, 34, 0.1);
+}
