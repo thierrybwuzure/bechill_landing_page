@@ -4937,3 +4937,29 @@ footer .social-icons a {
 .contact-section {
     --focus-ring: #4A241D;
 }
+
+/* Savoir-faire: the yellow text in the gold of the titles (2026-12-07, the user's request). The titles' gold on the light sections is #A07A22 (italic words) and #7F5E10 (labels), but those
+   give only 2.7:1 on the dark photo, so the same hue is taken lighter: italic words #D4A53F (3.3:1 against the brightest 2% under the title, large text) and the label #E3C171 (4.9:1). */
+.formation-hero .hero-tag {
+    color: #E3C171;
+}
+
+.formation-hero .hero-title span {
+    color: #D4A53F;
+}
+
+/* Savoir-faire taller (2026-12-07, the user's request). Desktop: min-height 45rem (720px; was 567px at 1440, x1.27 = a step of sqrt(phi)); the free space is still split equally
+   above and below by the ::before / ::after spacers. Phones and tablets: padding-block 6.854rem (110px) instead of 4.236rem (68px), so the band grows by about 84px. */
+@media (min-width: 1000px) {
+
+    .formation-hero {
+        min-height: 45rem;
+    }
+}
+
+@media (max-width: 999px) {
+
+    .formation-hero {
+        padding-block: 6.854rem;
+    }
+}
