@@ -4898,11 +4898,9 @@ footer .social-icons a {
 /* Credentials strip on a light background with dark text (2026-12-07, the user's request): cream box, dark-brown text (the title colour), fine gold dividers. It also removes the
    contrast problem of gold text over the photo. */
 .formation-hero .hero-credentials {
-    background-color: rgba(250, 248, 243, 0.82);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background-color: #faf8f3;
     color: #4A241D;
-    border-color: rgba(250, 248, 243, 0.9);
+    border-color: #faf8f3;
     border-radius: 0.382rem;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
