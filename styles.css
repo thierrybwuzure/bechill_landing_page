@@ -4590,3 +4590,59 @@ footer .social-icons a {
 :root {
     --card-color-primary: #76564A;
 }
+
+/* Nos soins on white and gold (2026-12-06, the user's request after the client's feedback: white and gold lead, brown steps
+   back). TEST on this section only: the header is cream paper (#faf8f3), the four text tiles are white, the type is dark
+   brown (#4A241D) with gold accents, the grain, glow and vignette are gone, and the Reserver button is dark brown with a gold
+   hover like the Contact button. The photos, the 1.618:1 tiles and the mirrored layout are unchanged. To go back to the
+   brown, delete this block. Gold on light uses the tokens that pass contrast: #7F5E10 for the small label on cream (about
+   5.4:1), #A07A22 for the large italic words (4:1, large text). */
+#soins_header {
+    background-color: #faf8f3;
+    background-image: none;
+}
+
+#soins_header .section_label {
+    color: #7F5E10;
+}
+
+#soins_header .section_title {
+    color: #4A241D;
+}
+
+#soins_header .section_title span,
+#soins_header .section_title i {
+    color: var(--gold-numeral-on-light);
+}
+
+#soins_header::after {
+    background-color: #C9A84C;
+    opacity: 0.4;
+}
+
+.soins .flex {
+    background-color: #fff;
+    background-image: none;
+}
+
+.soins .flex h3 {
+    color: #4A241D;
+}
+
+.soins .flex p {
+    color: #5E4F44;
+}
+
+.soins .flex a {
+    background-color: #4A241D;
+    border-color: #4A241D;
+    color: #fff;
+}
+
+.soins .flex a:hover,
+.soins .flex a:focus-visible {
+    background-color: #FFD074;
+    border-color: #FFD074;
+    color: #4A241D;
+}
+
