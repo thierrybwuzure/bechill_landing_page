@@ -4768,3 +4768,9 @@ footer .social-icons a {
         flex-grow: 1;
     }
 }
+
+/* Nos soins: no brown strip between a photo and its text panel (2026-12-07). The .soins row kept the old brown behind the tiles, which showed as a
+   thin line under each photo on phones (and between tiles on desktop) once the panels turned white. The row is white too. */
+.soins {
+    background-color: #fff;
+}
