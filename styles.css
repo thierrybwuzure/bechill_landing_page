@@ -4884,89 +4884,15 @@ footer .social-icons a {
     border-color: #FFD074;
 }
 
-/* Savoir-faire as a tile (2026-12-07, the user's request: it needs a rework to fit the other sections). The full-bleed dark photo band (84% overlay, grain, glow, centred text)
-   was the only heavy dark block between the white and cream sections. It is now a tile like the Nos soins ones: the same photo (asset/savoir-faire.jpg, no overlay) in one
-   half and a white panel in the other (a cream one ran into the cream Son parcours below it), the text block (31rem) centred in its half with the same padding as the tiles, left aligned, in the type of the other sections (label
-   #7F5E10, title #4A241D with the gold italic, body #5E4F44, button in the darker gold). The four credentials are a framed 2 x 2 grid from 1100px and a framed stack below
-   (a 2 x 2 grid does not fit the half panel under 1100px). Phones: the photo (1.618 : 1) on top, the panel under it. The photo is on the left from 768px. The focus ring is
-   dark brown on the cream sections: the light gold ring (#FFD074) has 1.4:1 on cream. To go back to the dark band, delete this block (and keep the button rule above). */
+/* Savoir-faire back to the designers' layout (2026-12-07, the user's choice after the tile): a full-width photo band with the text centred over it, as in the Figma
+   frames, with the designers' photo (asset/formation 1.png: the practitioner standing and clients lying in candlelight) instead of the Toa Heftiba hands. To fit the light
+   sections better than the old band: no grain or glow, a lighter warm overlay (60% of the header brown-black, was 84% plus texture), the button in the darker gold like the
+   other buttons (#8F6B14, white text), and the focus ring stays light gold here because the band is dark. The tile version of this section is in git (f0945ad). */
 .formation-hero {
-    display: grid;
-    grid-template-columns: 100%;
-    min-height: 0;
-    padding: 0;
-    background-color: #fff;
-    background-image: none;
-    text-align: left;
-    color: #5E4F44;
-}
-
-.formation-hero::before {
-    content: "";
-    display: block;
-    flex: none;
-    aspect-ratio: 1.618 / 1;
-    background: url("asset/savoir-faire.jpg") center 45% / cover no-repeat;
-}
-
-.formation-hero::after {
-    content: none;
-}
-
-.formation-hero .hero-overlay {
-    max-width: none;
-    width: auto;
-    box-sizing: border-box;
-    padding: 1.618rem 24px 2.618rem;
-}
-
-.formation-hero .hero-tag {
-    color: #7F5E10;
-}
-
-.formation-hero .hero-title {
-    margin: 1rem 0 1.618rem;
-    font-size: 2rem;
-    color: #4A241D;
-}
-
-.formation-hero .hero-title span {
-    color: var(--gold-numeral-on-light);
-}
-
-.formation-hero .hero-lead {
-    max-width: 31rem;
-    margin: 0;
-    color: #5E4F44;
-}
-
-.formation-hero .hero-credentials {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    width: auto;
-    max-width: 31rem;
-    margin: 1.618rem 0 0;
-    border: 1px solid rgba(160, 122, 34, 0.4);
-    letter-spacing: 0.1em;
-    color: #7F5E10;
-}
-
-.formation-hero .hero-credentials span:nth-child(n) {
-    justify-content: flex-start;
-    padding: 0.8rem 1rem;
-    border: 0;
-    text-align: left;
-    white-space: normal;
-}
-
-.formation-hero .hero-credentials span:nth-child(n+2) {
-    border-top: 1px solid rgba(160, 122, 34, 0.28);
-}
-
-.formation-hero .hero-actions {
-    align-items: flex-start;
-    margin-top: 1.618rem;
+    background-image: linear-gradient(rgba(19, 10, 5, 0.6), rgba(19, 10, 5, 0.6)), url("asset/formation 1.png");
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
 }
 
 .formation-hero .hero-button {
@@ -4983,58 +4909,9 @@ footer .social-icons a {
 }
 
 .soins_container,
-.formation-hero,
 .formation_band_bio,
 .formation_band_students,
 .nous_trouver,
 .contact-section {
     --focus-ring: #4A241D;
-}
-
-@media (min-width: 768px) {
-
-    .formation-hero {
-        grid-template-columns: 1fr 1fr;
-        min-height: 0;
-    }
-
-    .formation-hero::before {
-        grid-column: 1;
-        grid-row: 1;
-        aspect-ratio: auto;
-        min-height: 100%;
-    }
-
-    .formation-hero .hero-overlay {
-        grid-column: 2;
-        grid-row: 1;
-        align-self: center;
-        /* the percentage is of the half panel here (the grid area), so 50% - 15.5rem centres the 31rem block */
-        padding: 4.236rem max(2.618rem, calc(50% - 15.5rem));
-        border-top: 1px solid rgba(160, 122, 34, 0.25);
-    }
-
-    .formation-hero .hero-title {
-        font-size: clamp(2rem, 3.6vw, 3.25rem);
-    }
-}
-
-@media (min-width: 1100px) {
-
-    .formation-hero .hero-credentials {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .formation-hero .hero-credentials span:nth-child(n+2) {
-        border-top: 0;
-    }
-
-    .formation-hero .hero-credentials span:nth-child(even) {
-        border-left: 1px solid rgba(160, 122, 34, 0.28);
-    }
-
-    .formation-hero .hero-credentials span:nth-child(n+3) {
-        border-top: 1px solid rgba(160, 122, 34, 0.28);
-    }
 }
