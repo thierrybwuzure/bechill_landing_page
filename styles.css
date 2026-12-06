@@ -4889,9 +4889,9 @@ footer .social-icons a {
    sections better than the old band: no grain or glow, a lighter warm overlay (46% of the header brown-black, was 60% at first and 84% plus texture before; 42% put the gold text at 4.1 to 4.3:1 on the brightest 2% of the photo, 46% keeps it above 4.5:1), the button in the darker gold like the
    other buttons (#8F6B14, white text), and the focus ring stays light gold here because the band is dark. The tile version of this section is in git (f0945ad). */
 .formation-hero {
-    background-image: linear-gradient(rgba(19, 10, 5, 0.46), rgba(19, 10, 5, 0.46)), url("asset/formation 1.png");
+    background-image: linear-gradient(rgba(19, 10, 5, 0.66), rgba(19, 10, 5, 0.66)), url("asset/savoir-faire-compresses.jpg");
     background-size: cover;
-    background-position: center 40%;
+    background-position: center 45%;
     background-repeat: no-repeat;
 }
 
