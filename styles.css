@@ -4751,3 +4751,20 @@ footer .social-icons a {
 .faq-list {
     border: 1px solid rgba(44, 40, 34, 0.1);
 }
+
+/* Nos soins tiles centred (2026-12-07, the user's request: the text centred in each box, left and right). From 768px the text block (31rem = 496px,
+   the paragraph measure) sits in the middle of its half with the same padding on both sides, and vertically with equal free space above and below (it was
+   1 : 1.618), for the four tiles. The title, paragraph and button still share one left edge. This replaces the 1112px-column mirroring of 2026-11-11. */
+
+@media (min-width: 768px) {
+
+    .soins .flex,
+    .soins.flex_reverse .flex {
+        padding-inline: max(3.75rem, calc(25% - 15.5rem));
+    }
+
+    .soins .flex::before,
+    .soins .flex::after {
+        flex-grow: 1;
+    }
+}
