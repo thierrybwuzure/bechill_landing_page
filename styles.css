@@ -4963,37 +4963,3 @@ footer .social-icons a {
         padding-block: 6.854rem;
     }
 }
-
-/* Buttons in the colour of the hero button (2026-12-07, the user's request): the four Réserver, Nous trouver, Envoyer le message and Découvrir la formation use the
-   "S'offrir un instant" look: #2C2822 with cream text #FAF8F3 (14:1). Hover is the hero's gold #B39357, but with dark text #2C2822 (5:1; the hero keeps cream text there, which is
-   only 2.7:1). On the dark Savoir-faire photo the button gets a fine cream outline so it does not vanish. */
-.soins .flex a,
-.nous_trouver .btn.cta,
-.contact-form button,
-.formation-hero .hero-button {
-    background-color: #2C2822;
-    border-color: #2C2822;
-    color: #FAF8F3;
-}
-
-.soins .flex a:hover,
-.soins .flex a:focus-visible,
-.nous_trouver .btn.cta:hover,
-.nous_trouver .btn.cta:focus-visible,
-.contact-form button:hover,
-.contact-form button:focus-visible,
-.formation-hero .hero-button:hover,
-.formation-hero .hero-button:focus-visible {
-    background-color: #B39357;
-    border-color: #B39357;
-    color: #2C2822;
-}
-
-.formation-hero .hero-button {
-    border-color: rgba(250, 248, 243, 0.6);
-}
-
-.formation-hero .hero-button:hover,
-.formation-hero .hero-button:focus-visible {
-    border-color: #B39357;
-}
