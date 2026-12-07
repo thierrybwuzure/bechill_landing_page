@@ -7445,3 +7445,8 @@ small.section_label,
 .formation-hero .hero-title span {
     text-shadow: none;
 }
+
+/* Son parcours photo: lighter shadow (2026-12-07, the user: "diminue la shadow sur la photo portrait parcours"). The box carried the deep two-layer shadow of the 2026-11-11 pass (0 22px 48px .38 + 0 4px 10px .22); it now uses the shared photo shadow `--shadow-photo` (0 8px 24px .14), like the contact photo. Delete the block to go back to the deep shadow. */
+.formation_bio_photo {
+    box-shadow: var(--shadow-photo);
+}
