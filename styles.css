@@ -1,6 +1,7 @@
 @import url('https://fonts.cdnfonts.com/css/kiona');
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
    Each @import is render-blocking, so keep only the fonts in use (Bodoni Moda is the active one above).
@@ -5176,4 +5177,13 @@ footer .social-icons a {
     .hero-container .cta1 {
         margin-top: 1.618rem;
     }
+}
+
+/* TRIAL (2026-12-07, the user's request: "essaie avec Jost seule"): Jost as the only font of the page, headings and body. The !important on the universal selector is only for the
+   trial (the heading font and DM Sans are set in about 46 rules); if Jost is kept, the tokens and rules should be changed properly and the Bodoni Moda and DM Sans imports removed.
+   To revert: delete this block and the Jost @import at the top, or git revert the commit. */
+body *,
+body *::before,
+body *::after {
+    font-family: 'Jost', sans-serif !important;
 }
