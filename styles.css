@@ -7257,3 +7257,19 @@ footer .social-icons a.social-book:focus-visible img {
 .formation-hero {
     background-position: center 35%;
 }
+
+/* Savoir-faire "du geste juste" in a refined gold (2026-12-07, the user: the yellow is cheap, "make it doré"). The flat `#D4A53F` read as yellow; the italic now has a soft metallic gold gradient, light champagne (#F0DFA8) at the top to antique gold (#C4A04E) at the foot, clipped to the letters, with a fine dark shadow for depth. Large text, so 3:1 is enough; the lowest stop on the darkened photo measures well above it (computed, not measured on the render). Falls back to the flat gold `#D9BE7C` where `background-clip: text` is unsupported. Delete the block to go back to the flat gold. */
+.formation-hero .hero-title span {
+    color: #D9BE7C;
+    background-image: linear-gradient(180deg, #F0DFA8 8%, #D8BC74 48%, #C4A04E 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(19, 10, 5, 0.45));
+}
+
+/* "du geste juste" without glow (2026-12-07, the user: "remove the glow or the effect"): the drop-shadow of the gold block and the soft text-shadow inherited from the title (0 2px 24px, which showed as a halo) are removed on the italic span; the gold gradient stays. For a flat gold too, replace the gradient by `background: none; -webkit-text-fill-color: #D9BE7C`. Delete the block to bring the shadow back. */
+.formation-hero .hero-title span {
+    filter: none;
+    text-shadow: none;
+}
