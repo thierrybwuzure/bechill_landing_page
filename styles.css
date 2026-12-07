@@ -5120,3 +5120,15 @@ footer .social-icons a {
         font-size: 1.2rem;
     }
 }
+
+/* Hero text block (logo, small line, title, subtitle, button) centred higher on desktop (2026-12-07, the user: it looked too low). The block was centred in the area under the
+   header (63px bar) with 95px above and 48px below, i.e. its centre sat at 52.6% of the hero height. The padding is now 79px above and 79px + 10vh below, which puts the block's
+   centre at 45% of the hero height (a little above the geometric centre, as the eye reads it). */
+
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+
+    .hero-container {
+        padding-top: calc(63px + 1rem);
+        padding-bottom: calc(63px + 1rem + 10vh);
+    }
+}
