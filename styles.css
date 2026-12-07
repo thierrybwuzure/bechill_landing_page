@@ -3,6 +3,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
    Each @import is render-blocking, so keep only the fonts in use (Bodoni Moda is the active one above).
@@ -5166,4 +5167,11 @@ body *::after {
     .hero-container .hero-p2 {
         display: none;
     }
+}
+
+/* Hero title in the designers' font, Playfair Display (2026-12-07, the user's request; Version 4 and the Figma desktop frames use Playfair Display for headings). Only the hero title:
+   the rest of the page keeps the Bodoni trial above. Same size as before, the 3 lines of the left layout stay on 2 lines if the measure allows it. */
+.hero-container .hero-p1,
+.hero-container .hero-p1 * {
+    font-family: 'Playfair Display', serif !important;
 }
