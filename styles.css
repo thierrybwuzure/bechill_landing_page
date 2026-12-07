@@ -7224,3 +7224,9 @@ footer .social-icons a.social-book:focus-visible img {
         margin-right: -1.4rem;
     }
 }
+
+/* Savoir-faire photo (2026-12-07, the user gave the Salonkee marketing image of the salon): `asset/savoir-faire-salonkee.jpg` (2340 x 1420, cut from the 2340 x 1800 original to remove the torn-paper edges at the top and bottom and the scroll bar at the foot), under the same 70% dark overlay. Photo centred on the face (`center 40%`). Delete the block to go back to the oil photo (`savoir-faire-huile.jpg`). */
+.formation-hero {
+    background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-salonkee.jpg");
+    background-position: center 40%;
+}
