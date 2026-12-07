@@ -5723,3 +5723,17 @@ header {
 .faq-item summary {
     color: #3A1B15;
 }
+
+/* Contact: photo bottom on the message field's bottom edge (2026-12-07, the user: "textarea un peu plus grand pour être aligné avec le bottom de la photo").
+   The photo (88.6% of the form) ended 25px under the textarea. Making the textarea taller alone could not close that gap (the photo grows with the form), so on desktop the photo
+   height is now the form height minus the button row (button 3.25rem + row gap 1.618rem + button margin 0.618rem), which puts its bottom on the textarea's bottom edge, and the textarea
+   is 15.3rem (245px, was 220px) so the photo keeps about its height (487px at 1440, was 486). Layout stays 1 : 1. To go back, delete this block. */
+.contact-form textarea {
+    min-height: 15.3rem;
+}
+
+@media (min-width: 768px) {
+    .contact_photo {
+        height: calc(100% - 3.25rem - 1.618rem - 0.618rem);
+    }
+}
