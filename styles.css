@@ -8295,3 +8295,9 @@ body header {
     border-bottom: 0;
     box-shadow: none;
 }
+
+/* Hero title: a tight shadow that follows the letters, at every width (2026-12-08, the user: "sharper, not as a background") */
+body .hero-container h1,
+body .hero-container h1 * {
+    text-shadow: 0 1px 2px rgba(19, 10, 5, 0.55);
+}
