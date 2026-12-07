@@ -5878,3 +5878,10 @@ header {
 .contact-form button {
     align-self: flex-start;
 }
+
+/* Nos soins: no shadow on the tile photos (2026-12-07, the user's request). The four service photos fill their half of the tile edge to edge, so the `--shadow-photo` shadow
+   (0 8px 24px at 14%) only showed as a grey haze on the neighbouring text panel and the next tile. The shadow stays on the Son parcours, students and contact photos.
+   To go back, delete this block. */
+.soins img {
+    box-shadow: none;
+}
