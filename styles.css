@@ -5676,3 +5676,13 @@ header {
         margin-bottom: -0.75rem;
     }
 }
+
+/* FAQ back on two equal columns (2026-12-07, the user: the FAQ is misaligned with Nous trouver). The 1 : 1.618 split of 2026-11-11 put the
+   questions at x=611 at 1440, while the hours, the plan, the form and the photo start at x=737 (532px columns, 48px gap). The list is 532px wide again,
+   right edge unchanged (1268.5). To go back to the wider box, delete this block. */
+
+@media (min-width: 768px) {
+    .faq-section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
