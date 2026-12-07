@@ -7140,3 +7140,45 @@ footer .social-icons a.social-book {
     padding: 0 1.618rem 0 0;
     margin: 0 0.382rem 0 0;
 }
+
+/* Contact form feedback (2026-12-07): the honeypot field is moved off-screen (not display:none, which some bots detect) and hidden from assistive tech; the status line under the button is green-brown on success and
+   dark red on error, 16px, `#2f5d3a` (7.6:1 on cream) / `#8c1d18` (7.7:1). */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.form-status {
+    margin: 0.618rem 0 0;
+    min-height: 1.5em;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.form-status.is-ok {
+    color: #2f5d3a;
+}
+
+.form-status.is-error {
+    color: #8c1d18;
+}
+
+.contact-form button[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+/* Contact form: lighter focus (2026-12-07, the user: "le outline du formulaire est noir quand on clique dedans, c'est trop lourd"). The global focus ring (2px solid #4A241D, offset 3px) is replaced on the three
+   fields by a 1px gold border (`#A07A22`, 3.9:1 on white: the 3:1 minimum for a focus indicator, WCAG 1.4.11 / 2.4.11) plus a soft 3px halo of the same gold at 18%, no outline. The buttons keep their own
+   ring. Delete this block to go back to the dark ring. */
+.contact-form input:focus,
+.contact-form input:focus-visible,
+.contact-form textarea:focus,
+.contact-form textarea:focus-visible {
+    outline: none;
+    border-color: #A07A22;
+    box-shadow: 0 0 0 3px rgba(160, 122, 34, 0.18);
+}
