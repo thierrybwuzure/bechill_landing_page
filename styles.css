@@ -7655,3 +7655,84 @@ small.section_label,
         letter-spacing: 0.06em;
     }
 }
+
+/* Desktop hero centred like the phone mockup (2026-12-07, the user chose "B"): dark hand logo, title on two lines, no subtitle, button right under the title. */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    #top.hero-container {
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 5rem 1rem 3rem;
+        background-image: linear-gradient(to bottom, rgba(19, 10, 5, 0.1) 0, rgba(19, 10, 5, 0.52) 200px, rgba(19, 10, 5, 0.56) 360px, rgba(19, 10, 5, 0) 620px), url("asset/hero-poster.jpg");
+        background-position: center 31%;
+    }
+
+    #top.hero-container::before,
+    #top.hero-container::after {
+        display: none;
+    }
+
+    #top.hero-container .logo_typo {
+        align-self: center;
+        width: 7rem;
+        margin: 0;
+        transform: none;
+        filter: brightness(0);
+        opacity: 0.8;
+    }
+
+    #top.hero-container .hero-p1 {
+        max-width: none;
+        margin: 1rem 0 0;
+        text-align: center;
+    }
+
+    #top.hero-container .hero-p2 {
+        display: none;
+    }
+
+    #top.hero-container .cta1 {
+        align-self: center;
+        margin: 2.618rem 0 0;
+    }
+}
+
+/* Centred hero on short landscape screens (phones held sideways): everything fits the first screen. */
+@media (min-width: 700px) and (orientation: landscape) and (max-height: 500px) {
+    #top.hero-container {
+        padding-top: 4.5rem;
+        padding-bottom: 1rem;
+        background-image: linear-gradient(rgba(19, 10, 5, 0.52), rgba(19, 10, 5, 0.52)), url("asset/hero-poster.jpg");
+    }
+
+    #top.hero-container .logo_typo {
+        width: 4.236rem;
+    }
+
+    #top.hero-container .hero-p1 {
+        margin-top: 0.618rem;
+    }
+
+    #top.hero-container .cta1 {
+        margin-top: 1rem;
+    }
+}
+
+/* Centred hero on shorter laptop screens: tighter, so the button stays above the face. */
+@media (min-width: 1000px) and (min-height: 501px) and (max-height: 800px) {
+    #top.hero-container {
+        padding-top: 4.5rem;
+    }
+
+    #top.hero-container .logo_typo {
+        width: 4.236rem;
+    }
+
+    #top.hero-container .hero-p1 {
+        margin-top: 0.618rem;
+    }
+
+    #top.hero-container .cta1 {
+        margin-top: 1.618rem;
+    }
+}
