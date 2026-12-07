@@ -5260,3 +5260,80 @@ footer .social-icons a {
     font-weight: 500;
     letter-spacing: 0.01em;
 }
+
+/* Desktop navbar (2026-12-07, the user: links in the header on desktop, "option 2": logo on the left, links and Contact on the right; the burger stays below 1000px).
+   From 1000px: the burger is hidden and the same `nav#burgerMenu` (Accueil, Services, Formations, Nous trouver) becomes an inline list; the last item (Contact) is hidden there because the
+   Contact button on the right does the job. The header content sits on the same 1112px column as the sections (157px at 1440). Phones and tablets are untouched. */
+@media (min-width: 1000px) {
+    header {
+        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
+    }
+
+    .header_center {
+        order: 0;
+        flex: 0 0 auto;
+    }
+
+    .header_aside-left {
+        order: 1;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .header_aside-right {
+        order: 2;
+        flex: 0 0 auto;
+    }
+
+    .header_burger-btn {
+        display: none;
+    }
+
+    .burger-menu,
+    .burger-menu.open {
+        position: static;
+        display: flex;
+        min-width: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .burger-menu ul {
+        display: flex;
+        align-items: center;
+        gap: 2.236rem;
+    }
+
+    .burger-menu li {
+        border-bottom: 0;
+    }
+
+    .burger-menu li:last-child {
+        display: none;
+    }
+
+    .burger-menu a {
+        padding: 0.75rem 0;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: #FAF8F3;
+        background: none;
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+    }
+
+    .burger-menu a:hover,
+    .burger-menu a:focus-visible {
+        color: #FFD074;
+        border-bottom-color: #FFD074;
+        background: none;
+    }
+
+    .contact-btn {
+        margin-left: 1.5rem;
+    }
+}
