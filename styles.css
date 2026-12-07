@@ -7908,3 +7908,11 @@ body header .contact-btn {
         font-size: 0.875rem;
     }
 }
+
+/* Form field focus in the contact photo's blue (2026-12-07, the user's request): a deeper shade of the towel blue for the line (visible on white), the towel blue itself for the halo. */
+body .contact-section .contact-form input:focus,
+body .contact-section .contact-form textarea:focus {
+    border-color: #5F7C87;
+    box-shadow: 0 0 0 3px rgba(179, 198, 204, 0.7);
+    outline: none;
+}
