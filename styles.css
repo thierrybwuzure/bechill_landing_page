@@ -5151,10 +5151,10 @@ footer .social-icons a {
         line-height: 1.1;
     }
 
-    /* hand logo centred above the title: its centre sits at 2.85 times the title size from the text edge, a little left of the middle of the widest line (3.33 looked too far right) */
+    /* hand logo centred above the title: its centre sits at 2.4 times the title size from the text edge, a little left of the middle of the widest line (3.33 looked too far right) */
     .hero-container .logo_typo {
         align-self: flex-start;
-        margin-left: calc(var(--hero-title-size) * 2.85);
+        margin-left: calc(var(--hero-title-size) * 2.4);
         transform: translateX(-50%);
     }
 
