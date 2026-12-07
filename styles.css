@@ -7201,3 +7201,19 @@ footer .social-icons a.social-book:focus-visible img {
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-huile.jpg");
 }
+
+/* Tile ampersand in Jost (2026-12-07, the user's request): the "&" of "Drainage & Silhouette" and "Soins visage & anti-âge" was DM Sans 300; now Jost 300 (already loaded for the nav and the reviews). Delete the block to go back to DM Sans. */
+.amp {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+}
+
+/* Tile ampersand in italic (2026-12-07, the user's request): Jost 300 italic (the italic cut is already in the @import). Delete the rule to go back to upright. */
+.amp {
+    font-style: italic;
+}
+
+/* Tile ampersand: DM Sans 300 italic (2026-12-07, the user: "essaie avec la police précédente en italique"); replaces the Jost italic. Delete the block to return to Jost italic. */
+.amp {
+    font-family: 'DM Sans', sans-serif;
+}
