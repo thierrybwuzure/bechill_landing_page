@@ -7746,3 +7746,27 @@ small.section_label,
 .header_hand_logo {
     height: auto;
 }
+
+/* Every call to action in the hero button's brown, charcoal (header and footer) on hover (2026-12-07, the user's request).
+   Replaces the dark gold fill and its espresso hover. Keyboard focus keeps the resting colour and its ring. */
+body .soins .flex a,
+body .formation-hero .hero-button,
+body .nous_trouver .btn.cta,
+body .info-localisation .btn,
+body .contact-section .contact-form button,
+body #top.hero-container .cta1 {
+    background-color: #4A241D;
+    border-color: #4A241D;
+    color: #fff;
+}
+
+body .soins .flex a:hover,
+body .formation-hero .hero-button:hover,
+body .nous_trouver .btn.cta:hover,
+body .info-localisation .btn:hover,
+body .contact-section .contact-form button:hover,
+body #top.hero-container .cta1:hover {
+    background-color: #3A3835;
+    border-color: #3A3835;
+    color: #fff;
+}
