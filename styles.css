@@ -7273,3 +7273,17 @@ footer .social-icons a.social-book:focus-visible img {
     filter: none;
     text-shadow: none;
 }
+
+/* Son parcours photo shorter (2026-12-07, the user: "je veux que la hauteur de la photo soit plus petite"; the top-crop of the file was reverted). From 1000px the photo box no longer fills the three paragraphs (637px at 1440): it keeps its 406px width and takes the ratio 1 : 1.272 (the square root of phi, one type step below the golden portrait), 516px high, aligned with the top of the first paragraph (`align-self: start`); the image fills it (cover). From 768 to 999px the photo is already 251 x 406 and is not touched. Delete the block to go back to the full height. */
+@media (min-width: 1000px) {
+
+    .formation_bio > .formation_bio_photo {
+        align-self: start;
+        height: auto;
+        aspect-ratio: 1 / 1.272;
+    }
+
+    .formation_bio_photo img {
+        height: 100%;
+    }
+}
