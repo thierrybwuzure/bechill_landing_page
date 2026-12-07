@@ -5705,3 +5705,9 @@ header {
 .review-card span {
     font-weight: 400;
 }
+
+/* FAQ answers a little lighter (2026-12-07, the user's request): `#5F5043` -> `#7A6B5E` so the answers sit below the questions (`#4A241D`) in the hierarchy.
+   Contrast on the white FAQ box is about 5.1:1 (4.5:1 is the bar). The gold "écrivez-moi" link is unchanged. To go back, delete this block. */
+.faq-item p {
+    color: #7A6B5E;
+}
