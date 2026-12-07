@@ -5148,6 +5148,9 @@ footer .social-icons a {
         background-position: 0 0, center 23%;
         padding-top: calc(63px + 1.5rem);
         padding-bottom: 3rem;
+        /* taller than the screen (118vh, the user asked for a taller photo) so the whole face shows under the text */
+        min-height: 118vh;
+        min-height: 118svh;
     }
 
     .hero-container > *:not(.hero-video) {
