@@ -5611,3 +5611,15 @@ header {
     border: 0;
     box-shadow: none;
 }
+
+/* Audit fixes (2026-12-07, the user: "corrige les trois points"): review signatures darker (`#8A7A6A` on white measured 4.14:1, now `#5E4F44`, about 7.8:1); the Nous trouver section button reads
+   "Itinéraire" in the HTML (it opens Google Maps directions, and the navbar link of the same name goes to the section). The page content is wrapped in <main id="main"> (no style change). */
+.review-card span {
+    color: #5E4F44;
+}
+
+/* Same cause in the rating row under the reviews: "15 avis vérifiés" (`#8A7A6A`, 4.14:1) and "/5" (`#777`, 4.48:1) are `#5E4F44` too; the gold stars (3.96:1) are a graphic that carries meaning (3:1 is the bar), left as is. */
+.reviews_rating .avis,
+.reviews_rating strong span {
+    color: #5E4F44;
+}
