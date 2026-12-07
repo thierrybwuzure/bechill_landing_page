@@ -5251,3 +5251,12 @@ footer .social-icons a {
     text-transform: none;
     letter-spacing: 0.01em;
 }
+
+/* Header "Contact" like the other buttons (2026-12-07, the user: "pareil pour Contact dans le header"): it was already in normal case, so what changes is the type: DM Sans 16px weight 500, tracking 0.01em
+   (it was Playfair Display 17px, the heading font). Colours (pale gold, gold fill on hover) unchanged. */
+.contact-btn {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
