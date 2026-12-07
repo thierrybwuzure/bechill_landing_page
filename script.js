@@ -37,6 +37,10 @@ const navTargets = ['soins_header', 'formation', 'formation-details', 'faq', 'no
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+// While the page glides to a clicked link, keep the mark on that link instead of every section passed
+let heading = null;
+let settle = 0;
+
 const updateCurrent = () => {
     const line = window.scrollY + 63 + window.innerHeight * 0.25;
     let current = null;
@@ -45,6 +49,9 @@ const updateCurrent = () => {
             current = el.id;
         }
     });
+    if (heading !== null) {
+        current = heading;
+    }
     navLinks.forEach((a) => {
         if (current && a.getAttribute('href') === '#' + current) {
             a.setAttribute('aria-current', 'location');
@@ -54,8 +61,42 @@ const updateCurrent = () => {
     });
 };
 
+const release = () => {
+    clearTimeout(settle);
+    heading = null;
+    updateCurrent();
+};
+
+// The scroll is over once no scroll event has arrived for a moment
+const waitForStop = () => {
+    clearTimeout(settle);
+    settle = setTimeout(release, 200);
+};
+
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) {
+        return;
+    }
+    heading = link.getAttribute('href').slice(1);
+    updateCurrent();
+    waitForStop();
+});
+
+// A scroll of the visitor's own takes over at once
+['wheel', 'touchstart'].forEach((type) => window.addEventListener(type, () => {
+    if (heading !== null) {
+        release();
+    }
+}, { passive: true }));
+
 updateCurrent();
-window.addEventListener('scroll', updateCurrent, { passive: true });
+window.addEventListener('scroll', () => {
+    if (heading !== null) {
+        waitForStop();
+    }
+    updateCurrent();
+}, { passive: true });
 window.addEventListener('resize', updateCurrent);
 
 // Reviews: a slow continuous scroll that loops, paused while the pointer or the focus is on the strip
