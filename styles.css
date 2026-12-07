@@ -8046,3 +8046,12 @@ body .formation-hero .hero-tag,
 body .formation-hero .hero-title span {
     color: #E8CF93;
 }
+
+/* Savoir-faire letter spacing (2026-12-07, the user's request): pills like the button, "du geste juste" back to the font's own spacing. */
+body .formation-hero .hero-credentials span {
+    letter-spacing: 0.06em;
+}
+
+body .formation-hero .hero-title span {
+    letter-spacing: normal;
+}
