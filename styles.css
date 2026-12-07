@@ -5411,3 +5411,57 @@ footer .social-icons a {
         text-decoration: none;
     }
 }
+
+/* TEST (2026-12-07, the user: "test B", version B of the immersive navbar like the javier-suarez hero): the header is transparent over the hero photo and becomes the solid dark `#130a05`
+   once the page is scrolled more than 24px (class `is-solid`, set by script.js), with a 0.35s transition. While it is transparent a soft dark gradient (`header::before`, 90% to 0%, raised from 55% then 80% because Contact on the light right side measured 3.0:1) sits behind
+   the logo, links and Contact so the white text keeps its contrast on the light part of the photo (to be measured). Without JavaScript the header stays solid. Revert: delete this block and the
+   header block at the end of script.js. */
+header {
+    background-color: transparent;
+    transition: background-color 0.35s ease;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 200%;
+    background: linear-gradient(to bottom, rgba(44, 40, 34, 0.9), rgba(44, 40, 34, 0));
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+header.is-solid {
+    background-color: #2C2822;
+}
+
+header.is-solid::before {
+    opacity: 0;
+}
+
+.header_container {
+    position: relative;
+}
+
+@media (scripting: none) {
+    header {
+        background-color: #2C2822;
+    }
+
+    header::before {
+        display: none;
+    }
+}
+
+/* Header colour = the hero button colour (2026-12-07, the user: "donne la même couleur de fond que le bouton du héros"): the solid header, its top gradient and the burger menu panel are
+   `#2C2822` (the `.cta1` background) instead of `#130a05`. The footer and the Savoir-faire overlay keep `#130a05`. */
+.burger-menu {
+    background: #2C2822;
+}
+
+@media (min-width: 1000px) {
+    .burger-menu,
+    .burger-menu.open {
+        background: none;
+    }
+}
