@@ -7230,3 +7230,9 @@ footer .social-icons a.social-book:focus-visible img {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-salonkee.jpg");
     background-position: center 40%;
 }
+
+/* Savoir-faire photo, second try (2026-12-07, the user: "try this one but avoid the Be Chill logo, crop it"): the Salonkee cover image `asset/savoir-faire-cover.jpg` (1285 x 1050, cut from the 1785 x 1050 original from x = 500, which removes the Be Chill logo and the wall at the left), 70% overlay, positioned at 25% from the top so the face stays in view. Replaces the marketing image of the previous block; delete this block to go back to it. */
+.formation-hero {
+    background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-cover.jpg");
+    background-position: center 25%;
+}
