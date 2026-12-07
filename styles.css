@@ -7645,16 +7645,16 @@ small.section_label,
     background-color: #130A05;
 }
 
-/* Hero button in capitals on desktop, as on phones (2026-12-07, the user's request). */
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+/* Hero button in capitals from 700px, as on phones (2026-12-07, the user's request). */
+@media (min-width: 700px) {
     #top.hero-container .cta1 {
         text-transform: uppercase;
         letter-spacing: 0.06em;
     }
 }
 
-/* Desktop hero centred like the phone mockup (2026-12-07, the user chose "B"): dark hand logo, title on two lines, no subtitle, button right under the title. */
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+/* Tablet and desktop hero centred like the phone mockup (2026-12-07, the user chose "B"): dark hand logo, title on two lines, no subtitle, button right under the title. */
+@media (min-width: 700px) {
     #top.hero-container {
         align-items: center;
         justify-content: flex-start;
@@ -7731,5 +7731,12 @@ small.section_label,
 
     #top.hero-container .cta1 {
         margin-top: 1.618rem;
+    }
+}
+
+/* Portrait tablets: the face is higher there, so the button sits near the bottom, as on phones. */
+@media (min-width: 700px) and (max-width: 999px) and (orientation: portrait) {
+    #top.hero-container .cta1 {
+        margin-top: auto;
     }
 }
