@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
    Each @import is render-blocking, so keep only the fonts in use (Bodoni Moda is the active one above).
@@ -5185,5 +5186,5 @@ footer .social-icons a {
 body *,
 body *::before,
 body *::after {
-    font-family: 'Jost', sans-serif !important;
+    font-family: 'Lora', serif !important;
 }
