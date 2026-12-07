@@ -1,9 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..500;1,300..500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
-   Each @import is render-blocking, so keep only the fonts in use (Playfair Display is the active one, below).
+   The fonts in use (DM Sans, Jost, Playfair Display) are loaded by a <link> in index.html, which is faster than @import. The lines below are earlier candidates.
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
