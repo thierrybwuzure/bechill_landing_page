@@ -6825,3 +6825,114 @@ header .contact-btn[aria-current="location"]:hover {
         gap: 1.382rem;
     }
 }
+
+/* Navbar: links on both sides of the logo (2026-12-07, the user: add "Parcours" and "use the two sides of the logo, there is room next to Contact"). The burger list gains "Parcours" (to #formation-details, Son parcours and what follows). From 1000px the
+   links are split in page order: left of the logo Services, Formations, Parcours; right of the logo FAQ, Nous trouver, Avis, then the Contact button (`nav.header_nav_right`, same Jost 300 17px links as the left). The three
+   right-hand links are also in the burger list (`.nav_right_copy`), which is hidden from 1000px so nothing is read twice; below 1000px the right nav is hidden and the burger lists all eight entries. Delete this
+   block, the `nav.header_nav_right`, the "Parcours" item and the `nav_right_copy` classes to go back to one side. */
+.header_nav_right {
+    display: none;
+}
+
+@media (min-width: 1000px) {
+
+    .nav_right_copy {
+        display: none;
+    }
+
+    .header_nav_right {
+        display: block;
+        margin-right: 1.5rem;
+    }
+
+    .header_nav_right ul {
+        display: flex;
+        align-items: center;
+        gap: 2.236rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .header_nav_right a {
+        display: block;
+        font-family: 'Jost', sans-serif;
+        font-weight: 300;
+        font-size: 1.0625rem;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        padding-block: 0.625rem;
+        color: #FAF8F3;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .header_nav_right a:hover,
+    .header_nav_right a:focus-visible,
+    .header_nav_right a[aria-current="location"] {
+        color: #FFD074;
+    }
+
+    .header_nav_right a:focus-visible {
+        outline: 2px solid #FFD074;
+        outline-offset: 4px;
+        border-radius: 4px;
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+    .header_nav_right ul {
+        gap: 1.382rem;
+    }
+
+    .header_nav_right {
+        margin-right: 1rem;
+    }
+}
+
+/* Navbar, symmetric around the logo (2026-12-07): the left links hug the logo (right-aligned in their half, 4.236rem = 68px from it) and the right links start the same 68px after it (3rem = 48px from 1000 to 1199px);
+   Contact stays on the right edge of the 1112px column, so the left edge of the bar is empty and the logo is the centre of the composition. Delete to go back to links starting at the column edge. */
+@media (min-width: 1000px) {
+
+    .header_aside-left {
+        justify-content: flex-end;
+        padding-right: 4.236rem;
+    }
+
+    .header_nav_right {
+        margin-left: 4.236rem;
+        margin-right: auto;
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+    .header_aside-left {
+        padding-right: 3rem;
+    }
+
+    .header_nav_right {
+        margin-left: 3rem;
+    }
+}
+
+/* Navbar symmetry fix: the 68px offset of the left links was padding on the flex:1 side, which made that half 34px wider than the other and moved the logo off the page centre (746 vs 712 at 1440).
+   It is now a margin on the menu inside it, so both halves stay equal and the logo is on the exact centre. */
+@media (min-width: 1000px) {
+
+    .header_aside-left {
+        padding-right: 0;
+    }
+
+    .header_aside-left .burger-menu {
+        margin-right: 4.236rem;
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+    .header_aside-left .burger-menu {
+        margin-right: 3rem;
+    }
+}
