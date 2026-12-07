@@ -5663,3 +5663,16 @@ header {
         white-space: nowrap;
     }
 }
+
+/* Tighter gap logo / title (2026-12-07, the user: "le gap entre le logo main et le titre un peu trop grand ou non ?"): measured at 1440 the drawing's bottom edge is at y=262 and the title's cap height starts at about y=303
+   (about 41px, against about 25px between the title and the subtitle): the logo box, the 9px transparent margin inside the image, the 18px flex gap and the title's line leading add up.
+   The logo gets a negative bottom margin (-1rem desktop, -0.75rem phones) so the visual gap is about 25px, like the other hero gaps. Revert: delete this block. */
+.hero-container .logo_typo {
+    margin-bottom: -1rem;
+}
+
+@media (max-width: 699px) {
+    .hero-container .logo_typo {
+        margin-bottom: -0.75rem;
+    }
+}
