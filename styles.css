@@ -6953,3 +6953,47 @@ header .contact-btn[aria-current="location"]:hover {
 .amp {
     font-weight: 300;
 }
+
+/* Avis clients: wider quote text (2026-12-07, "élargis le texte avis client"). The text fills the whole card, so the only way to widen it is to widen the cards: from 1100px the strip shows 2.5 cards instead of 3
+   (card = (strip - 2 gaps) / 2.5: 482px at 1440, was 402; 1100px: 369px, was 335), so the third card peeks in, which suits the continuous marquee (the script reads the real card width). Under 1100px nothing
+   changes (2 per view, 1 on phones). Delete this block to go back to 3 per view. */
+@media (min-width: 1100px) {
+
+    .review-card {
+        flex-basis: calc((100% - 2 * var(--review-gap)) / 2.5);
+    }
+}
+
+/* Reviews: the name right under its quote (2026-12-07, the user: "essaie l'option 2"). The quote no longer grows to fill the card (`flex: 1` removed), so each signature follows its own text and sits
+   at its own height; the cards keep the same height (the row stays even), the free space is below the signature. The quote's bottom margin (1rem) is the gap to the name. Delete this block to put the names
+   back on one line at the bottom of the cards. (Restored 2026-12-07 after I removed it without being asked.) */
+.review-card p {
+    flex: 0 0 auto;
+}
+
+/* Reviews: Monique's name no longer jumps up (2026-12-07, the user: "résous le problème d'affichage de Monique avec Playwright vérification"). Measured at 1440: her quote has one line, so with the names under the
+   quotes her name sat at 97px from the top of the card against 131px (two-line quotes) and 164px (three lines). Every quote now has a minimum height of two lines (quote mark 34px + 6px margin + 2 x 33.5px line),
+   so the names fall on two levels only (131 and 164px) and the one-line quote is level with the two-line ones. Delete this block to go back. */
+.review-card p {
+    min-height: calc(0.5 * 4.236rem + 0.382rem + 2 * 1.55em);
+}
+
+/* Reviews: the short quote is no longer centred in its card (2026-12-07, the user's screenshot: Monique's quote and its quote mark started about 175px right of her name). Cause: an older rule gave the quote
+   `margin-inline: auto` (from the centred cards); since the cards are left-aligned the quote only shrinks to its text for short quotes, and the auto margins centred that narrow box. Now `margin-inline: 0`,
+   so every quote, quote mark and name share the card's left edge. Delete to go back. */
+.review-card p {
+    margin-inline: 0;
+}
+
+/* Reviews: larger quote text (2026-12-07, "agrandis la police des avis"): 1.35rem (21.6px) -> 1.5rem (24px, 1.111x; the line-height 1.55 and the two-line minimum height follow because they are in em). Phones: 1.25rem (20px)
+   to keep the lines readable on 308px cards. Delete this block to go back. */
+.review-card p {
+    font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+
+    .review-card p {
+        font-size: 1.5rem;
+    }
+}
