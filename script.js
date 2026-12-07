@@ -209,3 +209,48 @@ header.scrolled {
     background: #2d2d2d;
     transition: background 0.3s ease;
 } */
+
+// Contact form: sent with fetch to contact.php (no reload); without JavaScript the form posts normally and the page comes back with ?envoye=1 or ?erreur=1
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    const status = contactForm.querySelector('.form-status');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const show = (text, ok) => {
+        status.textContent = text;
+        status.classList.toggle('is-ok', ok);
+        status.classList.toggle('is-error', !ok);
+    };
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('envoye')) {
+        show('Merci, votre message est bien parti. Nous vous répondons vite.', true);
+    } else if (params.has('erreur')) {
+        show("L'envoi a échoué. Réessayez ou écrivez-nous directement.", false);
+    }
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+        const label = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours…';
+        show('', true);
+        try {
+            const res = await fetch(contactForm.action, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(contactForm),
+            });
+            const data = await res.json();
+            show(data.message, Boolean(data.ok));
+            if (data.ok) {
+                contactForm.reset();
+            }
+        } catch (err) {
+            show("L'envoi a échoué. Réessayez ou écrivez-nous directement.", false);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = label;
+        }
+    });
+}
