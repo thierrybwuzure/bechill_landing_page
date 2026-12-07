@@ -1,17 +1,62 @@
-// Menu burger JS
+// Menu burger: a real button, aria-expanded and label kept in step, closes on a link click, on Escape and on a click outside
 const burgerBtn = document.getElementById('burgerBtn');
 const burgerMenu = document.getElementById('burgerMenu');
 
+const setMenu = (open) => {
+    burgerMenu.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+};
+
 burgerBtn.addEventListener('click', () => {
-    burgerMenu.classList.toggle('open');
+    setMenu(!burgerMenu.classList.contains('open'));
 });
 
-// Optionally close menu when clicking outside
-window.addEventListener('click', (e) => {
-    if (!burgerBtn.contains(e.target) && !burgerMenu.contains(e.target)) {
-        burgerMenu.classList.remove('open');
+burgerMenu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) {
+        setMenu(false);
     }
 });
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && burgerMenu.classList.contains('open')) {
+        setMenu(false);
+        burgerBtn.focus();
+    }
+});
+
+window.addEventListener('click', (e) => {
+    if (!burgerBtn.contains(e.target) && !burgerMenu.contains(e.target)) {
+        setMenu(false);
+    }
+});
+
+// Current section: the menu link of the section under the header gets aria-current="location"
+const navLinks = [...document.querySelectorAll('#burgerMenu a, .contact-btn')];
+const navTargets = ['soins_header', 'formation', 'nous_trouver', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+const updateCurrent = () => {
+    const line = window.scrollY + 63 + window.innerHeight * 0.25;
+    let current = null;
+    navTargets.forEach((el) => {
+        if (el.getBoundingClientRect().top + window.scrollY <= line) {
+            current = el.id;
+        }
+    });
+    navLinks.forEach((a) => {
+        if (current && a.getAttribute('href') === '#' + current) {
+            a.setAttribute('aria-current', 'location');
+        } else {
+            a.removeAttribute('aria-current');
+        }
+    });
+};
+
+updateCurrent();
+window.addEventListener('scroll', updateCurrent, { passive: true });
+window.addEventListener('resize', updateCurrent);
 
 // Reviews: a slow continuous scroll that loops, paused while the pointer or the focus is on the strip
 
