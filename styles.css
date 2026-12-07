@@ -7961,3 +7961,15 @@ body header .contact-btn:hover {
     border-width: 1px;
     border-style: solid;
 }
+
+/* Menu links: hover, pressed and current section in a soft gold (2026-12-07, the user's request) instead of the bright #FFD074. */
+body header .burger-menu a:hover,
+body header .burger-menu a:active,
+body header .burger-menu a:focus-visible,
+body header .burger-menu a[aria-current="location"],
+body header .header_nav_right a:hover,
+body header .header_nav_right a:active,
+body header .header_nav_right a:focus-visible,
+body header .header_nav_right a[aria-current="location"] {
+    color: #D9BE7C;
+}
