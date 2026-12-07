@@ -7359,3 +7359,34 @@ footer .social-icons a.social-book:focus-visible img {
 .formation_bio .bio_caption::before {
     content: none;
 }
+
+/* Caption "Ana (Be Chill massage Uccle)" (2026-12-07, the user: "rajoute (Be Chill massage Uccle)"): the place and brand follow the name in a `<span>`: DM Sans 14px weight 400, `#5E4F44` (7.8:1 on the cream), upright, on the same line as the italic name. The caption is a centred block (not flex) so on a narrow photo (251px at 768px) the span drops to a second line instead of overflowing; from 1000px the box is 340px or more and it stays on one line. Delete the block (and the span) to go back to the name alone. */
+.formation_bio .bio_caption {
+    display: block;
+    text-align: center;
+}
+
+.formation_bio .bio_caption span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #5E4F44;
+    white-space: nowrap;
+}
+
+/* Caption: "(Be Chill Massage Uccle)" in the same type as "Ana" (2026-12-07, the user's request): Playfair Display italic, same weight and tracking, 1rem (16px, a step under the 20px name so the name stays first), colour `#5E4F44`. Delete the block to go back to DM Sans 14px. */
+.formation_bio .bio_caption span {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+}
+
+/* Caption: "(Be Chill Massage Uccle)" at the same size as "Ana" (2026-12-07, the user: "même taille que Ana"): 1.272rem (20px) instead of 1rem. On narrow photos the span may wrap: `white-space: normal` so it drops to a second line instead of overflowing. Delete the block to go back to 16px. */
+.formation_bio .bio_caption span {
+    font-size: 1.272rem;
+    white-space: normal;
+}
