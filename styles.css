@@ -8055,3 +8055,9 @@ body .formation-hero .hero-credentials span {
 body .formation-hero .hero-title span {
     letter-spacing: normal;
 }
+
+/* Reviewer names slightly bigger (2026-12-07): one square-root-of-phi step above the body text, medium weight against the light quotes. */
+body .reviews .review-card span {
+    font-size: 1.272rem;
+    font-weight: 500;
+}
