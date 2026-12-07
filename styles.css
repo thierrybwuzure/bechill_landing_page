@@ -5157,4 +5157,13 @@ body *::after {
         font-size: clamp(2.25rem, 3.9vw, 3.9rem);
         line-height: 1.1;
     }
+
+    /* wider text column (the face starts at about 57% of the width, the title lines sit above it) and no subtitle on desktop (the designers' hero has none) */
+    .hero-container > *:not(.hero-video) {
+        max-width: min(52rem, 56vw);
+    }
+
+    .hero-container .hero-p2 {
+        display: none;
+    }
 }
