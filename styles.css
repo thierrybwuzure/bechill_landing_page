@@ -7567,3 +7567,43 @@ small.section_label,
         margin-left: 0;
     }
 }
+
+/* Hero placement and type (2026-12-07, the user: keep full height, place the text where it looks most premium, check the font sizes). Desktop: the free space under the header is split 0.382 above the block and 0.618 below; subtitle 1rem under the title, button 2.618rem under the subtitle. All widths: subtitle 1.272rem like the page's intro text, button 1rem like the other buttons. The title size is unchanged. */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    #top.hero-container {
+        justify-content: flex-start;
+        row-gap: 1rem;
+        padding-top: 63px;
+        padding-bottom: 0;
+    }
+
+    #top.hero-container::before {
+        content: "";
+        flex: 382 0 0;
+        margin-bottom: -1rem;
+    }
+
+    #top.hero-container::after {
+        content: "";
+        order: 4;
+        flex: 618 0 0;
+        margin-top: -1rem;
+    }
+
+    #top.hero-container .cta1 {
+        margin-top: 1.618rem;
+    }
+}
+
+#top.hero-container .hero-p1 {
+    letter-spacing: -0.01em;
+}
+
+#top.hero-container .hero-p2 {
+    font-size: 1.272rem;
+    line-height: 1.618;
+}
+
+#top.hero-container .cta1 {
+    font-size: 1rem;
+}
