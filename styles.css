@@ -1,7 +1,7 @@
 @import url('https://fonts.cdnfonts.com/css/kiona');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..700;1,9..144,100..700&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
    Each @import is render-blocking, so keep only the fonts in use (Playfair Display is the active one, below).
@@ -5162,7 +5162,8 @@ footer .social-icons a {
 /* TRIAL (2026-12-07, the user: "une autre police pour ce texte ?"): hero subtitle in Fraunces 300 (Cormorant Garamond 500 then 400 before, "une autre police"). Revert: delete this block and the Cormorant @import at the top. */
 .hero-container .hero-p2 {
     font-family: 'Fraunces', serif;
-    font-weight: 300;
+    font-weight: 200;
+    color: #fff;
     font-size: 1.5rem;
     line-height: 1.3;
 }
