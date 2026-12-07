@@ -1,5 +1,6 @@
 @import url('https://fonts.cdnfonts.com/css/kiona');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..500;1,300..500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..700;1,9..144,100..700&display=swap');
 
@@ -5225,4 +5226,11 @@ footer .social-icons a {
 
 .hero-note-place {
     display: block;
+}
+
+/* Hero paragraph in Jost (2026-12-07, the user: "utilise Jost pour le p dans le hero"): the line under the title (`.hero-note`) and the hidden subtitle (`.hero-p2`); weight 300 unchanged,
+   the place keeps its uppercase and spacing. Revert: delete this block and the Jost @import at the top. */
+.hero-container .hero-note,
+.hero-container .hero-p2 {
+    font-family: 'Jost', sans-serif;
 }
