@@ -5120,24 +5120,3 @@ footer .social-icons a {
         font-size: 1.2rem;
     }
 }
-
-/* Hero, hand logo moved to the top centre on desktop (2026-12-07, the user's request: it took all the attention; place it under the "Be Chill" text logo of the header as on
-   the phone version, keep the text where it is). The logo leaves the flow (absolute, centred, 1.5rem under the header bar, 8.75rem wide again instead of 10.5rem, with a soft
-   shadow so the white lines stay readable on the light wall) and the container gets the old logo slot (10.5rem logo: 147px + 18px gap = 164.5px) as extra padding-top, so the text block does not move
-   (it is centred vertically: without the compensation it would rise by half that height). Phones and portrait tablets already have the logo at the top centre. */
-
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
-    .hero-container {
-        padding-top: calc(63px + 2rem + 164.5px);
-    }
-
-    .hero-container .logo_typo {
-        position: absolute;
-        top: calc(63px + 1.5rem);
-        left: 50%;
-        transform: translateX(-50%);
-        width: 8.75rem;
-        filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.35));
-    }
-}
