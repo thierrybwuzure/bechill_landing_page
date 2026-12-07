@@ -7098,3 +7098,45 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
+
+/* Footer: Salonkee booking link before the social icons (2026-12-07, the user: "ajoute le lien Salonkee à côté des réseaux sociaux, en premier ou en dernier?" - first: it is an action, not a network, and the
+   row reads left to right as "book, then follow"). A text link "Réserver" (DM Sans 14px weight 500, white 85%, pale gold on hover and focus), 44px tall, followed by a fine vertical divider (1px, pale gold 25%, 22px) before
+   the three icons; opens Salonkee in a new tab like the other Réserver buttons. aria-label "Réserver sur Salonkee (nouvel onglet)" contains the visible word. Delete the link and this block to remove it. */
+footer .social-icons-layout {
+    align-items: center;
+}
+
+.social-book {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.25rem 1.618rem;
+    margin-right: 0.382rem;
+    border-right: 1px solid rgba(232, 213, 163, 0.25);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.social-book:hover,
+.social-book:focus-visible {
+    color: #E8D5A3;
+}
+
+/* The footer's generic rule `footer .social-icons a { width: 44px; height: 44px; justify-content: center }` squeezed the text link into a 44px box (the word overflowed its divider): the booking link overrides it. */
+footer .social-icons a.social-book {
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    justify-content: flex-start;
+    white-space: nowrap;
+}
+
+footer .social-icons a.social-book {
+    padding: 0 1.618rem 0 0;
+    margin: 0 0.382rem 0 0;
+}
