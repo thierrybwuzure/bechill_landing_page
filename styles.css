@@ -5602,3 +5602,12 @@ header {
         opacity: 0.8;
     }
 }
+
+/* The global `button:hover` fill (gold) must not colour the burger now that it is a <button> (2026-12-07). */
+.header_burger-btn,
+.header_burger-btn:hover,
+.header_burger-btn:active {
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
