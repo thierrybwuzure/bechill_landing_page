@@ -8075,3 +8075,92 @@ body .reviews .review-card span {
         order: 2;
     }
 }
+
+/* Light navbar, brown Contact button and flat brown footer (2026-12-07, the user: "do the three points" of the colour audit). Delete this block to go back to the charcoal. */
+body header {
+    background-color: rgba(250, 248, 243, 0.96);
+    background-image: none;
+    box-shadow: 0 1px 0 rgba(160, 122, 34, 0.35);
+}
+
+body header .header_aside .burger-menu a,
+body header .header_aside .header_nav_right a {
+    color: #4A241D;
+}
+
+body header .header_aside .burger-menu a:hover,
+body header .header_aside .burger-menu a:active,
+body header .header_aside .burger-menu a:focus-visible,
+body header .header_aside .burger-menu a[aria-current="location"],
+body header .header_aside .header_nav_right a:hover,
+body header .header_aside .header_nav_right a:active,
+body header .header_aside .header_nav_right a:focus-visible,
+body header .header_aside .header_nav_right a[aria-current="location"] {
+    color: #7F5E10;
+}
+
+body header .header_burger-btn path {
+    stroke: #4A241D;
+}
+
+body header :focus-visible {
+    outline-color: #4A241D;
+}
+
+body header .burger-menu {
+    background-color: #FAF8F3;
+    box-shadow: 0 0.382rem 1rem rgba(44, 20, 10, 0.14);
+}
+
+body header .burger-menu li {
+    border-color: rgba(74, 36, 29, 0.12);
+}
+
+body header .header_aside-right .contact-btn,
+body header .header_aside-right .contact-btn:not(:hover),
+body header .header_aside-right .contact-btn[aria-current="location"] {
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
+    padding-inline: 1.618rem;
+    border: 1px solid #4A241D;
+    background-color: #4A241D;
+    color: #FAF8F3;
+    -webkit-text-stroke: 0;
+}
+
+body header .header_aside-right .contact-btn:hover,
+body header .header_aside-right .contact-btn[aria-current="location"]:hover {
+    border-color: #8F6B14;
+    background-color: #8F6B14;
+    color: #fff;
+    box-shadow: none;
+    -webkit-text-stroke: 0;
+}
+
+@media (min-width: 1000px) {
+    body header .burger-menu {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    body header .header_aside-right .contact-btn {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 479px) {
+    body header .header_aside-right .contact-btn {
+        padding-inline: 1rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+body footer {
+    background-color: #4A241D;
+    background-image: none;
+    box-shadow: inset 0 2px 0 #C9A84C;
+}
+
+body #toTop:not(:hover) {
+    background-color: rgba(74, 36, 29, 0.92);
+}
