@@ -8061,3 +8061,17 @@ body .reviews .review-card span {
     font-size: 1.272rem;
     font-weight: 500;
 }
+
+/* Savoir-faire pills two by two (2026-12-07, the user's choice after comparing with three plus one). */
+@media (min-width: 1000px) {
+    body .formation-hero .hero-credentials {
+        max-width: 36rem;
+    }
+}
+
+/* The longer pills on the first line (2026-12-07, kept by the user). Delete this block to put Magic Hands back first. */
+@media (min-width: 1000px) {
+    body .formation-hero .hero-credentials span:nth-child(-n + 2) {
+        order: 2;
+    }
+}
