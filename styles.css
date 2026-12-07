@@ -8269,3 +8269,18 @@ body header .header_aside-right .contact-btn[aria-current="location"]:hover {
         background-color: transparent;
     }
 }
+
+/* Current section: the brand's four-point star instead of the dot (2026-12-08). Delete this block for the dot. */
+body header .header_aside .burger-menu a[aria-current="location"],
+body header .header_aside .header_nav_right a[aria-current="location"] {
+    background-image: url("asset/star.svg");
+    background-size: 0.618rem 0.618rem;
+    background-position: 0.236rem 50%;
+}
+
+@media (min-width: 1000px) {
+    body header .header_aside .burger-menu a[aria-current="location"],
+    body header .header_aside .header_nav_right a[aria-current="location"] {
+        background-position: 50% 100%;
+    }
+}
