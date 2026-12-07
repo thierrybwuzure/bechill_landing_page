@@ -7647,3 +7647,11 @@ small.section_label,
 #top.hero-container .cta1:hover {
     background-color: #130A05;
 }
+
+/* Hero button in capitals on desktop, as on phones (2026-12-07, the user's request). */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    #top.hero-container .cta1 {
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+}
