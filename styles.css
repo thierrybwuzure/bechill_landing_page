@@ -7402,3 +7402,46 @@ footer .social-icons a.social-book:focus-visible img {
         font-size: 2.272rem;
     }
 }
+
+/* "du geste juste" flat gold, and bigger overtitles (2026-12-07, the user: "il y a encore une sorte d'effet sur du geste juste" and "les sur titres devraient tous un peu plus grand, check la proportion").
+   1. The gold gradient clipped to the text (`background-clip: text`) is removed: the words are one flat colour `#D9BE7C` (the mid-tone of the old gradient), no gradient, no shadow, no filter.
+   2. Every overtitle (`.section_label`, the Philosophie and Savoir-faire tags, Adresse / Téléphone / Horaires) goes from 14px to 1rem (16px) from 768px, 0.9375rem (15px) on phones, tracking .16em to .14em so the caps do not spread. Proportion to the section title: 14/52 = 1 : 3.7 before, 16/52 = 1 : 3.25 now (phones 15/32 = 1 : 2.1, was 1 : 2.3); the title keeps 52px (60px for Philosophie). Delete the block to go back. */
+.formation-hero .hero-title span {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: #D9BE7C;
+}
+
+small.section_label,
+.section_label,
+.contact-section small,
+.hero-tag,
+.philo_container > small,
+.info_label,
+.nous_trouver .localisation small,
+.nous_trouver .horaires small {
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
+}
+
+@media (min-width: 768px) {
+
+    small.section_label,
+    .section_label,
+    .contact-section small,
+    .hero-tag,
+    .philo_container > small,
+    .info_label,
+    .nous_trouver .localisation small,
+    .nous_trouver .horaires small {
+        font-size: 1rem;
+    }
+}
+
+/* "du geste juste" shadow, second pass (2026-12-07): the soft dark text-shadow is set on the title (`.hero-title`) and is painted behind the gold words too, which still read as an effect. It is removed from the title (white on the 70% overlay is about 8:1 without it); the overtitle selectors above also cover `small.section_label` and the Contact label, whose rules were more specific. */
+.formation-hero .hero-title,
+.formation-hero .hero-title span {
+    text-shadow: none;
+}
