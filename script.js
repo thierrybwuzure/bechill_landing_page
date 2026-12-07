@@ -254,3 +254,9 @@ if (contactForm) {
         }
     });
 }
+
+// Footer copyright year, always the current one. The year written in the HTML stays if JavaScript is off.
+const year = document.getElementById("year");
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
