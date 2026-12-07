@@ -5135,51 +5135,6 @@ footer .social-icons a {
     }
 }
 
-/* TRIAL (2026-12-07, the user's request: desktop hero like the designers' mobile version, all elements centred; then adjusted: lighter, face more visible, button below).
-   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 31% from the top so the whole face shows under the text;
-   the flat 40% overlay is a gradient (58% at the top, 53% at 55%, 8% at the bottom) and the text has a soft shadow to keep the contrast; the button follows the subtitle
-   (1.618rem below it, in the flow; it was pinned at the bottom centre of the hero for a moment). Easy to revert: git revert the commits of this trial. */
-
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
-    .hero-container {
-        align-items: center;
-        justify-content: flex-start;
-        text-align: center;
-        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.53) 55%, rgba(0, 0, 0, 0.08) 100%), url("asset/hero-poster.jpg");
-        background-position: 0 0, center 31%;
-        padding-top: calc(63px + 1.5rem);
-        padding-bottom: 3rem;
-    }
-
-    .hero-container > *:not(.hero-video) {
-        max-width: min(46rem, 100%);
-    }
-
-    .hero-container small,
-    .hero-p1,
-    .hero-p2 {
-        text-align: center;
-        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-p1 {
-        font-size: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .hero-p2 {
-        text-wrap: balance;
-    }
-
-    .hero-container .logo_typo {
-        width: 8.75rem;
-    }
-
-    .hero-container .cta1 {
-        margin-top: 1.618rem;
-    }
-}
-
 /* TRIAL (2026-12-07, the user's request: "essaie avec Jost seule"): Jost as the only font of the page, headings and body. The !important on the universal selector is only for the
    trial (the heading font and DM Sans are set in about 46 rules); if Jost is kept, the tokens and rules should be changed properly and the Bodoni Moda and DM Sans imports removed.
    To revert: delete this block and the Jost @import at the top, or git revert the commit. */
@@ -5189,28 +5144,17 @@ body *::after {
     font-family: 'Bodoni Moda', serif !important;
 }
 
-/* Hero: all text centred at every width (2026-12-07, the user's request); the centred desktop trial above only covered desktop, and phones/tablets could still be left-aligned. */
-.hero-container {
-    align-items: center;
-    text-align: center;
-}
 
-.hero-container small,
-.hero-p1,
-.hero-p2 {
-    text-align: center;
-    margin-inline: auto;
-}
+/* Hero back to the left-aligned layout like javier-suarez (2026-12-07, the user: "ok" after the comparison): the centred trials are removed; text on the left over a horizontal gradient
+   (dark on the text side, light on the face side), a bigger title, photo at 50% 31%. Desktop only (same media query as the hero above); phones keep their centred layout. */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    .hero-container {
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.05) 75%), url("asset/hero-poster.jpg");
+        background-position: 0 0, center 31%;
+    }
 
-.hero-container .logo_typo,
-.hero-container .cta1 {
-    align-self: center;
-    margin-inline: auto;
-}
-
-/* Hero: text block centred vertically in the visible area under the header (2026-12-07, the user: "je voulais dire centré verticalement"). */
-.hero-container {
-    justify-content: center;
-    padding-top: 63px;
-    padding-bottom: 0;
+    .hero-p1 {
+        font-size: clamp(2.25rem, 3.9vw, 3.9rem);
+        line-height: 1.1;
+    }
 }
