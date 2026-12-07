@@ -5337,3 +5337,15 @@ footer .social-icons a {
         margin-left: 1.5rem;
     }
 }
+
+/* Header "Contact" lighter and white (2026-12-07, the user: "diminue la font-weight de contact et mets-le en blanc comme Be Chill"): weight 300 (was 500) and `#fff` (was pale gold `#E8D5A3`),
+   the colour of the "Be Chill" logo next to it; the gold fill with dark text on hover and focus is unchanged. */
+.contact-btn {
+    font-weight: 300;
+    color: #fff;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+    color: #130a05;
+}
