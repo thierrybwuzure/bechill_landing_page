@@ -6647,3 +6647,13 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         width: fit-content;
     }
 }
+
+/* FAQ: a much wider box (2026-12-07, the user: "est-ce que la box FAQ pourrait être bien plus large ?"; replaces the 1 : 1 columns of the alignment pass). From 768px the columns are 1 : 2.618 (phi squared), so the box
+   goes from 532px to about 770px at 1440, its right edge staying on the column edge (1269); the left column (about 294px) still holds the title (238px). The box no longer shares its left edge with the Nous trouver
+   right column. Delete this block to go back to 1 : 1. */
+@media (min-width: 768px) {
+
+    .faq-section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.618fr);
+    }
+}
