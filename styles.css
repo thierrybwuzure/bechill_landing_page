@@ -5623,3 +5623,6 @@ header {
 .reviews_rating strong span {
     color: #5E4F44;
 }
+
+/* Tagline and "Uccle · Belgique" removed from the navbar (2026-12-07, the user: "enlève de la barre"): the two paragraphs are deleted from the header HTML; their CSS above is now unused.
+   The burger panel keeps its small note (tablets and phones) until the new place is decided. */
