@@ -7770,3 +7770,27 @@ body #top.hero-container .cta1:hover {
     border-color: #3A3835;
     color: #fff;
 }
+
+/* Skip link: hidden until reached with the keyboard, then shown over the header. */
+.skip_link {
+    position: fixed;
+    top: 0.618rem;
+    left: 0.618rem;
+    z-index: 2000;
+    padding: 0.618rem 1rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 0.382rem;
+    background-color: #faf8f3;
+    color: #4A241D;
+    font-family: 'DM Sans', sans-serif;
+    transform: translateY(-200%);
+}
+
+.skip_link:focus {
+    transform: none;
+}
+
+#main:focus {
+    outline: none;
+}
