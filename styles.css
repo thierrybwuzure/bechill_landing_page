@@ -6683,3 +6683,44 @@ header .contact-btn:hover,
 header .contact-btn[aria-current="location"]:hover {
     background-color: #2B2927;
 }
+
+/* Reviews, easier to read (2026-12-07, the user: "les trois points" after "le texte des avis est centré, que faire pour améliorer la lecture ?"). (1) The quote and its signature are left-aligned in each card (a fixed left edge for
+   the eye; the "Avis clients" label and the rating row stay centred). (2) A large gold opening quote mark above each quote (Playfair Display, 4.236rem = phi^3 rem, #A07A22 at 45%, decorative: a pseudo-element, not
+   read out); the real quotes stay in the text. (3) The quote in upright Jost 400 instead of Jost 300 italic (the thin italic was the hardest part to read at 21.6px). Size, line-height and colours unchanged.
+   Delete this block to go back to the centred italic quotes. */
+.review-card {
+    text-align: left;
+}
+
+.review-card p {
+    font-style: normal;
+    font-weight: 400;
+    text-align: left;
+}
+
+.review-card p::before {
+    content: "\201C";
+    display: block;
+    margin-bottom: 0.382rem;
+    font-family: var(--font-heading);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 4.236rem;
+    line-height: 0.75;
+    color: rgba(160, 122, 34, 0.45);
+    height: 0.5em;
+    user-select: none;
+}
+
+.review-card span {
+    text-align: left;
+}
+
+/* the signature is a flex item of the card (centred by align-items): start-aligned like the quote */
+.review-card {
+    align-items: flex-start;
+}
+
+.review-card span {
+    align-self: flex-start;
+}
