@@ -5204,12 +5204,41 @@ footer .social-icons a {
     font-size: 0.875rem;
 }
 
+/* The hero line sits right under the hand logo, above the title, at every width (2026-12-07, the user: "remets-le en dessous du logo"): flex order logo, line, title, button.
+   Left-aligned on the text edge on desktop, centred on phones. */
+.hero-container .logo_typo { order: 0; }
+.hero-container .hero-note { order: 1; }
+.hero-container .hero-p1 { order: 2; }
+.hero-container .cta1 { order: 3; }
+
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-container .hero-note {
-        position: absolute;
-        left: max(24px, calc((100% - 1112px) / 2));
-        bottom: 2.5rem;
-        max-width: none;
+        max-width: 40rem;
         text-align: left;
+    }
+}
+
+/* Hero button shaped like the buttons of the javier-suarez hero (2026-12-07, the user: "style la forme des boutons comme ceux du hero de javier mais garde les couleurs"):
+   pill (radius 999px), 52px tall, padding 0 28px, width fitted to the text, 1px border; colours (#2C2822, cream text, #b39357 hover) and the uppercase DM Sans text are unchanged. */
+.hero-container .cta1 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    height: 3.25rem;
+    padding: 0 1.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+}
+
+/* Phones: the place goes on its own line (no dangling dot at the end of the first line). */
+@media (max-width: 699px) {
+    .hero-note-sep {
+        display: none;
+    }
+
+    .hero-note-place {
+        display: block;
     }
 }
