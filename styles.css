@@ -5087,3 +5087,12 @@ footer .social-icons a {
 .faq-item summary {
     color: #4A241D;
 }
+
+/* Immersion item text on phones: 16px like the other body text on phones (it was 14px, the smallest paragraph of the page; 17.6px on desktop) */
+@media (max-width: 767px) {
+
+    .immersion_texte p {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+}
