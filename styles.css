@@ -7498,3 +7498,45 @@ small.section_label,
 .formation_certificate h3 i {
     font-style: italic;
 }
+
+/* Reviews: Monique's name closer to her quote (2026-12-07, the user's screenshot: the one-line quote "Très agréable expérience. Merci" had about 100px of empty space above the name). Cause: the two-line `min-height` added for the level names. It is removed (`min-height: 0`), so every name follows its own quote at the quote's bottom margin; names are now on three levels (one, two, three lines). Delete the block to bring the two-line minimum back. */
+.review-card p {
+    min-height: 0;
+}
+
+/* Reviews: a decorative gold closing quote (2026-12-07, the user: "mais un quote doré déco de fermeture"). The inline curly marks were removed from the texts; the gold opening mark above the quote now has a matching gold closing mark `”` at the end of the last line (`::after`, inline, same Playfair face and gold `rgba(160,122,34,.45)`, the same size as the opening one (4.236rem, so the two marks match); line-height 0 keeps the line box unchanged). Decorative (generated content, not read out). Delete the block to remove it. */
+.review-card p::after {
+    content: "\201D";
+    display: inline;
+    margin-left: 0.12em;
+    font-family: var(--font-heading);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 4.236rem;
+    line-height: 0;
+    vertical-align: -0.38em;
+    color: rgba(160, 122, 34, 0.45);
+    user-select: none;
+}
+
+/* Reviews: the opening gold quote at the start of the text (2026-12-07, the user: "et mets le premier quote au début du texte de l'avis"). The opening mark is no longer a block above the quote: `::before` is inline, at the start of the first line, same size and gold as the closing mark (4.236rem, `rgba(160,122,34,.45)`, line-height 0 so the line box does not grow, `vertical-align -0.38em`). The two marks now frame the text. Delete the block to put the opening mark above the quote again. */
+.review-card p::before {
+    display: inline;
+    height: auto;
+    margin: 0 0.12em 0 0;
+    font-size: 4.236rem;
+    line-height: 0;
+    vertical-align: -0.38em;
+}
+
+/* Reviews: hanging opening quote (2026-12-07, the user: "pourquoi les autres lignes sont décalées ?"). With the opening mark inline, the first line started after the mark (0.418em advance + 0.12em gap) while the following lines started at the card edge. The mark now hangs in the left margin (hanging punctuation): `margin-left` is minus its advance plus the gap (-0.538em, advance measured with canvas.measureText on Playfair Display = 0.418em), so the first word starts exactly on the same left edge as the other lines. It hangs into the gap between cards (42px at 1440, mark ink about 32px wide). On phones the mark is 3rem so the hanging part stays inside the 24px gutter. Delete the block to go back to the inline mark that pushes the first line. */
+.review-card p::before {
+    margin: 0 0.12em 0 -0.538em;
+}
+
+@media (max-width: 767px) {
+    .review-card p::before,
+    .review-card p::after {
+        font-size: 3rem;
+    }
+}
