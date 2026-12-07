@@ -7580,3 +7580,8 @@ small.section_label,
 #top.hero-container .cta1 {
     font-size: 1rem;
 }
+
+/* The hero title is the page h1 (it was a paragraph): keep it in the regular weight. */
+.hero-container h1.hero-p1 {
+    font-weight: 400;
+}
