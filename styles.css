@@ -6941,3 +6941,15 @@ header .contact-btn[aria-current="location"]:hover {
 #soins_header::after {
     content: none;
 }
+
+/* Ampersand in "Soins visage & anti-âge" (2026-12-07, the user: the "&" is unreadable, use another one): Playfair Display's ampersand is a decorative, calligraphic form that reads as a "t" or a "6" at 26px.
+   It is now set in DM Sans (the body font), a plain, open "&", same size and colour. Only this title has an ampersand in the heading font. Delete the rule to go back. */
+.amp {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+}
+
+/* Ampersand lighter (2026-12-07, "diminue la font-weight du &"): weight 500 -> 300. */
+.amp {
+    font-weight: 300;
+}
