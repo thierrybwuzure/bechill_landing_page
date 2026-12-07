@@ -8301,3 +8301,25 @@ body .hero-container h1,
 body .hero-container h1 * {
     text-shadow: 0 1px 2px rgba(19, 10, 5, 0.55);
 }
+
+/* Footer a bit darker (2026-12-08); back-to-top matches. */
+body footer {
+    background-color: #3A1B15;
+}
+
+body #toTop:not(:hover) {
+    background-color: rgba(58, 27, 21, 0.92);
+}
+
+/* Fine linen-like grain on the brown footer (2026-12-08); no gradient. */
+body footer {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .88 0 0 0 0 .72 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    background-repeat: repeat;
+}
+
+/* No line on top of the footer (2026-12-08, the user's request) */
+body footer {
+    border-top: 0;
+    box-shadow: none;
+}
