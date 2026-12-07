@@ -1,12 +1,9 @@
 @import url('https://fonts.cdnfonts.com/css/kiona');
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
-   Each @import is render-blocking, so keep only the fonts in use (Bodoni Moda is the active one above).
+   Each @import is render-blocking, so keep only the fonts in use (Playfair Display is the active one, below).
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
@@ -54,7 +51,7 @@ body {
     --shadow-photo: 0 8px 24px rgba(0, 0, 0, 0.14);
 
     /* Fonts: --font-heading is the one used by every heading; point it at any token below */
-    --font-heading: var(--font-bodoni);
+    --font-heading: var(--font-playfair);
     --font-playfair: 'Playfair Display', serif;
     --font-cormorant: 'Cormorant Garamond', serif;
     --font-fraunces: 'Fraunces', serif;
@@ -5136,16 +5133,6 @@ footer .social-icons a {
     }
 }
 
-/* TRIAL (2026-12-07, the user's request: "essaie avec Jost seule"): Jost as the only font of the page, headings and body. The !important on the universal selector is only for the
-   trial (the heading font and DM Sans are set in about 46 rules); if Jost is kept, the tokens and rules should be changed properly and the Bodoni Moda and DM Sans imports removed.
-   To revert: delete this block and the Jost @import at the top, or git revert the commit. */
-body *,
-body *::before,
-body *::after {
-    font-family: 'Bodoni Moda', serif !important;
-}
-
-
 /* Hero back to the left-aligned layout like javier-suarez (2026-12-07, the user: "ok" after the comparison): the centred trials are removed; text on the left over a horizontal gradient
    (dark on the text side, light on the face side), a bigger title, photo at 50% 31%. Desktop only (same media query as the hero above); phones keep their centred layout. */
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
@@ -5167,11 +5154,4 @@ body *::after {
     .hero-container .hero-p2 {
         display: none;
     }
-}
-
-/* Hero title in the designers' font, Playfair Display (2026-12-07, the user's request; Version 4 and the Figma desktop frames use Playfair Display for headings). Only the hero title:
-   the rest of the page keeps the Bodoni trial above. Same size as before, the 3 lines of the left layout stay on 2 lines if the measure allows it. */
-.hero-container .hero-p1,
-.hero-container .hero-p1 * {
-    font-family: 'Playfair Display', serif !important;
 }
