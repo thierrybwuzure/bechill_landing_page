@@ -5134,9 +5134,9 @@ footer .social-icons a {
 }
 
 /* TRIAL (2026-12-07, the user's request: desktop hero like the designers' mobile version, all elements centred; then adjusted: lighter, face more visible, button below).
-   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 27% from the top so the whole face shows under the text;
-   the flat 40% overlay is a gradient (58% at the top, 53% at 55%, 8% at the bottom) and the text has a soft shadow to keep the contrast; the button is pinned at the bottom
-   centre of the hero, below the face, 2.5rem from the edge. Easy to revert: git revert the commits of this trial. */
+   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 23% from the top so the whole face shows under the text;
+   the flat 40% overlay is a gradient (58% at the top, 53% at 55%, 8% at the bottom) and the text has a soft shadow to keep the contrast; the button follows the subtitle
+   (1.618rem below it, in the flow; it was pinned at the bottom centre of the hero for a moment). Easy to revert: git revert the commits of this trial. */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
 
@@ -5145,7 +5145,7 @@ footer .social-icons a {
         justify-content: flex-start;
         text-align: center;
         background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.53) 55%, rgba(0, 0, 0, 0.08) 100%), url("asset/hero-poster.jpg");
-        background-position: 0 0, center 27%;
+        background-position: 0 0, center 23%;
         padding-top: calc(63px + 1.5rem);
         padding-bottom: 3rem;
     }
@@ -5174,10 +5174,6 @@ footer .social-icons a {
     }
 
     .hero-container .cta1 {
-        position: absolute;
-        bottom: 2.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        margin: 0;
+        margin-top: 1.618rem;
     }
 }
