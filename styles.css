@@ -7862,3 +7862,10 @@ body #top.hero-container .cta1:hover {
 body header .contact-btn:hover {
     -webkit-text-stroke: 0.5px currentColor;
 }
+
+/* Nous trouver map a step taller (2026-12-07, the user's question): ratio phi squared (2.618 : 1) instead of 3.236 : 1; phones unchanged. */
+@media (min-width: 768px) {
+    .nous_trouver .nous_map {
+        aspect-ratio: 2.618 / 1;
+    }
+}
