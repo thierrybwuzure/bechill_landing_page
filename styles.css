@@ -7869,3 +7869,23 @@ body header .contact-btn:hover {
         aspect-ratio: 2.618 / 1;
     }
 }
+
+/* Contact photo ends level with the submit button (2026-12-07, the user's request; it ended with the message field before). Its top stays on the first field. */
+@media (min-width: 768px) {
+    .contact-section .contact_photo {
+        height: calc(100% - 1.774rem);
+    }
+}
+
+/* The confirmation line sits under the form without taking room, so the form ends at the button (at every width). */
+.contact-section .contact-form {
+    position: relative;
+}
+
+.contact-section .contact-form .form-status {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0.618rem 0 0;
+}
