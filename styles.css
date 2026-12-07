@@ -7182,3 +7182,17 @@ footer .social-icons a.social-book {
     border-color: #A07A22;
     box-shadow: 0 0 0 3px rgba(160, 122, 34, 0.18);
 }
+
+/* Footer booking link shows the Salonkee wordmark (2026-12-07, the user: "ok" to using the logo): white SVG 121 x 22 shown at 88 x 16px, 85% opacity, full white on hover and focus; the accessible name stays "Réserver sur Salonkee (nouvel onglet)" (aria-label). */
+footer .social-icons a.social-book img {
+    display: block;
+    width: 5.5rem;
+    height: auto;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+footer .social-icons a.social-book:hover img,
+footer .social-icons a.social-book:focus-visible img {
+    opacity: 1;
+}
