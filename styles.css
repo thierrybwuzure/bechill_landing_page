@@ -6255,3 +6255,36 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     font-weight: 200;
     color: #fff;
 }
+
+/* Son parcours, Programme, Certification, Avis clients: type and alignment pass (2026-12-07, the user: "améliorer ... taille de la police, meilleurs alignements dans la section", with the typography,
+   spacing and frontend-design skills). Audit at 1440 / 390: Son parcours 19.2px / 300 (7.4:1) and Programme 19.2px / 400 (14.7:1) are on the type tiers and left alone; the Certification card had
+   off-scale sizes (paragraph 18.4px, stat labels 14.4px) and a star icon at 2.74:1 (a graphic needs 3:1); the review quotes (19.2px light italic) were small for the feature of the section and the
+   rating row mixed 20 / 28 / 14px. Changes: (1) Certification paragraph 1.2rem (19.2px, the body tier), stat labels 0.875rem (14px), icon `#8F6B14` (4.9:1 on the pale disc); (2) review quotes 1.35rem
+   (21.6px) with line-height 1.55, signatures 0.9375rem weight 500 (15px, hierarchy by weight 400 -> 500, not by a heavier face), "15 avis vérifiés" 0.9375rem; (3) rating row aligned on the baseline
+   (it already was) with the "/5" at 1rem. Left for the user: Son parcours has no label above its title (the other sections do), and the Programme and Certification headers are centred while Son parcours,
+   FAQ, Nous trouver and Contact are left-aligned. To go back, delete this block. */
+.formation_band_students .certificate_icon {
+    color: #8F6B14;
+}
+
+.formation_band_students .formation_certificate > p {
+    font-size: 1.2rem;
+}
+
+.formation_band_students .certificate_stats span {
+    font-size: 0.875rem;
+}
+
+.review-card p {
+    font-size: 1.35rem;
+    line-height: 1.55;
+}
+
+.review-card span {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.reviews_rating .avis {
+    font-size: 0.9375rem;
+}
