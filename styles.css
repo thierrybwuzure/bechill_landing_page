@@ -6724,3 +6724,25 @@ header .contact-btn[aria-current="location"]:hover {
 .review-card span {
     align-self: flex-start;
 }
+
+/* Programme: the label-to-title gap like the other titles (2026-12-07, the user: "programme et formation Be Chill ont un trop grand gap, remonte le grand titre à la même distance que les autres titres").
+   The gap was 56px = the title's 16px margin + a 40px grid row-gap on the band. Row gap removed and the margin set to 15.2px (0.95rem), the value of the FAQ, Certification and Nous trouver
+   headers, so label bottom to title top is 15px everywhere. The drawing keeps its own 2.618rem top margin. Delete this block to go back. */
+@media (min-width: 768px) {
+
+    .formation_band_programme {
+        row-gap: 0;
+    }
+
+    .formation_band_programme .section_title {
+        margin-top: 0.95rem;
+    }
+}
+
+/* same label-to-title gap on phones (it was 55px there too) */
+@media (max-width: 767px) {
+
+    .formation_band_programme .section_title {
+        margin-top: 0.95rem;
+    }
+}
