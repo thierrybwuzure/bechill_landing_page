@@ -7540,3 +7540,24 @@ small.section_label,
         font-size: 3rem;
     }
 }
+
+/* Nos soins title and hero content on the left edge of the tile text (2026-12-07, the user's request). Same formula as the tile panels' side padding. The hero rule follows the desktop hero media query; phones are unchanged. */
+@media (min-width: 768px) {
+    #soins_header {
+        padding-left: max(2.618rem, calc(25% - 15.5rem));
+    }
+}
+
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    #top.hero-container {
+        padding-left: max(2.618rem, calc(25% - 15.5rem));
+    }
+}
+
+/* The Nos soins label and title were also centred in a 1112px column: start them on the header padding itself. */
+@media (min-width: 768px) {
+    #soins_header .section_label,
+    #soins_header .section_title {
+        margin-left: 0;
+    }
+}
