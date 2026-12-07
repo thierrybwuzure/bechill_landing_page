@@ -6809,3 +6809,19 @@ header .contact-btn[aria-current="location"]:hover {
 .review-card span {
     font-size: 1.125rem;
 }
+
+/* Navigation: two more anchors (2026-12-07, "ok pour FAQ et Avis"): the FAQ and the reviews sections land 63px under the fixed header like the other anchors. */
+#faq,
+#avis {
+    scroll-margin-top: 63px;
+}
+
+/* Navigation with five links (2026-12-07): from 1000 to 1199px the gap between the links goes from 2.236rem (36px) to 1.382rem (22px) so the fifth link ("Avis") does not touch the centred logo (gap 0 at 1000px
+   with the wide gap, 56px with this one). 1200px and up keep 2.236rem (73px to the logo). Delete to go back. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+    header nav#burgerMenu ul,
+    header .burger-menu ul {
+        gap: 1.382rem;
+    }
+}

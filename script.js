@@ -32,8 +32,8 @@ window.addEventListener('click', (e) => {
 });
 
 // Current section: the menu link of the section under the header gets aria-current="location"
-const navLinks = [...document.querySelectorAll('#burgerMenu a, .contact-btn')];
-const navTargets = ['soins_header', 'formation', 'nous_trouver', 'contact']
+const navLinks = [...document.querySelectorAll('#burgerMenu a, .header_nav_right a, .contact-btn')];
+const navTargets = ['soins_header', 'formation', 'formation-details', 'faq', 'nous_trouver', 'avis', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
