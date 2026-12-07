@@ -5207,3 +5207,10 @@ body *::after {
     align-self: center;
     margin-inline: auto;
 }
+
+/* Hero: text block centred vertically in the visible area under the header (2026-12-07, the user: "je voulais dire centré verticalement"). */
+.hero-container {
+    justify-content: center;
+    padding-top: 63px;
+    padding-bottom: 0;
+}
