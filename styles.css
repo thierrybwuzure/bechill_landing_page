@@ -7812,3 +7812,8 @@ body #top.hero-container .cta1:hover {
 footer .social-icons a.social-book img {
     transition: transform 0.2s, opacity 0.2s;
 }
+
+/* Savoir-faire in the colours of the Son parcours photo (2026-12-07, the user: "as the portrait picture in parcours"): its black-olive, darker toward the edges so the wood glows in the middle. */
+.formation-hero {
+    background-image: radial-gradient(ellipse 75% 90% at 50% 45%, rgba(10, 11, 6, 0.64) 0%, rgba(10, 11, 6, 0.8) 55%, rgba(10, 11, 6, 0.95) 100%), url("asset/savoir-faire-madero.webp");
+}
