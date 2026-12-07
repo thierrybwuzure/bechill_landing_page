@@ -7236,3 +7236,9 @@ footer .social-icons a.social-book:focus-visible img {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-cover.jpg");
     background-position: center 25%;
 }
+
+/* Savoir-faire photo, third try (2026-12-07, the user: "try this one"): `asset/savoir-faire-madero.jpg` (1440 x 1775, portrait, wooden madérothérapie tools on a white towel in a spot of light; no logo, no person), 70% overlay, `center 24%` so the tools fill the landscape band (about 41% of the photo's height shows at 1440). Replaces the cover photo of the previous block; delete this block to go back to it. */
+.formation-hero {
+    background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-madero.jpg");
+    background-position: center 24%;
+}
