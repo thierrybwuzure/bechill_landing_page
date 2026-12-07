@@ -8238,3 +8238,34 @@ body header .header_container .header_aside-right .contact-btn:focus-visible {
         background-position: 50% 100%;
     }
 }
+
+/* Solid navbar (2026-12-08, the user: "remove the navbar transparence") */
+body header {
+    background-color: #FAF8F3;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Navbar cream, a touch warmer than white (2026-12-08); phone menu and Contact hover match. */
+body header,
+body header .burger-menu,
+body header .header_aside-right .contact-btn:hover,
+body header .header_aside-right .contact-btn[aria-current="location"]:hover {
+    background-color: #F9F6EF;
+}
+
+body header .header_aside-right .contact-btn:hover:active,
+body header .header_aside-right .contact-btn:active:not(.x) {
+    background-color: #EFEADF;
+}
+
+body header .header_aside-right .contact-btn[aria-current="location"],
+body header .header_aside-right .contact-btn[aria-current="location"]:hover {
+    box-shadow: 0 0 0 2px #F9F6EF, 0 0 0 3px #A07A22;
+}
+
+@media (min-width: 1000px) {
+    body header .burger-menu {
+        background-color: transparent;
+    }
+}
