@@ -5553,3 +5553,52 @@ header {
         white-space: nowrap;
     }
 }
+
+/* Navbar polish (2026-12-07, the user: "fais appel au frontend et UX skill pour améliorer la nav"; front-end audit):
+   (1) "Uccle · Belgique" tracking .05em so the left half is less crowded and the gaps either side of the logo are close (about 30px);
+   (2) a 0.2s colour transition on links and Contact (none with prefers-reduced-motion);
+   (3) the tagline and the place, hidden below 1200px, are shown as a small note at the foot of the burger menu panel (tablets and phones), so the sentence and the city are not lost on small screens. */
+@media (min-width: 1200px) {
+    .header_place {
+        letter-spacing: 0.05em;
+    }
+}
+
+.burger-menu a,
+.contact-btn {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .burger-menu a,
+    .contact-btn {
+        transition: none;
+    }
+}
+
+.burger_note {
+    display: none;
+}
+
+@media (max-width: 999px) {
+    .burger-menu .burger_note {
+        display: block;
+        margin: 0;
+        padding: 1rem 1.618rem 1.618rem 1rem;
+        border-top: 1px solid rgba(232, 213, 163, 0.2);
+        font-family: 'Jost', sans-serif;
+        font-size: 0.9375rem;
+        font-weight: 300;
+        line-height: 1.4;
+        color: #E8D5A3;
+    }
+
+    .burger-menu .burger_note span {
+        display: block;
+        margin-top: 0.382rem;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+}
