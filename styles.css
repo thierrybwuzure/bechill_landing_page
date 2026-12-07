@@ -6160,3 +6160,10 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         transform: translateX(5.2%);
     }
 }
+
+/* Savoir-faire credentials: fully rounded pills (2026-12-07, the user: "et la forme des pillules plus de border radius"): radius 0.382rem (6px) -> 999px (a true pill, the radius is half of the height
+   whatever the text); the side padding is 1.618rem so the text keeps clear of the curve. Same colours, shadow, gap and layout. To go back, delete this block (0.382rem). */
+.formation-hero .hero-credentials span {
+    border-radius: 999px;
+    padding-inline: 1.618rem;
+}
