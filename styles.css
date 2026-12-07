@@ -6759,3 +6759,15 @@ header .contact-btn[aria-current="location"]:hover {
         --review-gap: 2.618rem;
     }
 }
+
+/* Programme on phones: the 40px flex row-gap of the band stacked on the title margin (label-to-title 55px, title-to-card 48px). Row gap removed, title-to-card kept at 48px with a margin on the card. */
+@media (max-width: 767px) {
+
+    .formation_band_programme {
+        row-gap: 0;
+    }
+
+    .formation_band_programme .formation_programme {
+        margin-top: 2.5rem;
+    }
+}
