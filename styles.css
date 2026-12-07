@@ -8164,3 +8164,77 @@ body footer {
 body #toTop:not(:hover) {
     background-color: rgba(74, 36, 29, 0.92);
 }
+
+/* Light navbar, type and states (2026-12-07, the user: "apply everything" after the re-audit). */
+body header .header_aside .burger-menu a,
+body header .header_aside .header_nav_right a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+/* Current section: gold, a touch heavier (no width change) and a small dot */
+body header .header_aside .burger-menu a[aria-current="location"],
+body header .header_aside .header_nav_right a[aria-current="location"] {
+    color: #7F5E10;
+    -webkit-text-stroke: 0.4px currentColor;
+    background-image: radial-gradient(circle, #A07A22 2.5px, transparent 3px);
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    background-position: 0.382rem 50%;
+}
+
+/* Pressed */
+body header .header_aside .burger-menu a:active,
+body header .header_aside .header_nav_right a:active {
+    color: #2E140F;
+}
+
+body header .header_aside-right .contact-btn:hover,
+body header .header_aside-right .contact-btn[aria-current="location"]:hover {
+    border-color: #4A241D;
+    background-color: #FAF8F3;
+    color: #4A241D;
+}
+
+body header .header_aside-right .contact-btn:hover:active,
+body header .header_aside-right .contact-btn:active:not(.x) {
+    border-color: #4A241D;
+    background-color: #EFE6D6;
+    color: #4A241D;
+}
+
+/* Contact section on screen: thin gold ring */
+body header .header_aside-right .contact-btn[aria-current="location"],
+body header .header_aside-right .contact-btn[aria-current="location"]:hover {
+    box-shadow: 0 0 0 2px #FAF8F3, 0 0 0 3px #A07A22;
+}
+
+/* Keyboard focus: brown ring, visible on the cream bar */
+body header .header_container a:focus-visible,
+body header .header_container button:focus-visible,
+body header .header_container .header_aside .burger-menu a:focus-visible,
+body header .header_container .header_aside .header_nav_right a:focus-visible,
+body header .header_container .header_aside-right .contact-btn:focus-visible {
+    outline: 2px solid #4A241D;
+    outline-offset: 2px;
+}
+
+@media (max-width: 999px) {
+    body header .header_container .header_aside .burger-menu a:focus-visible {
+        outline-offset: -4px;
+    }
+}
+
+@media (min-width: 1000px) {
+    body header .header_aside .burger-menu a,
+    body header .header_aside .header_nav_right a {
+        font-size: 1.0625rem;
+    }
+
+    body header .header_aside .burger-menu a[aria-current="location"],
+    body header .header_aside .header_nav_right a[aria-current="location"] {
+        background-position: 50% 100%;
+    }
+}
