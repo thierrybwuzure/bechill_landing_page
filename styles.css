@@ -7901,3 +7901,10 @@ body header .contact-btn {
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }
+
+/* Very narrow phones: slightly smaller hints, so "Comment vous appelez-vous ?" is not cut off. */
+@media (max-width: 374px) {
+    .contact-section .contact-form input::placeholder {
+        font-size: 0.875rem;
+    }
+}
