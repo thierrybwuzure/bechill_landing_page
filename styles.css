@@ -5912,3 +5912,47 @@ header {
 .immersion_texte h3 {
     color: #3A1B15;
 }
+
+/* Philosophie: bigger star (2026-12-07, the user: "la star devrait être plus grande"). The star under the paragraph was 25px high; it is now 2.618rem (42px, one golden step up),
+   its width follows the image ratio. The gap above it (32px) is unchanged. To go back, delete this block. */
+.star_icon {
+    height: 2.618rem;
+    width: auto;
+}
+
+/* Philosophie: even gaps between the elements (2026-12-07, the user: "améliore le gap entre les trois éléments"). Measured on the ink (pixel scan, 1440): label to title 35px, title to
+   paragraph 40px, paragraph to star 36px. The title margin goes from 23.2px to 1.1rem (17.6px) and the star margin from 2rem to 1.9rem (30.4px), so the three gaps are about 35px
+   (one beat) instead of 35 / 40 / 36. The label margin (1rem) is unchanged: it is the same as the other section headers. To go back, delete this block. */
+.philo_container h2 {
+    margin-bottom: 1.1rem;
+}
+
+.philo_container .star_icon {
+    margin-top: 1.9rem;
+}
+
+/* Philosophie, finishing pass (2026-12-07, after the frontend-design proposals; the user picked points 1, 3 and 4).
+   1. Paragraph: `text-wrap: balance` and a 36rem (576px) measure, so the three lines have similar lengths instead of a short last line.
+   3. Title: line-height 1.15 -> 1.1 and letter-spacing -0.01em (large Playfair type reads better a little tighter).
+   4. Star: the colour is the gold of the italic title words (`#A07A22`, in `asset/star.svg`; it was the lighter `#C9A84C`), and the section's bottom padding loses half the star's height
+      (1.309rem, 21px) because the star's pointed tips make the space under it look bigger than it measures.
+   To go back, delete this block, restore `#C9A84C` in `asset/star.svg`. */
+.philo_container p {
+    text-wrap: balance;
+    max-width: 36rem;
+}
+
+.philo_container h2 {
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.philo_container {
+    padding-bottom: calc(6.854rem - 1.309rem);
+}
+
+@media (max-width: 767px) {
+    .philo_container {
+        padding-bottom: calc(4.236rem - 1.309rem);
+    }
+}
