@@ -6485,3 +6485,22 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         grid-row: 2 / span 5;
     }
 }
+
+/* FAQ: optical centring of the question mark (2026-12-07, the user: "le point d'interrogation est trop à droite"). The italic "?" has its ink 15.7px right of the centre of its advance box
+   (measured with canvas measureText at 256px: ink 22.0 to 121.6 in a 112.1px advance), so the box centred in the column looked off to the right. Shifted left by 0.0615em (15.7px at 256px). */
+@media (min-width: 768px) {
+
+    .faq-section::after {
+        transform: translateX(-0.0615em);
+    }
+}
+
+/* FAQ: another question mark (2026-12-07, the user: "est-ce que tu peux en trouver un autre ? / un autre ?"; I read it as another "?" drawing). Playfair Display UPRIGHT instead of italic: a straighter, calmer
+   shape whose ink is already centred in its box (canvas measureText: offset -0.3px at 256px), so the optical shift above is cancelled. Same size and colour. Delete this block to go back to the italic one. */
+@media (min-width: 768px) {
+
+    .faq-section::after {
+        font-style: normal;
+        transform: none;
+    }
+}
