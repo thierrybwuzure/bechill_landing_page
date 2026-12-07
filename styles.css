@@ -6410,3 +6410,22 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 .formation_band_students .students_photo {
     border-radius: 0.236rem;
 }
+
+/* Programme (Formation) bigger type and card (2026-12-07, the user: "ok fais 1 d'abord pour formation", point 1 of the frontend proposal: "agrandir la police d'abord"): from 768px the steps are 1.25rem (20px, the
+   intro tier; were 19.2px), the numerals 2rem (32px; were 24px) in a 3.5rem column, and the card is 50rem (800px; was 44rem = 704px) so it fills more of the 1112px column. Phones unchanged.
+   If the sides still feel empty, the next step is the brand drawing at low opacity (point 2, not done). To go back, delete this block. */
+@media (min-width: 768px) {
+
+    .formation_band_programme .formation_programme {
+        max-width: 50rem;
+    }
+
+    #programme li span:not(.programme_num) {
+        font-size: 1.25rem;
+    }
+
+    #programme .programme_num {
+        flex-basis: 3.5rem;
+        font-size: 2rem;
+    }
+}
