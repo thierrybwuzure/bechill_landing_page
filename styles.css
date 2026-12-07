@@ -6936,3 +6936,8 @@ header .contact-btn[aria-current="location"]:hover {
         margin-right: 3rem;
     }
 }
+
+/* Nos soins banner: drawing hidden (2026-12-07, the user: "masque le dessin"). Delete this rule to show the hands drawing again. */
+#soins_header::after {
+    content: none;
+}
