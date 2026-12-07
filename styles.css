@@ -7822,3 +7822,14 @@ footer .social-icons a.social-book img {
 body .formation-hero .hero-lead {
     font-family: 'Playfair Display', serif;
 }
+
+/* Rounder CTAs (2026-12-07, the user: "add more border radius"): 0.618rem (about 10px, was 4px), not a pill (rejected earlier). */
+body .soins .flex a,
+body .formation-hero .hero-button,
+body .nous_trouver .btn.cta,
+body .info-localisation .btn,
+body .contact-section .contact-form button,
+body #top.hero-container .cta1,
+body header .contact-btn {
+    border-radius: 0.618rem;
+}
