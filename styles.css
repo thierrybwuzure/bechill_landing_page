@@ -7390,3 +7390,15 @@ footer .social-icons a.social-book:focus-visible img {
     font-size: 1.272rem;
     white-space: normal;
 }
+
+/* Programme box: bigger step text (2026-12-07, the user: "le contenu de formation dans la box peut être plus grand en font size"). From 768px the eight steps go from 20px to 1.4rem (22.4px) and the numerals from 32px to 2.272rem (36.4px). The selectors repeat the `#programme` ones of the earlier programme block because an ID wins over a class. Phones unchanged. Delete the block to go back. */
+@media (min-width: 768px) {
+
+    #programme li span:not(.programme_num) {
+        font-size: 1.4rem;
+    }
+
+    #programme .programme_num {
+        font-size: 2.272rem;
+    }
+}
