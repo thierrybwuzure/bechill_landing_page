@@ -5151,10 +5151,10 @@ footer .social-icons a {
         line-height: 1.1;
     }
 
-    /* hand logo centred above the title: its centre sits on the middle of the widest title line ("en prenant soin", about 6.66 times the title size) */
+    /* hand logo centred above the title: its centre sits at 2.85 times the title size from the text edge, a little left of the middle of the widest line (3.33 looked too far right) */
     .hero-container .logo_typo {
         align-self: flex-start;
-        margin-left: calc(var(--hero-title-size) * 3.33);
+        margin-left: calc(var(--hero-title-size) * 2.85);
         transform: translateX(-50%);
     }
 
