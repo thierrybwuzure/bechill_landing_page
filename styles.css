@@ -8401,3 +8401,11 @@ body footer .footer_legal {
         background: none;
     }
 }
+
+/* Header Contact: no border or ring; the keyboard focus outline stays */
+html body header .header_aside-right a.contact-btn.contact-btn.contact-btn,
+html body header .header_aside-right a.contact-btn.contact-btn.contact-btn:hover,
+html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-current] {
+    border: 0 !important;
+    box-shadow: none !important;
+}
