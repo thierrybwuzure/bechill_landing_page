@@ -8390,3 +8390,14 @@ html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-butto
 html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
     box-shadow: inset 0 0 0 1px #4A2E22 !important;
 }
+
+/* Footer: no line above the address */
+body footer .footer_legal {
+    border-top: 0;
+}
+
+@media (min-width: 1000px) {
+    body footer .footer_inner::before {
+        background: none;
+    }
+}
