@@ -5885,3 +5885,30 @@ header {
 .soins img {
     box-shadow: none;
 }
+
+/* Immersion: wider text (2026-12-07, the user's request). The text block was 75% of the row (493px at 1440) and the numeral column took all the rest (140px for a numeral about 85px wide),
+   so the paragraphs wrapped on three short lines. From 768px the text now takes everything the numeral column does not need: the numeral column is 5.75rem (92px) from 1100px
+   (tablets keep their own 4.5rem column) and the text fills the rest of the row, 542px at 1440 (was 493), up to the dividers' right edge. Rows keep their 24px gap.
+   To go back, delete this block. */
+@media (min-width: 768px) {
+
+    .immersion_texte {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1100px) {
+
+    .immersion_num {
+        flex: 0 0 5.75rem;
+        width: 5.75rem;
+    }
+}
+
+/* Immersion item titles a little darker (2026-12-07, the user: "les titres devraient être un peu plus foncés", read as the titles of the Immersion list, right after the text-width change).
+   `#4A241D` -> `#3A1B15`, the same dark brown as the FAQ questions (about 15:1 on white). The section titles and the numerals are unchanged. To go back, delete this block. */
+.immersion_texte h3 {
+    color: #3A1B15;
+}

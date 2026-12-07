@@ -482,7 +482,7 @@
         <small class="section_label">CONTACT</small>
         <h2 class="section_title">Parlons<br><span>ensemble</span></h2>
         <div class="contact_layout">
-            <form class="contact-form">
+            <form class="contact-form" action="contact.php" method="post">
                 <label class="field"><span>Prénom</span>
                     <input type="text" name="prenom" placeholder="Ex. Marie" autocomplete="given-name" required></label>
                 <label class="field"><span>Email ou téléphone</span>
@@ -490,7 +490,9 @@
                         autocomplete="email" required></label>
                 <label class="field"><span>Message</span>
                     <textarea name="message" placeholder="Quel soin vous intéresse ? Quels jours vous conviennent ?" required></textarea></label>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <button type="submit">Envoyer le message</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
             </form>
 
             <div class="contact_photo">
@@ -505,7 +507,7 @@
 
     <footer>
         <div class="footer_inner">
-            <img class="footer_logo" src="./asset/BE CHILL blanc  logo.png" alt="Be Chill" width="981" height="855">
+            <img class="footer_logo" src="./asset/footer-logo-bechill.png" alt="Be Chill" width="940" height="1000">
             <div class="social-icons">
                 <div class="social-icons-layout">
                     <a class="social-left" href="https://www.tiktok.com/@bechill.massages" target="_blank" rel="noopener noreferrer"
