@@ -5096,3 +5096,27 @@ footer .social-icons a {
         line-height: 1.65;
     }
 }
+
+/* Type sizes made consistent (2026-12-07, the user agreed to the proposal after the size audit). Three tiers on desktop (768px and up): intro paragraphs 20px (Philosophie,
+   Savoir-faire), body copy 19.2px (Immersion, the eight steps, FAQ answers; Nos soins, Son parcours, addresses and reviews already were), main buttons 16px like the hero
+   button. Under 768px the body keeps 16px and the intro 17.6px, only the buttons go to 16px. Notes (hours note, small print) stay at 16px. */
+
+.soins .flex a,
+.nous_trouver .btn.cta,
+.contact-form button,
+.formation-hero .hero-button {
+    font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+
+    .formation-hero .hero-lead {
+        font-size: 1.25rem;
+    }
+
+    .immersion_texte p,
+    #programme li span:not(.programme_num),
+    .faq-item p {
+        font-size: 1.2rem;
+    }
+}
