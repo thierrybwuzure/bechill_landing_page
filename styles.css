@@ -5530,3 +5530,26 @@ header {
         opacity: 0.8;
     }
 }
+
+/* Uccle after "Nous trouver" (2026-12-07, the user: "c'est trop en deux lignes, mets Uccle Belgique après Nous trouver"): the tagline is back to one line; "Uccle · Belgique" is a plain text (not a link)
+   right after the navbar links, from 1200px, pale gold uppercase 14px with a fine vertical line before it. The second-line rules above no longer apply (the span is gone). */
+.header_place {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .header_place {
+        display: block;
+        margin: 0 0 0 1rem;
+        padding-left: 1rem;
+        border-left: 1px solid rgba(232, 213, 163, 0.35);
+        font-family: 'Jost', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 300;
+        line-height: 1.3;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #E8D5A3;
+        white-space: nowrap;
+    }
+}
