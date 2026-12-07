@@ -5717,3 +5717,9 @@ header {
 .contact-form textarea {
     min-height: calc(3.25rem * var(--golden-ratio) * var(--golden-ratio) * var(--golden-ratio));
 }
+
+/* FAQ questions a little darker (2026-12-07, the user's request): `#4A241D` -> `#3A1B15` (same hue, about 15:1 on white; was about 13:1). The answers stay `#7A6B5E`, so the
+   gap between question and answer is wider. The Immersion item titles keep `#4A241D`. To go back, delete this block. */
+.faq-item summary {
+    color: #3A1B15;
+}
