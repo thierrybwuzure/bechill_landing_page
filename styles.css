@@ -5234,3 +5234,9 @@ footer .social-icons a {
 .hero-container .hero-p2 {
     font-family: 'Jost', sans-serif;
 }
+
+/* Hero button in lower case (2026-12-07, the user: "utilise des minuscules pour le bouton"): "S'offrir un instant" as written in the HTML, no uppercase transform, tracking 0.01em (it was 0.12em for capitals). */
+.hero-container .cta1 {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
