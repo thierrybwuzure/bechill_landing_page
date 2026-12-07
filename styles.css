@@ -8348,3 +8348,30 @@ body footer {
         background: url("asset/star.svg") center / contain no-repeat;
     }
 }
+
+/* Header Contact smaller (2026-12-08): 38px tall to the eye; the invisible edge keeps a 44px tap area. */
+body header .header_aside-right a.contact-btn.contact-btn {
+    position: relative;
+    box-sizing: border-box;
+    height: 2.382rem;
+    min-height: 0;
+    padding-block: 0;
+    padding-inline: 1.236rem;
+    letter-spacing: 0.1em;
+    width: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+}
+
+body header .header_aside-right a.contact-btn.contact-btn::after {
+    content: "";
+    position: absolute;
+    inset: -0.236rem 0;
+}
+
+@media (max-width: 479px) {
+    body header .header_aside-right a.contact-btn.contact-btn {
+        padding-inline: 0.854rem;
+        letter-spacing: 0.08em;
+    }
+}
