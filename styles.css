@@ -6167,3 +6167,64 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     border-radius: 999px;
     padding-inline: 1.618rem;
 }
+
+/* Savoir-faire: the straight row of four again, pitch bigger (2026-12-07, the user: "revert it et utilise la disposition non modifiée"): the two-row and 2 x 2 grid layouts are removed, so the pills are
+   the original single row of four (945px at 1440, stacked below 1000px). Only the pitch keeps its larger size from 1000px (20px -> 1.59rem = 25.4px, 40rem measure), as asked just before. */
+@media (min-width: 1000px) {
+
+    .formation-hero .hero-lead {
+        font-size: 1.59rem;
+        line-height: 1.5;
+        max-width: 40rem;
+    }
+}
+
+/* Savoir-faire, all the elements improved on the straight row (2026-12-07, the user: "improve it", "tous les éléments", "pas que les pastilles"). Measured at 1440: label 14px, title 52px, pitch 25.4px,
+   pills 14px, button 16px, gaps 26 / 26 / 42 / 42px and the content centred in the band (132px above and below), so the rhythm is kept; what changes is the finish:
+   (1) pitch `text-wrap: balance` (even lines instead of a long first line) and 92% white (was 86%); (2) a soft dark text-shadow under the title and the pitch for legibility on the photo;
+   (3) pills 15px (0.9375rem) with 0.12em tracking, the size step towards the 16px button, same 51px height; (4) the label gets a little more tracking (0.18em) as the quiet top of the stack.
+   Phones and tablets keep their sizes except the shadow and the balance. To go back, delete this block. */
+.formation-hero .hero-lead {
+    text-wrap: balance;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 18px rgba(19, 10, 5, 0.45);
+}
+
+.formation-hero .hero-title {
+    text-shadow: 0 2px 24px rgba(19, 10, 5, 0.4);
+}
+
+@media (min-width: 1000px) {
+
+    .formation-hero .hero-credentials span {
+        font-size: 0.9375rem;
+        letter-spacing: 0.12em;
+    }
+
+    .formation-hero .hero-tag {
+        letter-spacing: 0.18em;
+    }
+}
+
+/* Savoir-faire pills like the designers (2026-12-07, the user: "je voulais dire remets-les comme les designers"): Figma Dev team, Desktop - 1, band 33:163: two rows in a 600px column, row 1 = Magic Hands
+   + École reconnue (x 148-450, centre 299), row 2 = Diplôme esthétique + Techniques internationales (x 99-534, centre 316), i.e. natural widths, centred, with row 2 a hair to the right (+16px,
+   which is the designers' own stagger). From 1000px: the row is capped at 36rem so the pills wrap 2 + 2, and row 2 is `translateX(1rem)`. The current style (cream, full radius, colours, 0.618rem gap) and
+   the finish pass above are kept. Phones and tablets stay stacked. To go back to one straight row, delete this block. */
+@media (min-width: 1000px) {
+
+    .formation-hero .hero-credentials {
+        max-width: 36rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 0.618rem;
+    }
+
+    .formation-hero .hero-credentials span:nth-child(n+3) {
+        transform: none; /* was translateX(1rem): row 2 back on the centre axis (the user: "décale la deuxième ligne un peu vers la gauche pour un meilleur équilibre") */
+    }
+}
+
+/* Savoir-faire: wider letter-spacing on "du geste juste" (2026-12-07, the user's request): the gold italic span of the title, 0.06em (was normal). Only that span; delete this block to go back. */
+.formation-hero .hero-title span {
+    letter-spacing: 0.06em;
+}
