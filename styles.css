@@ -7009,3 +7009,92 @@ header .contact-btn[aria-current="location"]:hover {
 #soins_header {
     padding-block: 2.618rem;
 }
+
+/* Footer: "Be Chill" in large (2026-12-07, "que faudrait-il mettre mais qui reste sobre, peut-être Be Chill en grand?" then "ok"): the footer logo is the hand drawing WITH the "Be Chill" lettering
+   (`asset/footer-logo-bechill.png`, 940 x 1000, cropped from `BE CHILL blanc  Typo+logo.png`, white on transparent) instead of the hands alone (136px). 17rem (272px) wide on desktop, 12.5rem (200px) on phones,
+   centred, nothing else in the footer changes (icons, gold hairline, address line). Delete this block and put `BE CHILL blanc  logo.png` back in index.html to go back. */
+.footer_logo {
+    width: 12.5rem;
+}
+
+@media (min-width: 768px) {
+
+    .footer_logo {
+        width: 17rem;
+    }
+}
+
+/* Footer review (2026-12-07, "appelle le front end pour améliorer le footer"). Measured at 1440 and 390: the vertical rhythm is already on the phi scale (68px above the logo, 26px logo to icons, 42px icons to hairline,
+   26px hairline to text, 42px under the text: 42 / 26 = 1.615), the three icons are 44px targets on a 60px pitch, the legal line is one line at 736px (stacked on phones), text 14px at 78% white (about 9:1). Nothing
+   there is changed. One real defect: the phone number is a tap-to-call link only 25px tall (the global minimum for touch is 44px, WCAG 2.5.8 asks 24px but the site's own rule is 44px). Its hit area is now 44px
+   (padding 9.5px with equal negative margin, so the layout does not move). Not changed on purpose: no navigation links (the client removed them), no extra copy. */
+.footer_phone a {
+    display: inline-block;
+    padding-block: 0.594rem;
+    margin-block: -0.594rem;
+}
+
+/* Footer: social icons on the legal line (2026-12-07, the user chose option 3 for "les liens réseaux sociaux, dispositions dans le footer ?"). From 1000px the footer is a grid on the 1112px column (the
+   edges of every section: 157 to 1269px at 1440): the logo + "Be Chill" centred on top, a fine gold hairline across the whole column, then ONE row under it: address, phone and (c) on the left, the three icons on the
+   right (the legal text is left-aligned there). Below 1000px nothing changes (everything centred and stacked, icons under the logo). The hairline is a pseudo-element of the footer so it spans both columns.
+   Delete this block to go back to the icons under the logo. */
+@media (min-width: 1000px) {
+
+    .footer_inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        max-width: min(1112px, 100%);
+        width: 100%;
+    }
+
+    .footer_logo {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .footer_inner::before {
+        content: "";
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: 1px;
+        margin-top: 2.618rem;
+        background: rgba(232, 213, 163, 0.25);
+    }
+
+    footer .footer_legal {
+        grid-column: 1;
+        grid-row: 3;
+        position: static;
+        left: auto;
+        transform: none;
+        width: auto;
+        margin: 1.618rem 0 0;
+        padding-top: 0;
+        border-top: 0;
+        text-align: left;
+    }
+
+    footer .social-icons {
+        grid-column: 2;
+        grid-row: 3;
+        margin: 1.618rem 0 0;
+        justify-self: end;
+    }
+}
+
+/* Footer legal line centred from 600 to 999px (found while checking option 3): the old trick `left: 50%; transform: translateX(-50%)` with a 720px box put the line 39px off-centre at 768px and 23px past the
+   left edge of the screen (legal box x = -23 to 697 on a 753px page). Below 1000px the line is now a normal centred block (static, full width of the 40rem column, wrapping onto two lines). 1000px and up keep the
+   grid of the previous block, phones keep their stack. */
+@media (min-width: 600px) and (max-width: 999px) {
+
+    footer .footer_legal {
+        position: static;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 40rem;
+    }
+}
+
