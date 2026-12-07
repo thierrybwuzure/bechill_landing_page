@@ -5467,3 +5467,21 @@ header {
 .contact-btn[aria-current="location"]:hover {
     color: #130a05;
 }
+
+/* Header Contact in the same cream as the links (2026-12-07, the user: "oui"): `#FAF8F3` instead of pure white; hover and focus keep the gold fill with dark text. */
+.contact-btn {
+    color: #FAF8F3;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+    color: #130a05;
+}
+
+.contact-btn[aria-current="location"] {
+    color: #FFD074;
+}
+
+.contact-btn[aria-current="location"]:hover {
+    color: #130a05;
+}
