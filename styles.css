@@ -5576,33 +5576,6 @@ header {
     }
 }
 
-.burger_note {
-    display: none;
-}
-
-@media (max-width: 999px) {
-    .burger-menu .burger_note {
-        display: block;
-        margin: 0;
-        padding: 1rem 1.618rem 1.618rem 1rem;
-        border-top: 1px solid rgba(232, 213, 163, 0.2);
-        font-family: 'Jost', sans-serif;
-        font-size: 0.9375rem;
-        font-weight: 300;
-        line-height: 1.4;
-        color: #E8D5A3;
-    }
-
-    .burger-menu .burger_note span {
-        display: block;
-        margin-top: 0.382rem;
-        font-size: 0.875rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.8;
-    }
-}
-
 /* The global `button:hover` fill (gold) must not colour the burger now that it is a <button> (2026-12-07). */
 .header_burger-btn,
 .header_burger-btn:hover,
