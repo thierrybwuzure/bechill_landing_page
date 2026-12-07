@@ -8005,3 +8005,16 @@ body #top.hero-container .cta1:not(:hover) {
 body #top.hero-container .cta1:hover {
     box-shadow: inset 0 0 0 1px #4A241D, 0 0.382rem 1rem rgba(0, 0, 0, 0.2);
 }
+
+/* Savoir-faire: a subtle shadow on the other elements (2026-12-07, the user's request). Text gets a short, tight shadow (not the wide halo removed earlier); the pills take the button's shadow. */
+body .formation-hero .section_label,
+body .formation-hero .hero-tag,
+body .formation-hero .hero-title,
+body .formation-hero .hero-title span,
+body .formation-hero .hero-lead {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+body .formation-hero .hero-credentials span {
+    box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
+}
