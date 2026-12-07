@@ -8375,3 +8375,18 @@ body header .header_aside-right a.contact-btn.contact-btn::after {
         letter-spacing: 0.08em;
     }
 }
+
+/* Buttons: espresso brown */
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
+    background-color: #4A2E22 !important;
+    border-color: #4A2E22 !important;
+}
+
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):hover {
+    border-color: #4A2E22 !important;
+    color: #4A2E22 !important;
+}
+
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
+    box-shadow: inset 0 0 0 1px #4A2E22 !important;
+}
