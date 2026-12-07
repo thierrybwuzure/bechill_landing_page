@@ -6771,3 +6771,41 @@ header .contact-btn[aria-current="location"]:hover {
         margin-top: 2.5rem;
     }
 }
+
+/* Avis clients full width (2026-12-07, the user: "peut-être mettre la section avis client en full width"). The strip now runs edge to edge (100% of the page, was the 1112px column) with the
+   same edge fade; the number of cards per view is unchanged (3 from 1100px, 2 from 768px, one and a bit on phones), so the cards are wider (about 447px at 1440, was 343px) and the marquee has more
+   room. The label and the rating row stay centred on the page; the section's padding is unchanged (6.854rem above and below, 4.236rem on phones). Delete this block to go back to the column. */
+.reviews_viewport {
+    width: 100%;
+    margin-inline: 0;
+}
+
+/* Avis clients: a little less than full width (2026-12-07, the user: "un peu moins full"). From 768px the strip has a side margin of 4.236rem (68px, phi^3 rem) at most on each side, shrinking with the page
+   (4.8vw below that, 24px minimum): 1289px wide at 1440 (the page is 1425), between the 1112px column and the full width. Phones stay full width (the next card peeks). Cards: about 401px at 1440. Delete this block to go
+   back to the full width. */
+@media (min-width: 768px) {
+
+    .reviews_viewport {
+        width: calc(100% - 2 * clamp(1.5rem, 4.8vw, 4.236rem));
+        margin-inline: auto;
+    }
+}
+
+/* Avis clients: more space above the rating row (2026-12-07, the user: "ligne avis vérifiés trop près des avis"). The gap from the cards to the "4.9/5 · 15 avis vérifiés" row goes from 2.618rem (42px) to
+   4.236rem (68px) on desktop and tablets, and from 1.618rem to 2.618rem (42px) on phones; the section padding is reduced by the same difference at the bottom is NOT done (the bottom white space grows). Delete to go back. */
+.reviews_rating {
+    margin-top: 2.618rem;
+}
+
+@media (min-width: 768px) {
+
+    .reviews_rating {
+        margin-top: 4.236rem;
+    }
+}
+
+/* Reviews: a larger name (2026-12-07, the user: "le nom plus grand"). The signature goes from 15px to 1.125rem (18px, one step below the 21.6px quote) at all widths, weight 500 and colour unchanged.
+   Delete this block to go back to 15px. */
+.review-card span {
+    font-size: 1.125rem;
+}
