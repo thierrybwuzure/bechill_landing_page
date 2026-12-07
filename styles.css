@@ -5349,3 +5349,24 @@ footer .social-icons a {
 .contact-btn:focus-visible {
     color: #130a05;
 }
+
+/* TRIAL (2026-12-07, the user: "essaie avec le logo au milieu"): desktop navbar with the logo centred, the links on the left and Contact on the right (option 1 of the earlier proposal).
+   The two sides are `flex: 1` so the logo is on the exact centre. Revert: delete this block (logo left, links and Contact right come back). */
+@media (min-width: 1000px) {
+    .header_aside-left {
+        order: 0;
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .header_center {
+        order: 1;
+        flex: 0 0 auto;
+    }
+
+    .header_aside-right {
+        order: 2;
+        flex: 1;
+        justify-content: flex-end;
+    }
+}
