@@ -5426,7 +5426,7 @@ header::before {
     position: absolute;
     inset: 0 0 auto 0;
     height: 200%;
-    background: linear-gradient(to bottom, rgba(44, 40, 34, 0.9), rgba(44, 40, 34, 0));
+    background: linear-gradient(to bottom, rgba(19, 10, 5, 0.9), rgba(19, 10, 5, 0));
     pointer-events: none;
     transition: opacity 0.35s ease;
 }
@@ -5453,15 +5453,5 @@ header.is-solid::before {
     }
 }
 
-/* Header colour = the hero button colour (2026-12-07, the user: "donne la même couleur de fond que le bouton du héros"): the solid header, its top gradient and the burger menu panel are
-   `#2C2822` (the `.cta1` background) instead of `#130a05`. The footer and the Savoir-faire overlay keep `#130a05`. */
-.burger-menu {
-    background: #2C2822;
-}
-
-@media (min-width: 1000px) {
-    .burger-menu,
-    .burger-menu.open {
-        background: none;
-    }
-}
+/* Header colour after scrolling only (2026-12-07, the user: "je voulais dire après avoir scrollé"): `#2C2822`, the hero button colour, is only the solid header (`header.is-solid`);
+   the top gradient over the photo and the burger menu panel are back to `#130a05`. */
