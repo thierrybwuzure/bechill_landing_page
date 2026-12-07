@@ -5240,3 +5240,14 @@ footer .social-icons a {
     text-transform: none;
     letter-spacing: 0.01em;
 }
+
+/* Other buttons in lower case too (2026-12-07, the user: "pareil pour les autres boutons"): Réserver (x4), Découvrir la formation, Nous trouver, Envoyer le message, like the hero button;
+   tracking 0.01em instead of the 0.12em made for capitals. The header Contact button was already in normal case. */
+.soins .flex a,
+.soins_container .flex a,
+.formation-hero .hero-button,
+.nous_trouver .btn.cta,
+.contact-form button {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
