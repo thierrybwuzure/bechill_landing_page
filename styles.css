@@ -5485,3 +5485,33 @@ header {
 .contact-btn[aria-current="location"]:hover {
     color: #130a05;
 }
+
+/* Tagline in the navbar (2026-12-07, the user: "massage personnalisé... dans la nav à droite du logo"): desktop only from 1200px (it needs about 300px between the centred logo and Contact),
+   absolutely placed to the right of the logo so the logo stays centred; a fine vertical line separates it from the logo. Hidden below 1200px (burger and narrow desktops). */
+.header_tagline {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .header_center {
+        position: relative;
+    }
+
+    .header_tagline {
+        display: block;
+        position: absolute;
+        left: calc(100% + 1.618rem);
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
+        padding-left: 1.618rem;
+        border-left: 1px solid rgba(232, 213, 163, 0.35);
+        font-family: 'Jost', sans-serif;
+        font-size: 0.9375rem;
+        font-weight: 300;
+        line-height: 1.3;
+        letter-spacing: 0.02em;
+        color: #E8D5A3;
+        white-space: nowrap;
+    }
+}
