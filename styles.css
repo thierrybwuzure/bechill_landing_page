@@ -5186,7 +5186,7 @@ footer .social-icons a {
 body *,
 body *::before,
 body *::after {
-    font-family: 'Lora', serif !important;
+    font-family: 'Bodoni Moda', serif !important;
 }
 
 /* Hero: all text centred at every width (2026-12-07, the user's request); the centred desktop trial above only covered desktop, and phones/tablets could still be left-aligned. */
