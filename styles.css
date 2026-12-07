@@ -5188,3 +5188,22 @@ body *::before,
 body *::after {
     font-family: 'Lora', serif !important;
 }
+
+/* Hero: all text centred at every width (2026-12-07, the user's request); the centred desktop trial above only covered desktop, and phones/tablets could still be left-aligned. */
+.hero-container {
+    align-items: center;
+    text-align: center;
+}
+
+.hero-container small,
+.hero-p1,
+.hero-p2 {
+    text-align: center;
+    margin-inline: auto;
+}
+
+.hero-container .logo_typo,
+.hero-container .cta1 {
+    align-self: center;
+    margin-inline: auto;
+}
