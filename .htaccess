@@ -1,4 +1,4 @@
-# Ne jamais servir le fichier de notes pour Claude Code
-<Files "CLAUDE.md">
+# Ne jamais servir les fichiers de notes (Markdown)
+<FilesMatch "\.(md|MD)$">
     Require all denied
-</Files>
+</FilesMatch>
