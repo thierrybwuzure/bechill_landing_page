@@ -6657,3 +6657,29 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2.618fr);
     }
 }
+
+/* Header and footer in charcoal instead of near-black (2026-12-07, the user: "pour le header et footer une couleur charbon plutôt que noir"). One neutral warm charcoal, #3A3835 (header was #2C2822,
+   footer #130a05): header bar, burger panel, footer, back-to-top button (92%) and the header Contact hover (one step deeper, #2B2927). Pale text on it: cream #FAF8F3 about 11:1, pale gold #E8D5A3 about
+   8:1, gold #FFD074 about 9:1 (computed from the colours); footer text white at 78% about 7:1. The hero button, the Savoir-faire overlay and the Réserver hovers keep their own colours. Delete this block to go back. */
+header {
+    background-color: #3A3835;
+}
+
+.burger-menu {
+    background: #3A3835;
+}
+
+footer {
+    background-color: #3A3835;
+}
+
+#toTop,
+.to-top,
+.back_to_top {
+    background-color: rgba(58, 56, 53, 0.92);
+}
+
+header .contact-btn:hover,
+header .contact-btn[aria-current="location"]:hover {
+    background-color: #2B2927;
+}
