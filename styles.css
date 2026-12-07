@@ -7849,6 +7849,24 @@ body header .contact-btn {
     }
 }
 
+/* Header Contact with a thin pale-gold border (2026-12-07, the user's request). */
+body header .contact-btn {
+    border: 1px solid rgba(232, 213, 163, 0.55);
+}
+
+/* Header Contact: cream hover like the other buttons, smaller radius (2026-12-07, the user's request): 0.382rem (6px, was 0.618rem). */
+body header .contact-btn {
+    border-radius: 0.382rem;
+}
+
+body header .contact-btn:hover,
+body header .contact-btn[aria-current="location"]:hover {
+    background-color: #FAF8F3;
+    border-color: #FAF8F3;
+    color: #4A241D;
+    box-shadow: none;
+}
+
 /* Heavier button text on hover (2026-12-07, the user: "too thin"): a fine stroke in the text colour, so the buttons do not change width as a weight change would. */
 body .soins .flex a:hover,
 body .formation-hero .hero-button:hover,
@@ -7861,6 +7879,13 @@ body #top.hero-container .cta1:hover {
 
 body header .contact-btn:hover {
     -webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Header Contact in capitals (2026-12-07, the user's request), tracked like the other capital buttons; a size step down so the word does not look larger than the links. */
+body header .contact-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.9375rem;
 }
 
 /* Nous trouver map a step taller (2026-12-07, the user's question): ratio phi squared (2.618 : 1) instead of 3.236 : 1; phones unchanged. */
@@ -7915,4 +7940,24 @@ body .contact-section .contact-form textarea:focus {
     border-color: #5F7C87;
     box-shadow: 0 0 0 3px rgba(179, 198, 204, 0.7);
     outline: none;
+}
+
+/* Header Contact: pale-gold text and border (2026-12-07, the user's request), also while the Contact section is on screen. Hover is unchanged. */
+body header .contact-btn:not(:hover),
+body header .contact-btn[aria-current="location"]:not(:hover) {
+    color: #E8D5A3;
+    border-color: #E8D5A3;
+}
+
+/* Header Contact heavier, resting and hover (2026-12-07, the user's request): weight 500 (was 300). The hover stroke is no longer needed. */
+body header .contact-btn,
+body header .contact-btn:hover {
+    font-weight: 500;
+    -webkit-text-stroke: 0;
+}
+
+/* Keep the 1px border on hover, so the button does not change size. */
+body header .contact-btn:hover {
+    border-width: 1px;
+    border-style: solid;
 }
