@@ -5146,9 +5146,9 @@ footer .social-icons a {
         line-height: 1.1;
     }
 
-    /* wider text column (the face starts at about 57% of the width, the title lines sit above it) and no subtitle on desktop (the designers' hero has none) */
+    /* text column 44% of the width, so the title takes 4 lines and stays clear of the nose (a 56% column put the second line on the nose; the face starts at about 57%) and no subtitle on desktop (the designers' hero has none) */
     .hero-container > *:not(.hero-video) {
-        max-width: min(52rem, 56vw);
+        max-width: min(40rem, 44vw);
     }
 
     .hero-container .hero-p2 {
