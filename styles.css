@@ -7848,3 +7848,17 @@ body header .contact-btn {
         align-self: flex-end;
     }
 }
+
+/* Heavier button text on hover (2026-12-07, the user: "too thin"): a fine stroke in the text colour, so the buttons do not change width as a weight change would. */
+body .soins .flex a:hover,
+body .formation-hero .hero-button:hover,
+body .nous_trouver .btn.cta:hover,
+body .info-localisation .btn:hover,
+body .contact-section .contact-form button:hover,
+body #top.hero-container .cta1:hover {
+    -webkit-text-stroke: 0.35px currentColor;
+}
+
+body header .contact-btn:hover {
+    -webkit-text-stroke: 0.5px currentColor;
+}
