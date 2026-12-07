@@ -5515,3 +5515,18 @@ header {
         white-space: nowrap;
     }
 }
+
+/* Uccle moved to the navbar (2026-12-07, the user: "bouge aussi Uccle"): "Uccle · Belgique" is a second line under the tagline (small, pale gold at 80%, tracking .08em); the hero no longer has the line. */
+@media (min-width: 1200px) {
+    .header_tagline {
+        line-height: 1.25;
+    }
+
+    .header_tagline-place {
+        display: block;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+}
