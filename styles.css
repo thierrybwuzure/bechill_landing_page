@@ -6504,3 +6504,78 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         transform: none;
     }
 }
+
+/* Programme (Formation), option B (2026-12-07, the user: "fais B pour formation"): aligned like the FAQ. From 768px the band is a grid on the 1112px column, columns 1 : 1.618 (label and title
+   on the left, left-aligned, the card on the right: 658px at 1440, right edge on the column edge). Under the title, in the free left space, the brand drawing of the hands (asset/BE CHILL illu.png,
+   the one of Immersion) in the site gold at low opacity, decorative (a pseudo-element, not read out). Replaces the centred header and the 800px card. Phones unchanged. Delete this block to go back. */
+@media (min-width: 768px) {
+
+    .formation_band_programme {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+        column-gap: 3rem;
+        align-items: start;
+        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
+    }
+
+    .formation_band_programme .section_label,
+    .formation_band_programme .section_title {
+        grid-column: 1;
+        text-align: left;
+    }
+
+    .formation_band_programme .formation_programme {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        width: auto;
+        max-width: none;
+        margin: 0;
+    }
+
+    .formation_band_programme::after {
+        content: "";
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: start;
+        margin-top: 2.618rem;
+        width: 72%;
+        aspect-ratio: 1.19 / 1;
+        background-color: #A07A22;
+        opacity: 0.35;
+        -webkit-mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
+        mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
+        pointer-events: none;
+    }
+}
+
+@media (min-width: 768px) {
+
+    .formation_band_programme .section_label,
+    .formation_band_programme .section_title {
+        padding-inline: 0;
+        margin-inline: 0;
+    }
+}
+
+/* the card spans three rows: the extra height goes to the last row (under the title, where the drawing is), not between the label and the title */
+@media (min-width: 768px) {
+
+    .formation_band_programme {
+        grid-template-rows: auto auto 1fr;
+    }
+}
+
+/* Programme option B: the label-to-title gap was 54px (the title's own top margin); 16px like the FAQ header */
+@media (min-width: 768px) {
+
+    .formation_band_programme .section_title {
+        margin-top: 1rem;
+    }
+}
+
+@media (min-width: 768px) {
+
+    .formation_band_programme .section_label {
+        margin-bottom: 0;
+    }
+}
