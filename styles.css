@@ -6463,3 +6463,25 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         margin-top: 0;
     }
 }
+
+/* Son parcours: the title in the text column (2026-12-07, the user: "aligne le titre avec le texte"). From 768px the title sits in column 2 on the paragraphs' left edge, and the photo
+   (column 1) spans from the title row to the last paragraph, so its top is level with the title. Delete this block to put the title back over the photo. */
+@media (min-width: 768px) {
+
+    .formation_bio > .section_title {
+        grid-column: 2;
+    }
+
+    .formation_bio > .formation_bio_photo {
+        grid-row: 1 / span 6;
+    }
+}
+
+/* Son parcours: the photo level with the paragraphs (2026-12-07, the user: "aligne la photo avec le paragraphe"; replaces the rows 1-6 span of the block above). From 768px the photo spans
+   rows 2 to 6, so its top edge is level with the first paragraph and its bottom with the last one; the title stays alone in column 2 above the text. Delete this block to go back to the photo level with the title. */
+@media (min-width: 768px) {
+
+    .formation_bio > .formation_bio_photo {
+        grid-row: 2 / span 5;
+    }
+}
