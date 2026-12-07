@@ -5150,4 +5150,10 @@ footer .social-icons a {
     .hero-container > *:not(.hero-video) {
         max-width: min(40rem, 44vw);
     }
+
+    /* subtitle on two lines ("Massage personnalisé &" / "rituels de bien-être à Uccle") */
+    .hero-container .hero-p2 {
+        max-width: 25rem;
+        text-wrap: balance;
+    }
 }
