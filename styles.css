@@ -5142,9 +5142,20 @@ footer .social-icons a {
         background-position: 0 0, center 31%;
     }
 
+    .hero-container {
+        --hero-title-size: clamp(2.25rem, 3.9vw, 3.9rem);
+    }
+
     .hero-p1 {
-        font-size: clamp(2.25rem, 3.9vw, 3.9rem);
+        font-size: var(--hero-title-size);
         line-height: 1.1;
+    }
+
+    /* hand logo centred above the title: its centre sits on the middle of the widest title line ("en prenant soin", about 6.66 times the title size) */
+    .hero-container .logo_typo {
+        align-self: flex-start;
+        margin-left: calc(var(--hero-title-size) * 3.33);
+        transform: translateX(-50%);
     }
 
     /* text column 44% of the width, so the title takes 4 lines and stays clear of the nose (a 56% column put the second line on the nose; the face starts at about 57%) */
