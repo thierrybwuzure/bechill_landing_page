@@ -5218,20 +5218,6 @@ footer .social-icons a {
     }
 }
 
-/* Hero button shaped like the buttons of the javier-suarez hero (2026-12-07, the user: "style la forme des boutons comme ceux du hero de javier mais garde les couleurs"):
-   pill (radius 999px), 52px tall, padding 0 28px, width fitted to the text, 1px border; colours (#2C2822, cream text, #b39357 hover) and the uppercase DM Sans text are unchanged. */
-.hero-container .cta1 {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: auto;
-    height: 3.25rem;
-    padding: 0 1.75rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
-}
-
 /* Phones: the place goes on its own line (no dangling dot at the end of the first line). */
 @media (max-width: 699px) {
     .hero-note-sep {
