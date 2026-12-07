@@ -7242,3 +7242,18 @@ footer .social-icons a.social-book:focus-visible img {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-madero.jpg");
     background-position: center 24%;
 }
+
+/* Savoir-faire photo moved toward the top (2026-12-07, "centre it more to top"): `center 24%` -> `center 8%`, so the top of the tools (the cup and the pink roller) is in view and the lower towel is cropped. Delete the block to go back to 24%. */
+.formation-hero {
+    background-position: center 8%;
+}
+
+/* Savoir-faire photo toward the bottom (2026-12-07, "sorry, to the bottom"): `center 8%` -> `center 50%`, so the wooden spatula and the lit towel come into view and the top of the tools is cropped. Delete the block to go back to 8%. */
+.formation-hero {
+    background-position: center 50%;
+}
+
+/* Savoir-faire photo, a bit less low (2026-12-07, "less"): `center 50%` -> `center 35%`, between the earlier 24% and 50%. Delete the block to go back to 50%. */
+.formation-hero {
+    background-position: center 35%;
+}
