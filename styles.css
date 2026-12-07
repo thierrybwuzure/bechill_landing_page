@@ -6062,3 +6062,73 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         padding-inline: 0.618rem;
     }
 }
+
+/* Immersion redrawn like the designers' desktop version (2026-12-07, the user: "redessine l'immersion comme la version desktop" of the Dev team Figma, file t2OGECnXiNcFB2qzfLftZq,
+   frame Desktop - 1, section 33:118; "mais garde les couleurs actuelles"). Structure taken from the mockup: no white card (items sit on the section, numerals on the column edge like the title),
+   56px numerals in a fixed 80px column, TOP-aligned with the item title (not centred), items about 145px tall on thin hairlines (32px above and below the content, the 66px numeral margins that
+   used to force 203px are zeroed), title 0.618rem above a two-line text. Kept from the site, not the mockup: all colours (cream section, brown titles, gold numerals and hairlines), the type
+   sizes (24px titles, 19.2px text) and the hands drawing in the right column. Phones are untouched. To go back, delete this block. */
+@media (min-width: 768px) {
+
+    .immersion_container .immersion_box {
+        padding-block: 2rem;
+        padding-inline: 0;
+        align-items: flex-start;
+        gap: 0;
+        background-color: transparent;
+    }
+
+    .immersion_container .immersion_num {
+        flex: 0 0 5rem;
+        width: 5rem;
+        margin: 0;
+        justify-content: flex-start;
+        font-size: 3.5rem;
+        line-height: 1;
+    }
+
+    .immersion_container .immersion_texte {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    .immersion_container .immersion_texte h3 {
+        margin: 0 0 0.618rem;
+        line-height: 1.272;
+    }
+
+    .immersion_container .immersion_texte p {
+        margin: 0;
+        line-height: 1.7;
+    }
+}
+
+/* Immersion, white space under the list (2026-12-07, the user: "ajoute le white space nécessaire en dessous de immersion box"): from 768px the section's bottom padding is
+   6.854rem minus the last item's own 2rem, so the text of the last item ends exactly 6.854rem (110px) above the end of the section, the same as the space above the label
+   (it was 43px). Phones already had 67px under the text for 68px above. To go back, delete this block. */
+@media (min-width: 768px) {
+    .immersion_container {
+        padding-bottom: calc(6.854rem - 2rem);
+    }
+}
+
+/* Immersion on phones, one background (2026-12-07, the user: "vérifie en mobile, immersion box a des problèmes avec le bg des line break qui n'ont pas la même couleur"):
+   under 768px the section header and the five items were white (`#fff`) on the cream section and the 8px margins of the hairlines showed cream stripes between the white boxes,
+   so the colours alternated white / cream / white. Header and items are now transparent (everything on the cream `#faf8f3`, as from 768px), the items lose their 0.618rem side padding
+   (the card is gone) and the numerals take the gold of the desktop numerals, `#A07A22` (they were a rose `#A87B75`). To go back, delete this block. */
+@media (max-width: 767px) {
+
+    .immersion_container .immersion_header,
+    .immersion_container .immersion_box {
+        background-color: transparent;
+    }
+
+    .immersion_container .immersion_box {
+        padding-inline: 0;
+    }
+
+    .immersion_container .immersion_num {
+        color: #A07A22;
+    }
+}
