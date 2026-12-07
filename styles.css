@@ -6228,3 +6228,30 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 .formation-hero .hero-title span {
     letter-spacing: 0.06em;
 }
+
+/* Savoir-faire button in capitals (2026-12-07, the user's request): "DÉCOUVRIR LA FORMATION" with 0.12em tracking (the same as the pills), overriding the all-buttons lower case of earlier today for this button
+   only. Delete this block to go back to lower case. */
+.formation-hero .hero-button {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+/* Savoir-faire pills slightly bolder (2026-12-07, the user: "le font weight des pastilles plus gras légèrement ?"): weight 600 (was 500). Delete this block to go back. */
+.formation-hero .hero-credentials span {
+    font-weight: 600;
+}
+
+/* The bolder pills (weight 600) are wider (241 + 328px + gap = 579px > 36rem = 576px), which pushed the last pill to a third row: the row cap goes to 38rem (608px), still under the 647px
+   that row 1 + the third pill would need, so it stays 2 + 2. */
+@media (min-width: 1000px) {
+    .formation-hero .hero-credentials {
+        max-width: 38rem;
+    }
+}
+
+/* Savoir-faire pitch lighter (2026-12-07, the user's request): weight 200 (was 300; DM Sans is imported as a variable font 100-1000). White 100% instead of 92% to keep the thin strokes legible on the
+   photo. Delete this block to go back to 300. */
+.formation-hero .hero-lead {
+    font-weight: 200;
+    color: #fff;
+}
