@@ -5370,3 +5370,44 @@ footer .social-icons a {
         justify-content: flex-end;
     }
 }
+
+/* Navbar details (2026-12-07, the user's requests): the "Be Chill" logo is a link to the top of the page (`a.header_logo_link`, `href="#top"`, at every width); on desktop the "Accueil" link is hidden
+   (the logo does the job; it stays in the burger menu of tablets and phones) and the links are in Jost weight 300 (was DM Sans 400). */
+.header_logo_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.header_logo_link:focus-visible {
+    outline: 2px solid #FFD074;
+    outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+    .burger-menu li:first-child {
+        display: none;
+    }
+
+    .burger-menu a {
+        font-family: 'Jost', sans-serif;
+        font-weight: 300;
+        font-size: 1.0625rem;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        padding-block: 0.625rem;
+    }
+}
+
+/* Navbar links without underline on hover (2026-12-07, the user's request): only the colour changes to gold `#FFD074` (hover and keyboard focus); the 1px gold border-bottom is removed. */
+@media (min-width: 1000px) {
+    .burger-menu a,
+    .burger-menu a:hover,
+    .burger-menu a:focus-visible {
+        border-bottom: 0;
+        text-decoration: none;
+    }
+}
