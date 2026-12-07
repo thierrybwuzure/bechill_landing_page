@@ -5204,11 +5204,11 @@ footer .social-icons a {
     font-size: 0.875rem;
 }
 
-/* The hero line sits right under the hand logo, above the title, at every width (2026-12-07, the user: "remets-le en dessous du logo"): flex order logo, line, title, button.
+/* The hero line sits right under the title, above the button, at every width (2026-12-07, the user: "mets la phrase en dessous du titre"; it was under the logo before): flex order logo, title, line, button.
    Left-aligned on the text edge on desktop, centred on phones. */
 .hero-container .logo_typo { order: 0; }
-.hero-container .hero-note { order: 1; }
-.hero-container .hero-p1 { order: 2; }
+.hero-container .hero-p1 { order: 1; }
+.hero-container .hero-note { order: 2; }
 .hero-container .cta1 { order: 3; }
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
