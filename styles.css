@@ -6042,3 +6042,23 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 
 /* Hover hairline more discreet (2026-12-07, the user: "plus discret"): 55% -> 28% (pale gold) and 70% -> 35% (hero). Same 1px inset line, about half as visible. To remove it, delete the
    `box-shadow` lines of the hover rules above. */
+
+/* Immersion on cream (2026-12-07, the user: no difference between the last Nos soins tile and Immersion, both pure white): `#faf8f3` like the other cream sections, so the page
+   alternates white (tiles) / cream (Immersion) / white (FAQ). To go back, delete this block. */
+.immersion_container {
+    background-color: #faf8f3;
+}
+
+/* Immersion box padding (2026-12-07, the user: revert the transparent box, "ajoute du padding dans la immersion box"): the box is white again on the cream section, with inner padding
+   1.618rem (26px) on the sides (0.618rem on phones, so the text keeps its width) so the numerals and text no longer touch the edge of the white card. Vertical spacing already comes from
+   the item titles' top margin and the paragraphs' bottom margin. To go back, delete this block. */
+.immersion_box {
+    padding-inline: 1.618rem;
+    box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .immersion_box {
+        padding-inline: 0.618rem;
+    }
+}
