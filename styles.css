@@ -5657,3 +5657,12 @@ header {
 .hero-container .hero-p2 {
     order: 2;
 }
+
+/* Hero title size after the frontend-design review (2026-12-07, the user: "trop grand, demande au skill frontend pour la taille du titre"): 66px made the 4-line block heavier than the photo's subject and pushed
+   the subtitle and button down (button bottom 723 of 900). Advice: keep a size between the two tried (56px was judged small, 66px too big), tied to the golden type scale: floor 2.618rem (42px),
+   ceiling 4.236rem (68px, powers of the golden ratio), and 4.1vw in between = 59px at 1440 (about 1.06 x the previous 56px), 52px at 1280, 68px from ~1655px. Subtitle 1.5rem stays (title / subtitle about 2.5 at 1440). */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    .hero-container {
+        --hero-title-size: clamp(2.618rem, 4.1vw, 4.236rem);
+    }
+}
