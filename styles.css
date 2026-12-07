@@ -5655,3 +5655,11 @@ header {
 
 /* Hero title back to its size before the 2026-12-07 trials (the user: "revert the title size"): the base rule `clamp(2.25rem, 3.9vw, 3.9rem)` applies again (56px at 1440, 50 at 1280, 62 at 1920, 39 at 1000);
    the 66px and 59px blocks are removed. The subtitle under the title stays. */
+
+/* Subtitle on one line (2026-12-07, the user: "massage perso... en une ligne"): desktop only; the 25rem balanced box is lifted and wrapping is off. Phones keep two lines (327px is too narrow for 24px type). */
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    .hero-container .hero-p2 {
+        max-width: none;
+        white-space: nowrap;
+    }
+}
