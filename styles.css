@@ -7817,3 +7817,8 @@ footer .social-icons a.social-book img {
 .formation-hero {
     background-image: radial-gradient(ellipse 75% 90% at 50% 45%, rgba(10, 11, 6, 0.64) 0%, rgba(10, 11, 6, 0.8) 55%, rgba(10, 11, 6, 0.95) 100%), url("asset/savoir-faire-madero.webp");
 }
+
+/* Savoir-faire description in Playfair Display (2026-12-07, the user's request). Playfair's lightest weight is 400, so the earlier 200 renders as 400. */
+body .formation-hero .hero-lead {
+    font-family: 'Playfair Display', serif;
+}
