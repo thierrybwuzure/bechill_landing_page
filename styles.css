@@ -5183,3 +5183,43 @@ footer .social-icons a {
 .hero-container .hero-p2 {
     display: none;
 }
+
+/* TRIAL (2026-12-07, the user: "essaie 1 et 3 en même temps pour comparer"): the two hidden hero texts shown twice, to compare.
+   Option 1: `.hero-note`, one line at the bottom left of the hero (desktop, on the text edge), under the button on phones.
+   Option 3: `.philo_lead`, the sentence as an introduction between the "Notre philosophie" label and the title. Keep one, delete the other (HTML and CSS). */
+.hero-note {
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-note-place {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+}
+
+.philo_container .philo_lead {
+    margin: 0.618rem 0 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: #5E4F44;
+    text-align: center;
+}
+
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    .hero-container .hero-note {
+        position: absolute;
+        left: max(24px, calc((100% - 1112px) / 2));
+        bottom: 2.5rem;
+        max-width: none;
+        text-align: left;
+    }
+}
