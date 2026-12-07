@@ -5956,3 +5956,89 @@ header {
         padding-bottom: calc(4.236rem - 1.309rem);
     }
 }
+
+/* Premium hover system (2026-12-07, the user: the yellow hover (#FFD074) is cheap, "plutôt les rendre plus foncés"; designed with the frontend-design skill).
+   One rule for every button: on hover and keyboard focus the fill goes DEEPER, never lighter or yellow, and a fine pale-gold hairline (inset 1px, #E8D5A3 at 55%) appears like a gilded edge;
+   the text turns cream. Nothing moves. 0.35s on colour, border and shadow, none under `prefers-reduced-motion`.
+   - Gold buttons (Réserver x4, Nous trouver, Envoyer le message, Découvrir la formation): `#8F6B14` -> espresso `#3A1B15`, text `#FAF8F3` (about 14.7:1).
+   - Hero button: `#2C2822` -> `#130A05` (hairline in `#C9A84C` on the photo), text cream (about 18:1).
+   - Header "Contact": transparent -> `#130A05`, one step deeper than the `#2C2822` bar, same hairline (the nav links keep their gold text on hover).
+   The focus ring (2px, offset 3px, defined earlier) is not touched, so focus stays distinct from hover. To go back, delete this block. */
+.soins .flex a,
+.formation-hero .hero-button,
+.nous_trouver .btn.cta,
+.info-localisation .btn,
+.contact-form button,
+.hero-container .cta1,
+.contact-btn {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.soins .flex a:hover,
+.formation-hero .hero-button:hover,
+.nous_trouver .btn.cta:hover,
+.info-localisation .btn:hover,
+.contact-section .contact-form button:hover {
+    background-color: #3A1B15;
+    border-color: #3A1B15;
+    color: #FAF8F3;
+    box-shadow: inset 0 0 0 1px rgba(232, 213, 163, 0.28);
+}
+
+.hero-container .cta1:hover {
+    background-color: #130A05;
+    color: #FAF8F3;
+    box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.35);
+}
+
+header .contact-btn:hover,
+header .contact-btn[aria-current="location"]:hover {
+    background-color: #130A05;
+    color: #FAF8F3;
+    box-shadow: inset 0 0 0 1px rgba(232, 213, 163, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .soins .flex a,
+    .formation-hero .hero-button,
+    .nous_trouver .btn.cta,
+    .info-localisation .btn,
+    .contact-form button,
+    .hero-container .cta1,
+    .contact-btn {
+        transition: none;
+    }
+}
+
+/* No hover look on keyboard focus (2026-12-07, the user: "enlève le focus", answer "le style focus des boutons"): the buttons keep their resting colours when they only have focus
+   (the older yellow focus fills are cancelled too). The 2px focus ring stays, so keyboard users still see where they are. */
+.soins .flex a:focus-visible:not(:hover),
+.formation-hero .hero-button:focus-visible:not(:hover),
+.nous_trouver .btn.cta:focus-visible:not(:hover),
+.info-localisation .btn:focus-visible:not(:hover),
+.contact-section .contact-form button:focus-visible:not(:hover) {
+    background-color: #8F6B14;
+    border-color: #8F6B14;
+    color: #fff;
+    box-shadow: none;
+}
+
+.hero-container .cta1:focus-visible:not(:hover) {
+    background-color: #2C2822;
+    color: #FAF8F3;
+    box-shadow: none;
+}
+
+header .contact-btn:focus-visible:not(:hover) {
+    background-color: transparent;
+    color: #FAF8F3;
+    box-shadow: none;
+}
+
+header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
+    color: #FFD074;
+}
+
+/* Hover hairline more discreet (2026-12-07, the user: "plus discret"): 55% -> 28% (pale gold) and 70% -> 35% (hero). Same 1px inset line, about half as visible. To remove it, delete the
+   `box-shadow` lines of the hover rules above. */
