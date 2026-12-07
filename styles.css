@@ -6451,3 +6451,15 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         grid-column: 1 / -1;
     }
 }
+
+/* FAQ: the question mark centred in the left box (2026-12-07, the user: "questions fréquentes, le point d'interrogation devrait être centré dans la box"; this reverses the earlier "stays at the start of the free
+   space" rule on explicit request). From 768px it is centred horizontally in the left column (532px at 1440) and vertically between the bottom of the title and the bottom of the list (grid row 3).
+   Delete this block to bring it back to the left edge, 1.618rem under the title. */
+@media (min-width: 768px) {
+
+    .faq-section::after {
+        justify-self: center;
+        align-self: center;
+        margin-top: 0;
+    }
+}
