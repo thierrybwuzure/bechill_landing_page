@@ -6429,3 +6429,25 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         font-size: 2rem;
     }
 }
+
+/* Son parcours: photo on the left (2026-12-07, the user: "la photo parcours devrait être à gauche"). From 768px the columns swap to `1fr 1.618fr` (photo | text, the golden ratio kept), the photo is in column 1 and the paragraphs and their dividers in column 2; the title stays in column 1 on the
+   column edge like the other section titles, above the photo, and the photo still spans the paragraph rows (2 to 6). HTML order unchanged (phones: text then photo hidden below 768px). To go back, delete this block. */
+@media (min-width: 768px) {
+
+    .formation_bio {
+        grid-template-columns: 1fr 1.618fr;
+    }
+
+    .formation_bio > :not(.section_title):not(.formation_bio_photo) {
+        grid-column: 2;
+    }
+
+    .formation_bio > .formation_bio_photo {
+        grid-column: 1;
+    }
+
+    /* the title takes the whole first row, so the paragraphs (column 2) start on row 2, level with the photo */
+    .formation_bio > .section_title {
+        grid-column: 1 / -1;
+    }
+}
