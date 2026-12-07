@@ -7217,3 +7217,10 @@ footer .social-icons a.social-book:focus-visible img {
 .amp {
     font-family: 'DM Sans', sans-serif;
 }
+
+/* Header Contact aligned by its text (2026-12-07, the user chose option A): the button's 22.4px side padding put the word "Contact" 23px short of the 1112px column edge. From 1000px a negative right margin of the same size (1.4rem) lets the button's fill overhang the edge while the text ends on it (x = 1269 at 1440, like the right edge of the sections). Delete the block to go back. */
+@media (min-width: 1000px) {
+    header .contact-btn {
+        margin-right: -1.4rem;
+    }
+}
