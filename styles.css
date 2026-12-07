@@ -6997,3 +6997,15 @@ header .contact-btn[aria-current="location"]:hover {
         font-size: 1.5rem;
     }
 }
+
+/* Nos soins banner, option 2 (2026-12-07, the user: "pour la bannière Nos soins essaie le 2"): label and title alone on the left, no right column, a LOWER banner so the visitor reaches the treatments sooner.
+   The intro sentence (option 1) is removed from the HTML (text kept in CLAUDE.md). Vertical padding 1.618rem (26px) above the label and under the title (was about 70px / 68px): banner about 211px at 1440
+   (was 296px), the label-to-title gap stays 15px. The drawing stays hidden. Delete this block to get the 296px banner back. */
+#soins_header {
+    padding-block: 1.618rem;
+}
+
+/* Nos soins banner, more air (2026-12-07, "ajoute de l'air"): vertical padding 2.618rem (42px) instead of 1.618rem (26px), so the banner is about 242px at 1440 (was 210px). Delete to go back. */
+#soins_header {
+    padding-block: 2.618rem;
+}
