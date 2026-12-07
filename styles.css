@@ -6746,3 +6746,16 @@ header .contact-btn[aria-current="location"]:hover {
         margin-top: 0.95rem;
     }
 }
+
+/* Reviews: more space between the cards (2026-12-07, the user: "écarte le gap entre les avis, ils sont trop collés"). The gap was 24px (1rem on phones is 16px); it is now 2.618rem = 42px from 768px and 1.618rem = 26px
+   on phones (phi steps). The script reads the CSS gap, and the cards' width follows (three cards of 343px at 1440, was 355px). Delete this block to go back. */
+.reviews {
+    --review-gap: 1.618rem;
+}
+
+@media (min-width: 768px) {
+
+    .reviews {
+        --review-gap: 2.618rem;
+    }
+}
