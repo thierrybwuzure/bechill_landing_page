@@ -6288,3 +6288,125 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 .reviews_rating .avis {
     font-size: 0.9375rem;
 }
+
+/* Certification: no shadow on the students photo (2026-12-07, the user's request). The certificate card keeps its shadow. Delete this block to bring it back. */
+.formation_band_students .students_photo {
+    box-shadow: none;
+}
+
+/* Certification card: lighter shadow (2026-12-07, the user: "diminue la shadow sur la carte"): the two-layer shadow (0 22px 48px .38 + a second at .22) is replaced by the site's soft photo
+   shadow `0 8px 24px rgba(0,0,0,.14)` (`--shadow-photo`). Delete this block to bring the deep shadow back. */
+.formation_band_students .formation_certificate {
+    box-shadow: var(--shadow-photo);
+}
+
+/* Certification icon like the mobile mockup (2026-12-07, the user: "trouve le bon icône au-dessus du titre certification en comparaison avec le mockup mobile"): Figma Version 4, MagicHandCertificate
+   `93:183`, icon `93:186` = a circle with a check mark (stroke SVG, 3 x 3 viewBox) centred in a 6px disc filled with gold at 20% (icon = 50% of the disc). The ✦ star (the Philosophie sparkle) was a
+   wrong pick. The SVG is inline in `index.html` (stroke `currentColor`, so it takes the card's dark gold `#8F6B14`, 4.9:1; the mockup's `#FFD074` is 1.4:1 on white), sized at 50% of the disc. */
+.formation_band_students .certificate_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formation_band_students .certificate_icon svg {
+    display: block;
+    width: 50%;
+    height: 50%;
+}
+
+/* Certification: photo and card sizes (2026-12-07, the user: "ok" to the frontend-design diagnosis). Measured before: 1440 / 1200 photo 480 x 460 + card 584 x 460 with a 48px gap (off the scale);
+   1000-1199 photo 480 wider than the card 406; 768-999 photo 356 + card 301 side by side, stat tiles 74 / 76 / 87px and heights 452 vs 464. Now:
+   (1) from 1200px the gap is 2.618rem (42px, golden step) and the card takes the rest (480px photo | 1fr, still 460px tall for both);
+   (2) 1000-1199px: two equal columns, so the card is never narrower than the photo;
+   (3) 768-999px: the photo goes above the card (one column, photo in landscape 1.618 : 1 cropped from the top third, card full width, three equal tiles), like the phone layout.
+   Phones (under 768px) are unchanged. To go back, delete this block. */
+@media (min-width: 1200px) {
+
+    .formation_band_students .students_row {
+        gap: 2.618rem;
+        grid-template-columns: 480px 1fr;
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+
+    .formation_band_students .students_row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .formation_band_students .students_row > picture {
+        position: relative;
+        align-self: stretch;
+    }
+
+    /* the photo fills its wrapper without sizing it (absolute), so the card alone sets the row height */
+    .formation_band_students .students_photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: 50% 100%;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+    .formation_band_students .students_row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.618rem;
+        height: auto;
+    }
+
+    .formation_band_students .students_photo {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.618 / 1;
+        object-fit: cover;
+        object-position: 50% 30%;
+    }
+
+    .formation_band_students .formation_certificate {
+        width: 100%;
+        height: auto;
+    }
+
+    .formation_band_students .certificate_stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.618rem;
+    }
+}
+
+/* Certification: photo on the right, square corners (2026-12-07, the user: "la photo devrait être à droite en coin carré"). From 1000px (side by side) the card is on the left and the photo on the right
+   (`order` only, the HTML order stays photo first for phones and the reading order), the columns swap to `1fr 480px` from 1200px, and the photo loses its 12px radius (the card is square). The stacked
+   layouts (under 1000px) keep the photo above the card, now with square corners too. To go back, delete this block. */
+.formation_band_students .students_photo {
+    border-radius: 0;
+}
+
+@media (min-width: 1000px) {
+
+    .formation_band_students .students_row > picture {
+        order: 2;
+    }
+
+    .formation_band_students .students_row > .formation_certificate {
+        order: 1;
+    }
+}
+
+@media (min-width: 1200px) {
+
+    .formation_band_students .students_row {
+        grid-template-columns: 1fr 480px;
+    }
+}
+
+/* Certification photo: a very small radius (2026-12-07, the user's request): 0.236rem (3.8px, the smallest golden step `--s-3`), at every width. Delete this block to go back to square corners. */
+.formation_band_students .students_photo {
+    border-radius: 0.236rem;
+}
