@@ -7450,3 +7450,11 @@ small.section_label,
 .formation_bio_photo {
     box-shadow: var(--shadow-photo);
 }
+
+/* FAQ "?" a little lower (2026-12-07, the user: "descends un peu le ? dans faq"): 1rem (16px; it was 2.618rem / 42px, then raised "un peu" at the user's request) lower than the centre of the title, from 768px. Horizontal position unchanged. Delete the block to go back. */
+@media (min-width: 768px) {
+
+    .faq-section .section_title::before {
+        transform: translate(-50%, calc(-50% + 1rem));
+    }
+}
