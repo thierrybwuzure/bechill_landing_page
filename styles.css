@@ -5218,13 +5218,11 @@ footer .social-icons a {
     }
 }
 
-/* Phones: the place goes on its own line (no dangling dot at the end of the first line). */
-@media (max-width: 699px) {
-    .hero-note-sep {
-        display: none;
-    }
+/* The place goes on its own second line at every width (2026-12-07, the user: "Uccle, Belgique en deuxième ligne"); it was on one line with a dot on desktop. */
+.hero-note-sep {
+    display: none;
+}
 
-    .hero-note-place {
-        display: block;
-    }
+.hero-note-place {
+    display: block;
 }
