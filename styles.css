@@ -5686,3 +5686,22 @@ header {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 }
+
+/* Reviews in Jost (2026-12-07, the user: "change la police des avis clients en jost"): the quotes (italic, weight 300), the signatures and the rating row.
+   The section label "Avis clients" keeps the shared label style. Jost is already imported (300-500, normal and italic). Quote size 1.15rem -> 1.2rem
+   because Jost reads smaller than Playfair at the same size. To go back, delete this block. */
+.review-card p {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+}
+
+.review-card span,
+.reviews_rating,
+.reviews_rating * {
+    font-family: 'Jost', sans-serif;
+}
+
+.review-card span {
+    font-weight: 400;
+}
