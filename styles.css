@@ -8289,3 +8289,9 @@ body header .header_aside .header_nav_right a[aria-current="location"] {
 body .nous_trouver .horaires .horaires_note {
     text-align: left;
 }
+
+/* No line under the navbar (2026-12-08, the user's request) */
+body header {
+    border-bottom: 0;
+    box-shadow: none;
+}
