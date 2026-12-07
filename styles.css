@@ -5638,3 +5638,22 @@ header {
         transform: translateX(-50%);
     }
 }
+
+/* Bigger hero title and the sentence as its subtitle (2026-12-07, the user: "et agrandir le titre ? massage en sous-titre"): `.hero-p2` ("Massage personnalisé & rituels de bien-être", Jost 300 white 1.5rem, balanced on two lines)
+   shows again under the title at every width; on desktop the title goes from 56px to `clamp(2.75rem, 4.6vw, 4.6rem)` (66px at 1440) while the text column stays capped at 44vw so it keeps clear of the face.
+   Phones keep their title size. Revert: delete this block (the hiding rule above comes back into force). */
+.hero-container .hero-p2 {
+    display: block;
+    font-weight: 300;
+}
+
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
+    .hero-container {
+        --hero-title-size: clamp(2.75rem, 4.6vw, 4.6rem);
+    }
+}
+
+/* The subtitle sits under the title (flex order logo 0, title 1, subtitle 2, button 3); without this it took order 0 and showed above the title. */
+.hero-container .hero-p2 {
+    order: 2;
+}
