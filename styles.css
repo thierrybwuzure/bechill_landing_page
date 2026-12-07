@@ -5214,3 +5214,10 @@ body *::after {
     padding-top: 63px;
     padding-bottom: 0;
 }
+
+/* TRIAL (2026-12-07, the user: "essaie une autre photo dans le hero juste pour voir"): head-massage.jpg (dark, warm glow, hands and face) resized to 2400px as asset/hero-trial.jpg,
+   with a light flat overlay since the photo is already dark. Revert: delete this block (the poster hero-poster.jpg comes back) and asset/hero-trial.jpg. */
+.hero-container {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)), url("asset/hero-trial.jpg");
+    background-position: 0 0, center center;
+}
