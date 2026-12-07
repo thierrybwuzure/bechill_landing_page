@@ -7554,6 +7554,12 @@ small.section_label,
     }
 }
 
+/* Programme steps and review quotes in weight 300, like the rest of the body text (2026-12-07, the user's request). */
+#programme li span:not(.programme_num),
+.reviews .review-card p {
+    font-weight: 300;
+}
+
 /* The Nos soins label and title were also centred in a 1112px column: start them on the header padding itself. */
 @media (min-width: 768px) {
     #soins_header .section_label,
