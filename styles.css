@@ -8323,3 +8323,28 @@ body footer {
     border-top: 0;
     box-shadow: none;
 }
+
+/* On desktop the star sits left of the current link, as in the phone menu (2026-12-08, the user's choice) */
+@media (min-width: 1000px) {
+    body header .header_aside .burger-menu a,
+    body header .header_aside .header_nav_right a {
+        position: relative;
+    }
+
+    body header .header_aside .burger-menu a[aria-current="location"],
+    body header .header_aside .header_nav_right a[aria-current="location"] {
+        background-image: none;
+    }
+
+    body header .header_aside .burger-menu a[aria-current="location"]::before,
+    body header .header_aside .header_nav_right a[aria-current="location"]::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(100% + 0.382rem);
+        width: 0.618rem;
+        height: 0.618rem;
+        transform: translateY(-50%);
+        background: url("asset/star.svg") center / contain no-repeat;
+    }
+}
