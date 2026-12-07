@@ -7583,3 +7583,57 @@ small.section_label,
 .hero-container h1.hero-p1 {
     font-weight: 400;
 }
+
+/* Phone hero like the designers' mobile mockup (2026-12-07, Figma file WVzYmKMy310sC7cPATIKME, node 93:327, scaled x5.27 to 390px):
+   small dark hand logo under the header, large title in the upper third, no subtitle, brown button near the bottom, photo centred.
+   Differences kept: our line breaks, our header, and a soft shade behind the title only, so the white text stays readable. */
+@media (max-width: 699px) {
+    #top.hero-container {
+        justify-content: flex-start;
+        padding: 4.625rem 1rem 14vh;
+        background-image: linear-gradient(to bottom, rgba(19, 10, 5, 0.06) 0%, rgba(19, 10, 5, 0.46) 22%, rgba(19, 10, 5, 0.46) 46%, rgba(19, 10, 5, 0) 62%), url("asset/hero-poster.jpg");
+        background-position: center;
+    }
+
+    #top.hero-container .logo_typo {
+        width: 5.5rem;
+        margin: 0;
+        filter: brightness(0);
+        opacity: 0.8;
+    }
+
+    #top.hero-container .hero-p1 {
+        margin: 0.618rem 0 0;
+        font-size: clamp(2.25rem, 11.4vw, 2.85rem);
+        line-height: 0.92;
+        text-shadow: 0 1px 12px rgba(19, 10, 5, 0.35);
+    }
+
+    #top.hero-container .hero-p1-span {
+        display: block;
+        margin-top: 0.618rem;
+    }
+
+    #top.hero-container .hero-p2 {
+        display: none;
+    }
+
+    #top.hero-container .cta1 {
+        width: 16.875rem;
+        min-height: 4rem;
+        margin: auto 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #4A241D;
+        border: 1px solid #2C2822;
+        color: #fff;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    #top.hero-container .cta1:hover {
+        background-color: #130A05;
+    }
+}
