@@ -5412,76 +5412,20 @@ footer .social-icons a {
     }
 }
 
-/* TEST (2026-12-07, the user: "test B", version B of the immersive navbar like the javier-suarez hero): the header is transparent over the hero photo and becomes the solid dark `#130a05`
-   once the page is scrolled more than 24px (class `is-solid`, set by script.js), with a 0.35s transition. While it is transparent a soft dark gradient (`header::before`, 90% to 0%, raised from 55% then 80% because Contact on the light right side measured 3.0:1) sits behind
-   the logo, links and Contact so the white text keeps its contrast on the light part of the photo (to be measured). Without JavaScript the header stays solid. Revert: delete this block and the
-   header block at the end of script.js. */
+/* Header in the hero button colour from the start (2026-12-07, the user: "oublie l'en-tête transparent et mets-le directement dans la couleur du bouton"): the immersive transparent header
+   (version B) is dropped; the header is always the solid `#2C2822`, the `.cta1` background, and so is the burger menu panel on tablets and phones. On desktop the links panel stays transparent
+   (the links sit directly on the header). */
 header {
-    background-color: transparent;
-    transition: background-color 0.35s ease;
-}
-
-header::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 200%;
-    background: linear-gradient(to bottom, rgba(19, 10, 5, 0.9), rgba(19, 10, 5, 0));
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-}
-
-header.is-solid {
     background-color: #2C2822;
 }
 
-header.is-solid::before {
-    opacity: 0;
+.burger-menu {
+    background: #2C2822;
 }
 
-.header_container {
-    position: relative;
-}
-
-@media (scripting: none) {
-    header {
-        background-color: #2C2822;
+@media (min-width: 1000px) {
+    .burger-menu,
+    .burger-menu.open {
+        background: none;
     }
-
-    header::before {
-        display: none;
-    }
-}
-
-/* Header colour after scrolling only (2026-12-07, the user: "je voulais dire après avoir scrollé"): `#2C2822`, the hero button colour, is only the solid header (`header.is-solid`);
-   the top gradient over the photo and the burger menu panel are back to `#130a05`. */
-
-/* Transparent header without the dark gradient (2026-12-07, the user: "le fond de l'en-tête transparent est trop sombre, essaie de garder la photo d'origine"): `header::before` is removed so the photo
-   shows as it is up to the top edge; a soft text shadow on the logo, links and Contact (not counted in contrast measures) helps them stay readable. The scrolled header is unchanged. */
-header::before {
-    display: none;
-}
-
-header:not(.is-solid) .burger-menu a,
-header:not(.is-solid) .contact-btn,
-header:not(.is-solid) .header_burger-btn {
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
-}
-
-header:not(.is-solid) .header_hand_logo,
-header:not(.is-solid) .header_burger-btn svg {
-    filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.5));
-}
-
-/* Contact stays readable on the photo (2026-12-07): without the gradient the white "Contact" measured 1.5:1 on the light right side of the photo, so while the header is transparent the button
-   gets a translucent dark pill (`rgba(19,10,5,.6)` with a 6px blur); the gold hover and the scrolled header are unchanged. */
-header:not(.is-solid) .contact-btn {
-    background-color: rgba(19, 10, 5, 0.6);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
-
-header:not(.is-solid) .contact-btn:hover,
-header:not(.is-solid) .contact-btn:focus-visible {
-    background-color: #FFD074;
 }

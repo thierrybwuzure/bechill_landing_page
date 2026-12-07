@@ -164,13 +164,3 @@ header.scrolled {
     background: #2d2d2d;
     transition: background 0.3s ease;
 } */
-
-// Immersive header: transparent over the hero photo, solid dark once the page has been scrolled a little (class is-solid, styles at the end of styles.css)
-
-const siteHeader = document.querySelector("header");
-
-if (siteHeader) {
-    const updateHeader = () => siteHeader.classList.toggle("is-solid", window.scrollY > 24);
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-}
