@@ -8284,3 +8284,8 @@ body header .header_aside .header_nav_right a[aria-current="location"] {
         background-position: 50% 100%;
     }
 }
+
+/* Hours note aligned left, like the day names (2026-12-08, the user's request) */
+body .nous_trouver .horaires .horaires_note {
+    text-align: left;
+}
