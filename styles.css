@@ -7637,3 +7637,13 @@ small.section_label,
         background-color: #130A05;
     }
 }
+
+/* Hero button: the mockup's brown at every width (2026-12-07, the user's request). */
+#top.hero-container .cta1 {
+    background-color: #4A241D;
+    color: #fff;
+}
+
+#top.hero-container .cta1:hover {
+    background-color: #130A05;
+}
