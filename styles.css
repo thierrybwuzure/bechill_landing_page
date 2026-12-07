@@ -5133,17 +5133,21 @@ footer .social-icons a {
     }
 }
 
-/* TRIAL (2026-12-07, the user's request): desktop hero like the designers' mobile version, all elements centred (logo, small line, title, subtitle, button), and the photo moved
-   up (position 20% from the top) so the face sits lower in the frame, under the text. Easy to revert: delete this block or revert its commit. */
+/* TRIAL (2026-12-07, the user's request: desktop hero like the designers' mobile version, all elements centred; then adjusted: lighter, face more visible, button below).
+   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 27% from the top so the whole face shows under the text;
+   the flat 40% overlay is a gradient (58% at the top, 53% at 55%, 8% at the bottom) and the text has a soft shadow to keep the contrast; the button is pinned at the bottom
+   centre of the hero, below the face, 2.5rem from the edge. Easy to revert: git revert the commits of this trial. */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
 
     .hero-container {
         align-items: center;
+        justify-content: flex-start;
         text-align: center;
-        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.62) 60%, rgba(0, 0, 0, 0.18) 100%), url("asset/hero-poster.jpg");
-        background-position: 0 0, center 20%;
-        padding-bottom: calc(63px + 1rem + 24vh);
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.53) 55%, rgba(0, 0, 0, 0.08) 100%), url("asset/hero-poster.jpg");
+        background-position: 0 0, center 27%;
+        padding-top: calc(63px + 1.5rem);
+        padding-bottom: 3rem;
     }
 
     .hero-container > *:not(.hero-video) {
@@ -5154,6 +5158,7 @@ footer .social-icons a {
     .hero-p1,
     .hero-p2 {
         text-align: center;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
     }
 
     .hero-p1 {
@@ -5162,5 +5167,17 @@ footer .social-icons a {
 
     .hero-p2 {
         text-wrap: balance;
+    }
+
+    .hero-container .logo_typo {
+        width: 8.75rem;
+    }
+
+    .hero-container .cta1 {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
     }
 }
