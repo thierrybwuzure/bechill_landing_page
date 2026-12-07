@@ -6132,3 +6132,31 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         color: #A07A22;
     }
 }
+
+/* Immersion drawing at the bottom (2026-12-07, the user: "essaie c'", option C' of the frontend-design comparison): from 768px the hands drawing sits at the BOTTOM of its column,
+   its lower edge level with the bottom of the last item (2rem of padding, the item's own), instead of on the golden ratio of the free space (0.382 / 0.618, about 197px under the top of the list).
+   The empty space is above it, beside the title and the first items. To go back, delete this block. */
+@media (min-width: 768px) {
+
+    .immersion_container .immersion_deco::before {
+        flex-grow: 1;
+    }
+
+    .immersion_container .immersion_deco::after {
+        flex-grow: 0;
+    }
+
+    .immersion_container .immersion_deco {
+        padding-bottom: 2rem;
+        box-sizing: border-box;
+    }
+}
+
+/* Immersion drawing a little further right (2026-12-07, the user: "il pourrait être un peu plus à droite"): the ink of the drawing ended about 21px before the right edge of the 1112px column
+   (the mask has its own margin), so the drawing is shifted by 5.2% of its width (21px at 1440) and its rightmost ray ends on the column edge, like the right edge of the Contact and FAQ boxes.
+   A percentage, so it scales with the column from 768px. To go back, delete this block. */
+@media (min-width: 768px) {
+    .immersion_container .immersion_deco span {
+        transform: translateX(5.2%);
+    }
+}
