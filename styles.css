@@ -5853,3 +5853,28 @@ header {
         top: auto;
     }
 }
+
+/* Contact: photo top on the first input's top edge (2026-12-07, the user: "la hauteur de la photo contact n'est pas alignée avec le premier input"). The photo started at the top of the
+   form, i.e. level with the "Prénom" label, 28.4px above the first input (label line 18.5px + 9.9px gap). From 768px it now starts 1.774rem (28.4px) lower and is that much shorter, so
+   its bottom stays on the textarea's bottom edge: top = first input, bottom = message field. To go back, delete this block. */
+@media (min-width: 768px) {
+    .contact_photo {
+        margin-top: 1.774rem;
+        height: calc(100% - 3.25rem - 1.618rem - 0.618rem - 1.774rem);
+    }
+}
+
+/* Contact: the submit button fits its label (2026-12-07, the user: "le cta dans contact est trop large"). It was form width / phi (329px at 1440, 275 at 1000) on desktop and the full
+   327px on phones, for a 150px label. Now `width: auto` with 2.618rem (42px) of side padding (about 234px), 52px tall, centred under the fields at every width. To go back, delete this block. */
+.contact-form button {
+    width: auto;
+    align-self: center;
+    padding-inline: 2.618rem;
+}
+
+/* Contact: the submit button on the left edge of the fields (2026-12-07, the user asked whether it should be left-aligned; yes: the labels, the fields, the section title and the other
+   buttons of the page (Réserver, Nous trouver, Découvrir) all sit on a left edge, so a centred button was the odd one out). Same size (234 x 52px). To go back to centred,
+   set `align-self: center`. */
+.contact-form button {
+    align-self: flex-start;
+}
