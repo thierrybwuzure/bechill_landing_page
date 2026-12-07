@@ -5167,19 +5167,6 @@ footer .social-icons a {
     .hero-container .hero-p2 {
         max-width: 25rem;
         text-wrap: balance;
-        order: 1; /* right under the hand logo, above the title (desktop only; phones keep logo, title, subtitle) */
-    }
-
-    .hero-container .logo_typo {
-        order: 0;
-    }
-
-    .hero-container .hero-p1 {
-        order: 2;
-    }
-
-    .hero-container .cta1 {
-        order: 3;
     }
 }
 
