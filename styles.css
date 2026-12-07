@@ -5134,7 +5134,7 @@ footer .social-icons a {
 }
 
 /* TRIAL (2026-12-07, the user's request: desktop hero like the designers' mobile version, all elements centred; then adjusted: lighter, face more visible, button below).
-   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 23% from the top so the whole face shows under the text;
+   Logo, small line, title and subtitle are centred in the upper part (the logo is back to 8.75rem); the photo sits at 31% from the top so the whole face shows under the text;
    the flat 40% overlay is a gradient (58% at the top, 53% at 55%, 8% at the bottom) and the text has a soft shadow to keep the contrast; the button follows the subtitle
    (1.618rem below it, in the flow; it was pinned at the bottom centre of the hero for a moment). Easy to revert: git revert the commits of this trial. */
 
@@ -5145,12 +5145,9 @@ footer .social-icons a {
         justify-content: flex-start;
         text-align: center;
         background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.53) 55%, rgba(0, 0, 0, 0.08) 100%), url("asset/hero-poster.jpg");
-        background-position: 0 0, center 23%;
+        background-position: 0 0, center 31%;
         padding-top: calc(63px + 1.5rem);
         padding-bottom: 3rem;
-        /* taller than the screen (118vh, the user asked for a taller photo) so the whole face shows under the text */
-        min-height: 118vh;
-        min-height: 118svh;
     }
 
     .hero-container > *:not(.hero-video) {
