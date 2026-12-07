@@ -5711,3 +5711,9 @@ header {
 .faq-item p {
     color: #7A6B5E;
 }
+
+/* Contact message field taller (2026-12-07, the user's request): min-height 52px x phi^2 (136px) -> 52px x phi^3 (220px), one golden step up. Applies at every width;
+   still `resize: vertical`. The contact photo is 88.6% of the form height, so it grows with the form on desktop. To go back, delete this block. */
+.contact-form textarea {
+    min-height: calc(3.25rem * var(--golden-ratio) * var(--golden-ratio) * var(--golden-ratio));
+}
