@@ -7458,3 +7458,43 @@ small.section_label,
         transform: translate(-50%, calc(-50% + 1rem));
     }
 }
+
+/* Certification card: the look of the real certificates (2026-12-07, the user: add the motifs seen on the real certificates in the students photo, "réaliste et pas cheap"; and "Be Chill en italique" in the card title).
+   What the real certificates have (read from the photo): cream paper, soft apricot watercolour clouds along the corners and the bottom edge, a fine frame, the title in spaced serif capitals, and a small round gold seal at the bottom centre. What the card gets, with restraint:
+   1. paper: a very light cream-to-white base and four soft apricot clouds (radial gradients, 14 to 22% opacity, top corners and bottom edge) plus a faint dark paper grain (inline SVG feTurbulence, 4%), on `::before`;
+   2. a double fine gold frame (1px `#A07A22` at 30%, then 1px at 13% four pixels further in), on `::after`, 10px from the edge;
+   3. a gold seal (`asset/certificate-seal.svg`, a scalloped rosette with a gold gradient, two rings and a four-point star like `star.svg`) 3.618rem (58px) wide, centred on the bottom edge, slightly turned, with a soft shadow. It is decorative (aria-hidden). Restored on 2026-12-07 at the user's request ("revient à la première version ... il y avait le sceau avec, on l'enlèvera après si nécessaire").
+   The content sits above the layers; the text colours are unchanged (the clouds are light, gold title 4.5:1 or more on the wash). "Be Chill" in the title is the italic of the other section titles. The seal needs the card to keep `overflow: visible` (it does). Delete this block, the `<span class="certificate_seal">` and the `<i>` to go back. */
+.formation_certificate {
+    position: relative;
+    isolation: isolate;
+    background-color: #fffdf9;
+}
+
+.formation_certificate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse 46% 26% at 4% 0%, rgba(238, 196, 156, 0.30), transparent 72%),
+        radial-gradient(ellipse 34% 20% at 99% 3%, rgba(241, 207, 172, 0.24), transparent 72%),
+        radial-gradient(ellipse 52% 18% at 24% 100%, rgba(238, 198, 160, 0.22), transparent 74%),
+        radial-gradient(ellipse 38% 15% at 88% 100%, rgba(241, 206, 168, 0.18), transparent 74%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.formation_certificate::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgba(160, 122, 34, 0.30);
+    box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0), inset 0 0 0 5px rgba(160, 122, 34, 0.13);
+}
+
+.formation_certificate h3 i {
+    font-style: italic;
+}
