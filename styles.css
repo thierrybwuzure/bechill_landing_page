@@ -7889,3 +7889,15 @@ body header .contact-btn:hover {
     right: 0;
     margin: 0.618rem 0 0;
 }
+
+/* All buttons in capitals, with the same letter spacing (2026-12-07, the user's request). */
+body .soins .flex a,
+body .formation-hero .hero-button,
+body .nous_trouver .btn.cta,
+body .info-localisation .btn,
+body .contact-section .contact-form button,
+body #top.hero-container .cta1,
+body header .contact-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
