@@ -7287,3 +7287,75 @@ footer .social-icons a.social-book:focus-visible img {
         height: 100%;
     }
 }
+
+/* Caption under the Son parcours photo (2026-12-07, the user: a legend with the name, "juste Ana, avec un n"). `<p class="bio_caption">Ana</p>` inside `.formation_bio_photo`: Playfair Display 1.272rem (20px), brown `#4A241D` (about 13:1 on the cream), 1rem under the photo. From 1000px it sits just under the photo box, outside it (the box keeps its 5px radius and shadow, which now sit on the image: `overflow: visible`, the image rounds its own corners); from 768 to 999px it is the next flex item under the image; hidden with the photo on phones. The photo is still a stock portrait (Jake Nackos): the caption names Ana, so replace the photo with hers before going live. Delete this block and the `<p>` to remove it. */
+.formation_bio .bio_caption {
+    margin: 1rem 0 0;
+    max-width: none;
+    font-family: var(--font-heading);
+    font-size: 1.272rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #4A241D;
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+    .formation_bio_photo {
+        position: relative;
+    }
+}
+
+@media (min-width: 1000px) {
+
+    .formation_bio > .formation_bio_photo {
+        overflow: visible;
+    }
+
+    .formation_bio_photo img {
+        border-radius: 5px;
+    }
+
+    .formation_bio .bio_caption {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Caption "Ana" styled as a real caption (2026-12-07, the user: "la légende ne fait pas très légende"). A caption reads as a signature attached to the photo, not as a loose word: a fine gold line (1.618rem long, 1px, `#A07A22`) then the name in Playfair Display italic 1.272rem, `#4A241D`, on one baseline, 1.618rem under the photo (was 1rem) so the line and the name read as one unit under the image. The italic echoes the gold italic words of the titles. Delete the block to go back to the plain name. */
+.formation_bio .bio_caption {
+    display: flex;
+    align-items: center;
+    gap: 0.618rem;
+    margin-top: 1.618rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.formation_bio .bio_caption::before {
+    content: "";
+    flex: none;
+    width: 1.618rem;
+    height: 1px;
+    background: #A07A22;
+}
+
+/* Caption "Ana" centred under the photo (2026-12-07, "centre"): the caption spans the photo's width and centres the gold line and the name as one unit. Delete the block to go back to the left edge. */
+.formation_bio .bio_caption {
+    justify-content: center;
+}
+
+@media (min-width: 1000px) {
+
+    .formation_bio .bio_caption {
+        right: 0;
+    }
+}
+
+/* Caption "Ana" without the gold line (2026-12-07, "enlève la barre"): the `::before` line is removed; the name stays centred under the photo. Delete the rule to bring the line back. */
+.formation_bio .bio_caption::before {
+    content: none;
+}
