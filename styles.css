@@ -1,6 +1,7 @@
 @import url('https://fonts.cdnfonts.com/css/kiona');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&display=swap');
 
 /* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
    Each @import is render-blocking, so keep only the fonts in use (Playfair Display is the active one, below).
@@ -5156,4 +5157,12 @@ footer .social-icons a {
         max-width: 25rem;
         text-wrap: balance;
     }
+}
+
+/* TRIAL (2026-12-07, the user: "une autre police pour ce texte ?"): hero subtitle in Cormorant Garamond 400 (500 first, lightened at the user's request), a little larger because its x-height is small. Revert: delete this block and the Cormorant @import at the top. */
+.hero-container .hero-p2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.25;
 }
