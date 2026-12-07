@@ -7974,6 +7974,17 @@ body header .header_nav_right a[aria-current="location"] {
     color: #D9BE7C;
 }
 
+/* "Savoir-faire" overtitle in the same gold as "du geste juste" (2026-12-07, the user's request). */
+body .formation-hero .section_label,
+body .formation-hero .hero-tag {
+    color: #D9BE7C;
+}
+
+/* Savoir-faire halfway between the black-olive and the candlelight try (2026-12-07, the user: "in between"). Delete this block to go back to the black-olive. */
+.formation-hero {
+    background-image: linear-gradient(to bottom, rgba(20, 12, 5, 0.3) 0%, rgba(20, 12, 5, 0.3) 18%, rgba(20, 12, 5, 0) 34%), radial-gradient(ellipse 75% 90% at 50% 45%, rgba(42, 25, 8, 0.63) 0%, rgba(31, 18, 7, 0.79) 55%, rgba(19, 12, 6, 0.945) 100%), url("asset/savoir-faire-madero.webp");
+}
+
 /* Savoir-faire button with a shadow to lift it off the dark band (2026-12-07, the user's request). The hover keeps its inner outline plus the same shadow. */
 body .formation-hero .hero-button:not(:hover) {
     box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
@@ -8017,4 +8028,21 @@ body .formation-hero .hero-lead {
 
 body .formation-hero .hero-credentials span {
     box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
+}
+
+/* Savoir-faire "lamp on the wood" (2026-12-07, colour review by a design agent): dark only behind the words, edges open so wood and towel keep their real colours. Delete this block to go back. */
+.formation-hero {
+    background-image: radial-gradient(ellipse 110% 78% at 50% 42%, rgba(28, 16, 8, 0.82) 0%, rgba(28, 16, 8, 0.73) 55%, rgba(28, 16, 8, 0.4) 100%), url("asset/savoir-faire-madero.webp");
+}
+
+@media (min-width: 768px) {
+    .formation-hero {
+        background-image: radial-gradient(ellipse 46% 78% at 50% 42%, rgba(28, 16, 8, 0.82) 0%, rgba(28, 16, 8, 0.73) 55%, rgba(28, 16, 8, 0.4) 100%), url("asset/savoir-faire-madero.webp");
+    }
+}
+
+body .formation-hero .section_label,
+body .formation-hero .hero-tag,
+body .formation-hero .hero-title span {
+    color: #E8CF93;
 }
