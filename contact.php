@@ -32,45 +32,62 @@ if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
 }
 
 // Honeypot: a hidden field that humans leave empty. Pretend success so bots learn nothing.
-if (trim((string)($_POST['website'] ?? '')) !== '') {
+if (trim((string)($_POST['bc_check'] ?? '')) !== '') {
+    error_log('contact.php: honeypot filled, message ignored');
     respond(true, 'Merci, votre message est bien parti.', 200, $wantsJson);
 }
 
-// Light rate limit: 5 messages per hour per IP (file in the system temp folder).
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$bucket = sys_get_temp_dir() . '/bechill_contact_' . hash('sha256', $ip) . '.json';
-$now = time();
-$hits = [];
-if (is_file($bucket)) {
-    $hits = json_decode((string)file_get_contents($bucket), true) ?: [];
-    $hits = array_values(array_filter($hits, fn($t) => is_int($t) && $t > $now - 3600));
-}
-if (count($hits) >= 5) {
-    respond(false, 'Trop de messages envoyés. Réessayez dans une heure.', 429, $wantsJson);
-}
-
-$clean = static function (string $v, int $max): string {
-    $v = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '');
-    return mb_substr($v, 0, $max);
+$clean = static function (string $v): string {
+    return trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '');
 };
-$prenom = $clean((string)($_POST['prenom'] ?? ''), 80);
-$contact = $clean((string)($_POST['contact'] ?? ''), 120);
-$message = $clean((string)($_POST['message'] ?? ''), 3000);
+// Line breaks count as one character, as the browser's maxlength does.
+$field = static fn(string $name): string => str_replace(["\r\n", "\r"], "\n", (string)($_POST[$name] ?? ''));
+$prenom = $clean($field('prenom'));
+$contact = $clean($field('contact'));
+$message = $clean($field('message'));
 
 if ($prenom === '' || $contact === '' || $message === '') {
     respond(false, 'Merci de remplir les trois champs.', 422, $wantsJson);
+}
+// Never cut a message silently: refuse it and say why.
+if (mb_strlen($prenom) > 80 || mb_strlen($contact) > 120 || mb_strlen($message) > 3000) {
+    respond(false, 'Votre message est trop long (3000 caractères maximum).', 422, $wantsJson);
 }
 // No line breaks in single-line fields (header injection).
 $prenomLine = str_replace(["\r", "\n"], ' ', $prenom);
 $contactLine = str_replace(["\r", "\n"], ' ', $contact);
 
+// Light rate limit: 5 messages per hour per IP (file in the system temp folder).
+// The count is read and written under one lock, before sending, so parallel requests cannot slip through.
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$bucket = sys_get_temp_dir() . '/bechill_contact_' . hash('sha256', $ip) . '.json';
+$now = time();
+$handle = @fopen($bucket, 'c+');
+if ($handle !== false && flock($handle, LOCK_EX)) {
+    $hits = json_decode((string)stream_get_contents($handle), true) ?: [];
+    $hits = array_values(array_filter($hits, fn($t) => is_int($t) && $t > $now - 3600));
+    if (count($hits) >= 5) {
+        respond(false, 'Trop de messages envoyés. Réessayez dans une heure.', 429, $wantsJson);
+    }
+    $hits[] = $now;
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, json_encode($hits));
+    fflush($handle);
+    flock($handle, LOCK_UN);
+}
+if ($handle !== false) {
+    fclose($handle);
+}
+
 $host = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['SERVER_NAME'] ?? 'localhost') ?: 'localhost';
-$from = 'noreply@' . $host;
+// Set 'from' in config.php to an address of your own domain, so the mail is not treated as spam.
+$from = filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'noreply@' . preg_replace('/^www\./i', '', $host);
 $headers = [
     'From' => 'Be Chill <' . $from . '>',
     'MIME-Version' => '1.0',
     'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => '8bit',
+    'Content-Transfer-Encoding' => 'base64',
     'X-Mailer' => 'bechill-contact',
 ];
 if (filter_var($contactLine, FILTER_VALIDATE_EMAIL)) {
@@ -83,12 +100,11 @@ $body = "Nouveau message depuis le site Be Chill\n\n"
     . "Contact : $contactLine\n\n"
     . "Message :\n$message\n";
 
-$sent = mail($to, $subject, $body, $headers);
+// base64 in short lines: a long paragraph cannot break the 998-byte line limit of mail servers.
+$sent = mail($to, $subject, chunk_split(base64_encode($body)), $headers);
 if (!$sent) {
     error_log('contact.php: mail() failed');
     respond(false, "L'envoi a échoué. Réessayez ou écrivez-nous directement.", 500, $wantsJson);
 }
 
-$hits[] = $now;
-@file_put_contents($bucket, json_encode($hits), LOCK_EX);
 respond(true, 'Merci, votre message est bien parti. Nous vous répondons vite.', 200, $wantsJson);
