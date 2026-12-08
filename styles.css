@@ -1,3 +1,5 @@
+/* ===== Tokens and base elements ===== */
+
 html {
     scroll-behavior: smooth;
 }
@@ -8,24 +10,78 @@ html {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: 'DM Sans', Arial, sans-serif;
-    background: #fff;
-}
-
 :root {
     --white-color-primary: #fff;
     --light-color-primary: #f9edd4;
     --light-color-secondary: #ffd074;
-    --card-color-primary: #765550;
     --accent-color-yellow: #ffd074;
     --text-color-light: #faf8f3;
     --golden-ratio: 1.618;
     --shadow-photo: 0 8px 24px rgba(0, 0, 0, 0.14);
     --font-heading: var(--font-playfair);
     --font-playfair: 'Playfair Display', serif;
+    --gold-on-light: #8F6B14;
+    --gold-numeral-on-light: #A07A22;
+    --contact-bg: #735F52;
+    --card-color-primary: #76564A;
 }
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: #fff;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--focus-ring, #4A241D);
+    outline-offset: 3px;
+}
+
+a {
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+button {
+    border: none;
+    color: white;
+    font-size: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #b39357;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--focus-ring, #4A241D);
+    outline-offset: 3px;
+}
+
+#main:focus {
+    outline: none;
+}
+
+hr {
+    width: min(680px, 100% - 3rem);
+    margin-inline: auto;
+    border: none;
+    border-top: 1px solid #C9A84C;
+}
+
+.formation-details {
+    background-color: var(--white-color-primary);
+}
+
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--focus-ring, #4A241D);
+    outline-offset: 3px;
+}
+
+/* ===== Not merged yet ===== */
 
 .header_container {
     display: flex;
@@ -411,13 +467,6 @@ header {
     flex: 1;
 }
 
-hr {
-    width: min(680px, 100% - 3rem);
-    margin-inline: auto;
-    border: none;
-    border-top: 1px solid #C9A84C;
-}
-
 .immersion_texte h3 {
     font-family: var(--font-heading);
     font-size: 24px;
@@ -480,10 +529,6 @@ hr {
     text-decoration: none;
     color: white;
     transition: 0.3s;
-}
-
-.formation-details {
-    background-color: var(--white-color-primary);
 }
 
 .formation_band {
@@ -988,19 +1033,6 @@ footer p {
     .carousel-track {
         transition: none;
     }
-}
-
-button {
-    border: none;
-    color: white;
-    font-size: 20px;
-    padding: 10px 15px;
-    cursor: pointer;
-    border-radius: 6px;
-}
-
-button:hover {
-    background: #b39357;
 }
 
 #contact {
@@ -1563,12 +1595,6 @@ h2.section_title {
     }
 }
 
-:root {
-    --gold-on-light: #8F6B14;
-    --gold-numeral-on-light: #A07A22;
-    --contact-bg: #735F52;
-}
-
 .philo_container small,
 .immersion_header small,
 .faq-section small,
@@ -1624,19 +1650,6 @@ header,
 .nous_trouver,
 .contact-section {
     --focus-ring: #FFD074;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-    outline: 2px solid var(--focus-ring, #4A241D);
-    outline-offset: 3px;
-}
-
-a {
-    transition: color 0.15s ease, opacity 0.15s ease;
 }
 
 .soins .flex a:hover {
@@ -2783,12 +2796,6 @@ footer p {
     }
 }
 
-.formation_band_bio {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 55% 70% at 8% 0%, rgba(255, 208, 116, 0.14), transparent 70%),
-        radial-gradient(ellipse 70% 50% at 100% 110%, rgba(0, 0, 0, 0.16), transparent 70%);
-}
-
 .formation_band_programme {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         linear-gradient(180deg, #fff 0%, #fbf8f1 100%);
@@ -3648,10 +3655,6 @@ footer .social-icons a {
 
 #soins_header {
     border-bottom: 0;
-}
-
-:root {
-    --card-color-primary: #76564A;
 }
 
 #soins_header {
@@ -6090,10 +6093,6 @@ body #top.hero-container .cta1:hover {
 
 .skip_link:focus {
     transform: none;
-}
-
-#main:focus {
-    outline: none;
 }
 
 body .soins .flex a:hover,
