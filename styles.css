@@ -10,6 +10,7 @@ html {
     box-sizing: border-box;
 }
 
+/* Design tokens. */
 :root {
     --white-color-primary: #fff;
     --light-color-primary: #f9edd4;
@@ -41,6 +42,7 @@ a {
     transition: color 0.15s ease, opacity 0.15s ease;
 }
 
+/* Defaults for any <button>; the burger and the form button override them. */
 button {
     border: none;
     color: white;
@@ -151,6 +153,7 @@ body header :focus-visible {
     gap: 1em;
 }
 
+/* Undoes the generic button look. */
 .header_burger-btn {
     cursor: pointer;
     padding: 0.5em;
@@ -186,6 +189,7 @@ body header .header_burger-btn path {
     stroke: #4A241D;
 }
 
+/* Dropdown on small screens; from 1000px the same list is the left-hand navigation. */
 .burger-menu {
     position: absolute;
     top: 100%;
@@ -232,6 +236,7 @@ body header .burger-menu li {
     background: #444;
 }
 
+/* The long "body header" selectors win over the older rules above. */
 body header .header_aside .burger-menu a {
     color: #4A241D;
     font-family: 'Jost', sans-serif;
@@ -406,12 +411,14 @@ body header .header_aside-right a.contact-btn.contact-btn {
     flex: 0 0 auto;
 }
 
+/* Keeps a 44px tap area on a 38px button. */
 body header .header_aside-right a.contact-btn.contact-btn::after {
     content: "";
     position: absolute;
     inset: -0.236rem 0;
 }
 
+/* No border or ring on the header Contact button, in any state. */
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn,
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn:hover,
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-current] {
@@ -533,6 +540,7 @@ html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-
         background: url("asset/star.svg") center / contain no-repeat;
     }
 
+    /* The right-hand links are repeated in the burger list for small screens. */
     .nav_right_copy,
     .burger-menu li:last-child {
         display: none;
@@ -645,6 +653,7 @@ html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-
 
 /* ===== Hero ===== */
 
+/* The hero photo is also preloaded in index.html: change both together. */
 .hero-container {
     position: relative;
     display: flex;
@@ -1084,6 +1093,7 @@ body #top.hero-container .cta1:not(:hover) {
     background-color: #fff;
 }
 
+/* Lets the <img> be a direct flex item of its tile. */
 .soins picture {
     display: contents;
 }
@@ -1201,6 +1211,7 @@ body #top.hero-container .cta1:not(:hover) {
         width: 100%;
     }
 
+    /* Same left edge as the text of the tiles below. */
     #soins_header {
         padding-right: 0px;
         position: relative;
@@ -1241,6 +1252,7 @@ body #top.hero-container .cta1:not(:hover) {
         padding: 0;
     }
 
+    /* Spacers that place the tile text vertically. */
     .flex::before {
         content: "";
         flex: 1 1 0;
@@ -1437,6 +1449,7 @@ body #top.hero-container .cta1:not(:hover) {
         margin-inline: 0;
     }
 
+    /* Decorative drawing beside the list. */
     .immersion_deco {
         display: flex;
         flex-direction: column;
@@ -1474,6 +1487,7 @@ body #top.hero-container .cta1:not(:hover) {
         mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
     }
 
+    /* The 5.2% shift puts the ink of the drawing on the column edge. */
     .immersion_container .immersion_deco span {
         transform: translateX(5.2%);
         width: 78.6%;
@@ -2113,6 +2127,7 @@ body .formation-hero .hero-button:not(:hover) {
     border-radius: 0.236rem;
 }
 
+/* Paper look of the printed certificates: warm corners and a double gold frame. */
 .formation_certificate {
     --cert-gold: #A07A22;
     display: flex;
@@ -2570,6 +2585,7 @@ body .formation-hero .hero-button:not(:hover) {
         width: fit-content;
     }
 
+    /* Large decorative question mark behind the title. */
     .faq-section .section_title::before {
         content: "?";
         position: absolute;
@@ -2900,6 +2916,7 @@ body .nous_trouver .horaires .horaires_note {
         font-weight: 200;
     }
 
+    /* The 8.375rem puts the hours label on the baseline of the title: re-measure if the title size changes. */
     .nous_trouver .horaires {
         margin: 0;
         grid-row: 1 / span 2;
@@ -2953,6 +2970,7 @@ body .nous_trouver .horaires .horaires_note {
     margin-bottom: 2.618rem;
 }
 
+/* The strip is moved by script.js; the mask fades both edges. */
 .reviews_viewport {
     overflow: hidden;
     cursor: grab;
@@ -3003,6 +3021,7 @@ body .nous_trouver .horaires .horaires_note {
     min-height: 0;
 }
 
+/* The opening quote hangs in the left margin so every line shares one edge. */
 .review-card p::before {
     content: "\201C";
     font-family: var(--font-heading);
@@ -3257,6 +3276,7 @@ body .contact-section .contact-form textarea:focus {
     outline: none;
 }
 
+/* Honeypot field against spam bots. */
 .hp-field {
     position: absolute;
     left: -9999px;
@@ -3306,6 +3326,7 @@ body .contact-section .contact-form textarea:focus {
     color: #8c1d18;
 }
 
+/* Out of the flow, so the photo can end level with the button. */
 .contact-section .contact-form .form-status {
     position: absolute;
     top: 100%;
@@ -3345,6 +3366,7 @@ body .contact-section .contact-form textarea:focus {
         grid-template-columns: 1fr 1fr;
     }
 
+    /* The 1.774rem (label and gap) puts the photo top level with the first field. */
     .contact_photo {
         display: block;
         position: relative;
@@ -3535,6 +3557,7 @@ body footer .footer_legal {
     color: #E8D5A3;
 }
 
+/* Padding and negative margin give a 44px tap area without moving the text. */
 .footer_phone a {
     display: inline-block;
     padding-block: 0.594rem;
@@ -3746,6 +3769,7 @@ body header .contact-btn {
     text-transform: uppercase;
 }
 
+/* Final button colour; !important beats the older, more specific button rules. */
 html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
     background-color: #4A2E22 !important;
     border-color: #4A2E22 !important;
@@ -3788,6 +3812,7 @@ html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-butto
     color: var(--gold-on-light);
 }
 
+/* Section headings: small label above the title, both on the 1112px column. */
 small.section_label,
 .section_label,
 .contact-section small,
@@ -3893,6 +3918,7 @@ body .contact-section .contact-form button:not(:hover) {
     text-align: center;
 }
 
+/* 63px is the height of the fixed header. */
 #formation,
 #formation-details,
 #contact {
