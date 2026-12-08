@@ -1,14 +1,3 @@
-
-/* Heading font candidates. To switch, uncomment ONE line below and set --font-heading in :root to its token.
-   The fonts in use (DM Sans, Jost, Playfair Display) are loaded by a <link> in index.html, which is faster than @import. The lines below are earlier candidates.
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
-*/
-
 html {
     scroll-behavior: smooth;
 }
@@ -24,7 +13,6 @@ body {
     font-family: 'DM Sans', Arial, sans-serif;
     background: #fff;
 }
-
 
 /* * {
     outline: 1px solid orange;
@@ -50,13 +38,6 @@ body {
     /* Fonts: --font-heading is the one used by every heading; point it at any token below */
     --font-heading: var(--font-playfair);
     --font-playfair: 'Playfair Display', serif;
-    --font-cormorant: 'Cormorant Garamond', serif;
-    --font-fraunces: 'Fraunces', serif;
-    --font-instrument: 'Instrument Serif', serif;
-    --font-newsreader: 'Newsreader', serif;
-    --font-bodoni: 'Bodoni Moda', serif;
-    --font-gloock: 'Gloock', serif;
-
 }
 
 /* Header */
@@ -210,16 +191,6 @@ header {
     overflow: hidden;
 }
 
-.hero-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
-
 .hero-container>*:not(.hero-video) {
     position: relative;
     z-index: 1;
@@ -228,16 +199,6 @@ header {
 .logo_typo {
     width: 15rem;
 }
-
-.hero-container small {
-    text-transform: uppercase;
-    color: var(--light-color-primary);
-    text-align: center;
-    font-family: 'DM Sans';
-    font-size: 12px;
-    font-weight: 200;
-}
-
 
 .hero-p1 {
     width: 85%;
@@ -299,42 +260,6 @@ header {
 .cta1:hover {
     background-color: #b39357;
 }
-
-.cta2 {
-    width: 196px;
-    text-align: center;
-    padding: 24px;
-    font-family: "DM Sans";
-    font-size: 16px;
-    text-transform: uppercase;
-    border-radius: 4px;
-    border: 1px solid;
-    background-color: transparent;
-    color: #FAF8F3;
-}
-
-.cta_bottom {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-
-.cta3 {
-    background-color: #C9A84C;
-    color: #2C2822;
-    font-weight: 600;
-}
-
-.cta4 {
-    color: #FAF8F3;
-}
-
-.cta5 {
-    color: #8A7A6A;
-    font-weight: 600;
-}
-
 
 /* Philosophy */
 
@@ -595,21 +520,6 @@ hr {
     font-style: italic;
 }
 
-.hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.badge {
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-}
-
 .hero-button {
     display: inline-block;
     padding: 12px 28px;
@@ -618,16 +528,6 @@ hr {
     text-decoration: none;
     color: white;
     transition: 0.3s;
-}
-
-.hero-link {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 1.5rem;
-    font-size: 0.95rem;
-    color: #ffd074;
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
 }
 
 /* Formation details */
@@ -825,26 +725,11 @@ hr {
     color: whitesmoke;
 }
 
-.localisation_map {
-    display: block;
-    width: 100%;
-    height: 220px;
-    margin-top: 1.5rem;
-    border: 0;
-    border-radius: 8px;
-}
-
 .horaires small {
     display: block;
     text-transform: uppercase;
     font-size: 1rem;
     color: #FFD074;
-}
-
-.horaires h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-family: var(--font-heading);
 }
 
 /* Row dividers as in the desktop frame: 1px, white at 5% opacity, none after the last row; 15px / 16px row padding */
@@ -1028,25 +913,6 @@ hr {
     color: #4A241D;
 }
 
-.btn-itineraire {
-    text-align: center;
-    width: 200px;
-    position: relative;
-    display: block;
-    padding: 14px 30px;
-    margin: 20px auto 0;
-    color: white;
-    border-radius: 30px;
-    background: #60561d;
-    font-weight: 600;
-    overflow: hidden;
-    transition: transform 0.3s ease;
-}
-
-.btn-itineraire:hover {
-    transform: translateY(-3px);
-}
-
 /* Footer */
 
 footer {
@@ -1055,13 +921,6 @@ footer {
     color: #4A241D;
     padding: 1em 0 1em 0;
     text-align: center;
-}
-
-.icon svg {
-    width: 32px;
-    height: 32px;
-    display: block;
-    margin-right: 5px;
 }
 
 .social-icons {
@@ -1097,7 +956,6 @@ footer {
     transform: scale(1.15);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-
 
 footer p {
     font-size: 1vh;
@@ -1424,7 +1282,6 @@ h2.section_title {
 /* Responsive */
 
 @media (min-width: 768px) {
-
     /* Formation band: 567px on the 1440px desktop frame (39.4% of the width), so it grows on wider screens */
 
     .formation-hero {
@@ -1492,8 +1349,7 @@ h2.section_title {
         padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
     }
 
-    .formation_band_programme .formation_programme,
-    .formation_band_programme .formation_certificate {
+    .formation_band_programme .formation_programme {
         width: auto;
         margin: 0;
     }
@@ -1642,15 +1498,6 @@ h2.section_title {
 
     /* A map next to the button and the phone number (about 64px from the button), as tall as that space (button top to phone bottom), 240px wide (148 x 1.618) */
 
-    .localisation_map {
-        position: absolute;
-        left: 13rem;
-        bottom: 0;
-        width: 240px;
-        height: 148px;
-        margin: 0;
-    }
-
     .container-localisation {
         flex: 1;
         justify-content: flex-start;
@@ -1797,7 +1644,6 @@ h2.section_title {
    Sizes rounded to 14px minimum. Desktop is untouched. */
 
 @media (max-width: 767px) {
-
     /* Immersion: bigger muted numbers, smaller titles and text (Figma: 55px / 19.8px / 13.8px on 24px) */
 
     .immersion_num {
@@ -1841,7 +1687,6 @@ h2.section_title {
    starts on the left edge of the 1112px column. Immersion and FAQ lists and the Nous trouver columns start on it too; their widths are unchanged. */
 
 @media (min-width: 768px) {
-
     .soins_header .section_label,
     .soins_header .section_title,
     .immersion_header .section_label,
@@ -1895,7 +1740,6 @@ h2.section_title {
 }
 
 @media (min-width: 768px) {
-
     .immersion_num {
         color: var(--gold-numeral-on-light);
     }
@@ -1953,8 +1797,7 @@ a {
     transition: color 0.15s ease, opacity 0.15s ease;
 }
 
-.soins .flex a:hover,
-.hero-link:hover {
+.soins .flex a:hover {
     color: #fff;
 }
 
@@ -1970,11 +1813,6 @@ a {
     display: inline-block;
     padding-block: 12px;
     margin-block: -12px;
-}
-
-.hero-link {
-    padding-block: 12px;
-    margin-block: -12px 0;
 }
 
 .contact-btn {
@@ -2005,7 +1843,6 @@ a {
 }
 
 @media (max-width: 767px) {
-
     /* The logo no longer hides under the fixed 63px header, the title uses 4 lines instead of 6, and the button stays on screen */
 
     .hero-container {
@@ -2061,7 +1898,6 @@ a {
    and the hours start on the same line as the address instead of floating above it */
 
 @media (min-width: 768px) {
-
     .faq-list {
         margin-top: 43px;
     }
@@ -2081,15 +1917,8 @@ a {
    the Certification card is as tall as the programme list with its content centred, so there is no empty block under it. */
 
 @media (min-width: 768px) {
-
     .formation_band_programme {
         align-items: stretch;
-    }
-
-    .formation_band_programme .formation_certificate {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
     }
 }
 
@@ -2102,7 +1931,6 @@ a {
 }
 
 @media (min-width: 768px) {
-
     .immersion_container {
         display: grid;
         grid-template-columns: 1.618fr 1fr;
@@ -2169,7 +1997,6 @@ a {
 /* Tablet: the list column is narrow, so the large numerals step down to fit it */
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .immersion_num {
         flex: 0 0 4.5rem;
         width: 4.5rem;
@@ -2194,7 +2021,6 @@ a {
 }
 
 @media (min-width: 768px) {
-
     .reviews_rating {
         width: min(1112px, 100% - 3rem);
         justify-content: flex-start;
@@ -2203,7 +2029,6 @@ a {
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .review-card {
         flex-basis: calc((100% - var(--review-gap)) / 2);
     }
@@ -2212,7 +2037,6 @@ a {
 /* Service tiles on tablet: room above and below the text so the title does not touch the edge of the tile */
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .soins .flex {
         padding-block: 1.75rem;
     }
@@ -2220,7 +2044,6 @@ a {
 
 /* Readability: nothing below 14px */
 
-.hero-container small,
 .philo_container small,
 small.section_label,
 .contact-section small,
@@ -2233,7 +2056,6 @@ small.section_label,
 }
 
 .soins .flex a,
-.badge,
 .certificate_stats span,
 .avis,
 .info-localisation .btn,
@@ -2244,7 +2066,6 @@ footer p {
 /* Mobile: the Le toucher paragraph reads left-aligned with a normal line height under the centred title */
 
 @media (max-width: 767px) {
-
     .philo_container p {
         width: min(100%, 34rem);
         text-align: left;
@@ -2354,7 +2175,6 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .faq-item[open] p,
     .faq-item summary span:last-child {
         animation: none;
@@ -2370,7 +2190,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .faq-item p {
         margin-top: -15px;
     }
@@ -2380,7 +2199,6 @@ footer p {
    The Massage photo keeps its top, where the Be Chill sign is. */
 
 @media (min-width: 768px) {
-
     .soins img.soins_img_landscape {
         aspect-ratio: 1.618 / 1;
     }
@@ -2416,14 +2234,12 @@ footer p {
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .soins .flex h3 {
         font-size: 1.75rem;
     }
 }
 
 @media (min-width: 1100px) {
-
     .soins .flex h3 {
         font-size: 2rem;
     }
@@ -2436,7 +2252,6 @@ footer p {
    Wide and landscape screens: the same elements in a left column (28rem, at most 42% of the width) on the left edge of the 1112px column. */
 
 @media (min-width: 768px) {
-
     .hero-container {
         justify-content: flex-start;
         padding: calc(63px + 1.5rem) 25px 2.5rem;
@@ -2448,7 +2263,6 @@ footer p {
 }
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
     .hero-container {
         justify-content: center;
         align-items: flex-start;
@@ -2465,10 +2279,6 @@ footer p {
 
     .logo_typo {
         width: 13rem;
-    }
-
-    .hero-container small {
-        text-align: left;
     }
 
     .hero-p1 {
@@ -2493,7 +2303,6 @@ footer p {
 /* Hero tuning: compact hero on short landscape screens, so the button stays on screen */
 
 @media (min-width: 700px) and (orientation: landscape) and (max-height: 780px) {
-
     .logo_typo {
         width: 9rem;
     }
@@ -2512,7 +2321,6 @@ footer p {
 /* Desktop: the title block is 1/phi of a tile (272px for a 440px tile): 70px above the label and 43px below the title, which is also 1.618 : 1 */
 
 @media (min-width: 1100px) {
-
     #soins_header {
         padding-top: 70px;
     }
@@ -2521,7 +2329,6 @@ footer p {
 /* Tablet: the four tiles share one height (the text decides it; the last one was 32px lower), so the photos have one shape */
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .soins {
         min-height: 19.25rem;
     }
@@ -2535,7 +2342,6 @@ footer p {
 }
 
 @media (max-width: 767px) {
-
     .soins img.soins_img_landscape {
         height: auto;
         aspect-ratio: 1.618 / 1;
@@ -2591,7 +2397,6 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .soins .flex a,
     .soins .flex a::after {
         transition: none;
@@ -2601,7 +2406,6 @@ footer p {
 /* Tablet: the button adds 30px of height, so the four tiles share 21.2rem (339px) instead of 19.25rem */
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .soins {
         min-height: 21.2rem;
     }
@@ -2656,48 +2460,11 @@ footer p {
     line-height: 1.15;
 }
 
-.formation-hero .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 0 auto 2.618rem;
-}
-
 /* The four facts are boxed chips again (faint fill, 1px border, 4px corners), on one line from 768px; wrapped below that */
 
-.formation-hero .badge {
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #FAF8F3;
-    font-size: 0.875rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
 @media (min-width: 768px) {
-
     .formation-hero .hero-overlay {
         max-width: min(46rem, 100%);
-    }
-
-    .formation-hero .hero-badges {
-        flex-wrap: nowrap;
-        gap: 0.618rem;
-    }
-}
-
-@media (max-width: 479px) {
-
-    .formation-hero .hero-badges {
-        max-width: 21rem;
-    }
-
-    .formation-hero .badge {
-        padding-inline: 0.75rem;
     }
 }
 
@@ -2743,27 +2510,7 @@ footer p {
     transform: translateX(4px);
 }
 
-.formation-hero .hero-link {
-    display: inline-block;
-    width: auto;
-    margin: 0;
-    padding-block: 12px;
-    color: #E8D5A3;
-    font-size: 0.875rem;
-    text-decoration: underline;
-    text-decoration-color: rgba(232, 213, 163, 0.5);
-    text-underline-offset: 0.35em;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-.formation-hero .hero-link:hover,
-.formation-hero .hero-link:focus-visible {
-    color: #FFFFFF;
-    text-decoration-color: #FFFFFF;
-}
-
 @media (min-width: 768px) {
-
     .formation-hero .hero-overlay {
         padding: 0;
     }
@@ -2774,7 +2521,6 @@ footer p {
 }
 
 @media (max-width: 479px) {
-
     .formation-hero .hero-button {
         padding-inline: 1rem;
         letter-spacing: 0.04em;
@@ -2798,7 +2544,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .formation_bio p {
         font-size: 1.2rem;
     }
@@ -2808,7 +2553,6 @@ footer p {
    as the three paragraphs (251 x 1037 px at 768 px, which cut the bottle in half). From 1000px it still fills the height of the text. */
 
 @media (min-width: 768px) and (max-width: 999px) {
-
     .formation_bio_photo {
         align-self: start;
         aspect-ratio: 1 / 1.618;
@@ -2861,7 +2605,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .programme_list li {
         font-size: 1.1rem;
     }
@@ -2931,7 +2674,6 @@ footer p {
 }
 
 @media (max-width: 1099px) {
-
     .formation_certificate {
         padding-inline: 1.5rem;
     }
@@ -2958,7 +2700,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     /* Photo and card side by side, centred, at the sizes they had before (480 and 406 px, ratio 1.18 : 1): the card is not stretched across the column */
 
     .students_row {
@@ -3015,7 +2756,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .formation_band_programme .formation_programme {
         margin-top: 2.618rem;
     }
@@ -3094,7 +2834,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .adresse,
     .telephone {
         font-size: 1.2rem;
@@ -3122,7 +2861,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .students_row {
         grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
     }
@@ -3153,23 +2891,7 @@ footer p {
     border-radius: 8px;
 }
 
-.nous_map img {
-    display: block;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: 54% 46%;
-    filter: sepia(0.25) saturate(0.85);
-    transition: filter 0.2s ease;
-}
-
-.nous_map:hover img,
-.nous_map:focus-visible img {
-    filter: none;
-}
-
 @media (min-width: 768px) {
-
     .nous_trouver .horaires {
         grid-row: 2;
         align-self: start;
@@ -3186,12 +2908,6 @@ footer p {
     }
 
     /* The image fills its box without setting the height of the row (the row is as tall as the title block) */
-
-    .nous_map img {
-        position: absolute;
-        inset: 0;
-        height: 100%;
-    }
 }
 
 /* Avis clients, centred (2026-11-11): the label, the quotes with their signatures, and the rating row with its stars and figures.
@@ -3211,7 +2927,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .reviews_rating {
         justify-content: center;
     }
@@ -3241,7 +2956,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .reviews {
         padding-top: 6.854rem;
         padding-bottom: 6.854rem;
@@ -3318,7 +3032,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .contact-section {
         padding-bottom: 6.854rem;
     }
@@ -3333,7 +3046,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .nous_trouver {
         padding-top: 6.854rem;
         padding-bottom: 6.854rem;
@@ -3354,7 +3066,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .nous_header {
         padding: 0;
     }
@@ -3365,7 +3076,6 @@ footer p {
    share one vertical axis. The submit button stays the form width divided by the golden ratio (about 329px). */
 
 @media (min-width: 768px) {
-
     .contact_layout {
         grid-template-columns: 1fr 1fr;
     }
@@ -3382,7 +3092,6 @@ footer p {
    first label, so the extra space sits under the photo. */
 
 @media (min-width: 768px) {
-
     .contact_photo {
         align-self: start;
         height: 88.6%;
@@ -3420,7 +3129,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     .faq-section {
         padding-block: 6.854rem;
     }
@@ -3508,7 +3216,6 @@ footer p {
 /* Certification card on very narrow phones: the three tiles share the width equally and the card padding is smaller, so they stay inside the card */
 
 @media (max-width: 359px) {
-
     .formation_certificate {
         padding-inline: 0.5rem;
     }
@@ -3544,7 +3251,6 @@ footer p {
    about 300px of empty white space to its right. On phones nothing changes (one centred column). */
 
 @media (min-width: 768px) {
-
     .faq-section {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3595,7 +3301,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-
     /* The section is a grid on the 1112px column, but its background must fill the whole page width: the column is made with padding instead of width */
 
     .faq-section {
@@ -3626,7 +3331,6 @@ footer p {
    comes 125px further left (x=612), which is the price of a wider box on the same column. The title column is 407px, wide enough for "fréquentes" (about 250px). */
 
 @media (min-width: 768px) {
-
     .faq-section {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
     }
@@ -3646,14 +3350,6 @@ footer p {
 .formation-hero .hero-title {
     margin-top: 1.618rem;
     margin-bottom: 2.618rem;
-}
-
-.formation-hero .hero-badges {
-    margin-bottom: 3.236rem;
-}
-
-.formation-hero .hero-link {
-    margin-top: 0.618rem;
 }
 
 /* Savoir-faire: texture (2026-11-11). The same film grain as the students and Son parcours bands (white noise, here at 6% instead of 10% so the band stays dark, a 240px tile) and a faint warm gold
@@ -3822,7 +3518,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-
     .to_top {
         right: 1rem;
         bottom: 1rem;
@@ -3830,7 +3525,6 @@ footer .social-icons a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .to_top,
     .to_top svg {
         transition: none;
@@ -3853,7 +3547,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 599px) {
-
     .footer_address,
     .footer_phone,
     .footer_copy {
@@ -3871,7 +3564,6 @@ footer .social-icons a {
    the title at 2.05rem on one line, the text at 1.1rem and bigger figure tiles. The card keeps its size, and nothing changes below 1000px, where the card is narrower. */
 
 @media (min-width: 1000px) {
-
     .certificate_icon {
         width: 3rem;
         height: 3rem;
@@ -3913,7 +3605,6 @@ footer .social-icons a {
    The card beside it stretches to the same, shorter height. Below 1000px (tablets and phones) the photo keeps its full portrait: the card is narrower there and needs more height than a cropped photo. */
 
 @media (min-width: 1000px) {
-
     .students_row .students_photo {
         height: auto;
         aspect-ratio: 480 / 460;
@@ -3927,7 +3618,6 @@ footer .social-icons a {
    (portrait). Between 1000 and 1199px the row keeps its 934px width and the card its 406px, because the column is not wide enough for a landscape card. */
 
 @media (min-width: 1200px) {
-
     .students_row {
         grid-template-columns: 480px minmax(0, 1fr);
         max-width: 1112px;
@@ -3993,7 +3683,6 @@ footer .social-icons a {
    paragraph's box and its bottom edge with the end of the last paragraph; the title stays alone above the text. Between 768 and 999px it keeps its portrait ratio. */
 
 @media (min-width: 1000px) {
-
     .formation_bio_photo {
         grid-row: 2 / span 5;
     }
@@ -4040,7 +3729,6 @@ footer .social-icons a {
 /* Under 768px the four credentials stack one per line, without the dots, which would otherwise land at the start of the wrapped lines (the line needs about 750px) */
 
 @media (max-width: 767px) {
-
     .formation-hero .hero-credentials {
         flex-direction: column;
         align-items: center;
@@ -4086,7 +3774,6 @@ footer .social-icons a {
    4. (An 88%-of-the-screen height, so the top of Philosophie would peek in, was applied and removed at the user's request: the hero is the full screen height again.) */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
     .hero-p1 {
         /* the size follows the text column (the same cap as above, divided by 12.9: the width of the longer line in em), so it stays on two lines at every desktop width */
         font-size: clamp(1.5rem, min(2.4vw, calc((44vw - max(24px, (100vw - 1112px) / 2) - 1.5rem) / 12.9)), 2.15rem);
@@ -4200,7 +3887,6 @@ footer .social-icons a {
    It stays centred on phones. The brown tile background is kept. */
 
 @media (min-width: 768px) {
-
     #soins_header .section_label,
     #soins_header .section_title {
         width: min(1112px, 100% - 3rem);
@@ -4214,7 +3900,6 @@ footer .social-icons a {
    brown banner is filled and the drawing faces the title. Decorative only (a pseudo-element, so it is not read out) and hidden on phones, where the title is centred. */
 
 @media (min-width: 768px) {
-
     #soins_header {
         position: relative;
     }
@@ -4249,7 +3934,6 @@ footer .social-icons a {
    keep their 60 to 65px logo. */
 
 @media (min-width: 1000px) {
-
     .header_hand_logo {
         width: 5.5rem;
     }
@@ -4311,7 +3995,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 999px) {
-
     .formation-hero .hero-credentials {
         flex-direction: column;
         width: 100%;
@@ -4331,7 +4014,6 @@ footer .social-icons a {
 /* The text block of the band is capped at 32rem; the strip needs the width of its four items, so the cap is lifted from 1000px (the title and the line keep their own limits) */
 
 @media (min-width: 1000px) {
-
     .formation-hero .hero-overlay {
         max-width: min(62rem, 100%);
     }
@@ -4340,7 +4022,6 @@ footer .social-icons a {
 /* On very narrow phones the longest credential may wrap inside the strip */
 
 @media (max-width: 379px) {
-
     .formation-hero .hero-credentials span {
         white-space: normal;
         letter-spacing: 0.1em;
@@ -4354,7 +4035,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 999px) {
-
     .formation-hero .hero-credentials {
         border: 1px solid rgba(232, 213, 163, 0.35);
     }
@@ -4377,7 +4057,6 @@ footer .social-icons a {
    against the edge of the column. Same size and colour. */
 
 @media (min-width: 768px) {
-
     #soins_header::after {
         right: calc(max(1.5rem, (100% - 1112px) / 2) + 9rem);
     }
@@ -4417,7 +4096,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-
     .contact-btn {
         padding: 0 1rem;
         letter-spacing: 0.1em;
@@ -4492,7 +4170,6 @@ footer .social-icons a {
    above and below and grows with its content. */
 
 @media (min-width: 768px) and (max-width: 999px) {
-
     .formation-hero {
         padding-block: 4.236rem;
     }
@@ -4508,7 +4185,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-
     .formation-hero {
         padding-block: 4.236rem;
     }
@@ -4543,9 +4219,7 @@ footer .social-icons a {
     margin-bottom: 1.618rem;
 }
 
-
 @media (min-width: 768px) {
-
     /* Photo and text are exactly one half each (border-box, so the text panel's padding no longer eats into the photo: above about 2000px the photo stayed at its
        1000px file width and the text panel took the rest). */
 
@@ -4567,7 +4241,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-
     .soins .flex p {
         font-size: 1rem;
         margin-bottom: 1.5rem;
@@ -4754,7 +4427,6 @@ footer .social-icons a {
    1 : 1.618), for the four tiles. The title, paragraph and button still share one left edge. This replaces the 1112px-column mirroring of 2026-11-11. */
 
 @media (min-width: 768px) {
-
     .soins .flex,
     .soins.flex_reverse .flex {
         padding-inline: max(2.618rem, calc(25% - 15.5rem));
@@ -4789,7 +4461,6 @@ footer .social-icons a {
    4. Certification card title and text are balanced, so "Certification Be Chill" breaks as "Certification / Be Chill" and the text has no one-word last line. */
 
 @media (min-width: 768px) and (max-width: 1099px) {
-
     .soins_container {
         display: grid;
         grid-template-columns: 100%;
@@ -4802,7 +4473,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) and (max-width: 999px) {
-
     .formation_bio_photo {
         grid-row: 2 / span 5;
         align-self: stretch;
@@ -4948,14 +4618,12 @@ footer .social-icons a {
 /* Savoir-faire taller (2026-12-07, the user's request). Desktop: min-height 45rem (720px; was 567px at 1440, x1.27 = a step of sqrt(phi)); the free space is still split equally
    above and below by the ::before / ::after spacers. Phones and tablets: padding-block 6.854rem (110px) instead of 4.236rem (68px), so the band grows by about 84px. */
 @media (min-width: 1000px) {
-
     .formation-hero {
         min-height: 45rem;
     }
 }
 
 @media (max-width: 999px) {
-
     .formation-hero {
         padding-block: 6.854rem;
     }
@@ -4982,7 +4650,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) {
-
     .philo_container {
         padding-block: 6.854rem;
     }
@@ -5010,7 +4677,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-
     .philo_container {
         padding-block: 4.236rem;
     }
@@ -5034,7 +4700,6 @@ footer .social-icons a {
    Phones: subtitle 20px at weight 300 (was 18px at 100), button 17px; the title keeps its 4 lines. */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
     .hero-p1 {
         font-size: clamp(1.75rem, min(3.1vw, calc((53vw - max(24px, (100vw - 1112px) / 2) - 1.5rem) / 12.9)), 2.9rem);
     }
@@ -5053,10 +4718,6 @@ footer .social-icons a {
         width: 10.5rem;
     }
 
-    .hero-container small {
-        font-size: 1rem;
-    }
-
     .cta1 {
         font-size: 1rem;
         padding: 1rem 2rem;
@@ -5064,14 +4725,9 @@ footer .social-icons a {
 }
 
 @media (max-width: 999px) and (orientation: portrait), (max-width: 699px) {
-
     .hero-p2 {
         font-size: 1.25rem;
         font-weight: 300;
-    }
-
-    .hero-container small {
-        font-size: 0.9375rem;
     }
 
     .cta1 {
@@ -5087,7 +4743,6 @@ footer .social-icons a {
 
 /* Immersion item text on phones: 16px like the other body text on phones (it was 14px, the smallest paragraph of the page; 17.6px on desktop) */
 @media (max-width: 767px) {
-
     .immersion_texte p {
         font-size: 1rem;
         line-height: 1.65;
@@ -5106,7 +4761,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) {
-
     .formation-hero .hero-lead {
         font-size: 1.25rem;
     }
@@ -5123,7 +4777,6 @@ footer .social-icons a {
    centre at 45% of the hero height (a little above the geometric centre, as the eye reads it). */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-
     .hero-container {
         padding-top: calc(63px + 1rem);
         padding-bottom: calc(63px + 1rem + 10vh);
@@ -5166,7 +4819,6 @@ footer .social-icons a {
     }
 }
 
-/* TRIAL (2026-12-07, the user: "une autre police pour ce texte ?"): hero subtitle in Fraunces 300 (Cormorant Garamond 500 then 400 before, "une autre police"). Revert: delete this block and the Cormorant @import at the top. */
 .hero-container .hero-p2 {
     font-family: 'Fraunces', serif;
     font-weight: 200;
@@ -5183,49 +4835,15 @@ footer .social-icons a {
 /* TRIAL (2026-12-07, the user: "essaie 1 et 3 en même temps pour comparer"): the two hidden hero texts shown twice, to compare.
    Option 1: `.hero-note`, one line at the bottom left of the hero (desktop, on the text edge), under the button on phones.
    (Option 3, the sentence in Philosophie, was removed at the user's request, so option 1 stays.) */
-.hero-note {
-    margin: 0;
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: #fff;
-    text-align: center;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-}
-
-.hero-note-place {
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 0.875rem;
-}
 
 /* The hero line sits right under the title, above the button, at every width (2026-12-07, the user: "mets la phrase en dessous du titre"; it was under the logo before): flex order logo, title, line, button.
    Left-aligned on the text edge on desktop, centred on phones. */
 .hero-container .logo_typo { order: 0; }
 .hero-container .hero-p1 { order: 1; }
-.hero-container .hero-note { order: 2; }
 .hero-container .cta1 { order: 3; }
 
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-    .hero-container .hero-note {
-        max-width: 40rem;
-        text-align: left;
-    }
-}
-
 /* The place goes on its own second line at every width (2026-12-07, the user: "Uccle, Belgique en deuxième ligne"); it was on one line with a dot on desktop. */
-.hero-note-sep {
-    display: none;
-}
 
-.hero-note-place {
-    display: block;
-}
-
-/* Hero paragraph in Jost (2026-12-07, the user: "utilise Jost pour le p dans le hero"): the line under the title (`.hero-note`) and the hidden subtitle (`.hero-p2`); weight 300 unchanged,
-   the place keeps its uppercase and spacing. Revert: delete this block and the Jost @import at the top. */
-.hero-container .hero-note,
 .hero-container .hero-p2 {
     font-family: 'Jost', sans-serif;
 }
@@ -5483,81 +5101,22 @@ header {
 
 /* Tagline in the navbar (2026-12-07, the user: "massage personnalisé... dans la nav à droite du logo"): desktop only from 1200px (it needs about 300px between the centred logo and Contact),
    absolutely placed to the right of the logo so the logo stays centred; a fine vertical line separates it from the logo. Hidden below 1200px (burger and narrow desktops). */
-.header_tagline {
-    display: none;
-}
 
 @media (min-width: 1200px) {
     .header_center {
         position: relative;
     }
-
-    .header_tagline {
-        display: block;
-        position: absolute;
-        left: calc(100% + 1.618rem);
-        top: 50%;
-        transform: translateY(-50%);
-        margin: 0;
-        padding-left: 1.618rem;
-        border-left: 1px solid rgba(232, 213, 163, 0.35);
-        font-family: 'Jost', sans-serif;
-        font-size: 0.9375rem;
-        font-weight: 300;
-        line-height: 1.3;
-        letter-spacing: 0.02em;
-        color: #E8D5A3;
-        white-space: nowrap;
-    }
 }
 
 /* Uccle moved to the navbar (2026-12-07, the user: "bouge aussi Uccle"): "Uccle · Belgique" is a second line under the tagline (small, pale gold at 80%, tracking .08em); the hero no longer has the line. */
-@media (min-width: 1200px) {
-    .header_tagline {
-        line-height: 1.25;
-    }
-
-    .header_tagline-place {
-        display: block;
-        font-size: 0.875rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.8;
-    }
-}
 
 /* Uccle after "Nous trouver" (2026-12-07, the user: "c'est trop en deux lignes, mets Uccle Belgique après Nous trouver"): the tagline is back to one line; "Uccle · Belgique" is a plain text (not a link)
    right after the navbar links, from 1200px, pale gold uppercase 14px with a fine vertical line before it. The second-line rules above no longer apply (the span is gone). */
-.header_place {
-    display: none;
-}
-
-@media (min-width: 1200px) {
-    .header_place {
-        display: block;
-        margin: 0 0 0 1rem;
-        padding-left: 1rem;
-        border-left: 1px solid rgba(232, 213, 163, 0.35);
-        font-family: 'Jost', sans-serif;
-        font-size: 0.875rem;
-        font-weight: 300;
-        line-height: 1.3;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #E8D5A3;
-        white-space: nowrap;
-    }
-}
 
 /* Navbar polish (2026-12-07, the user: "fais appel au frontend et UX skill pour améliorer la nav"; front-end audit):
    (1) "Uccle · Belgique" tracking .05em so the left half is less crowded and the gaps either side of the logo are close (about 30px);
    (2) a 0.2s colour transition on links and Contact (none with prefers-reduced-motion);
    (3) the tagline and the place, hidden below 1200px, are shown as a small note at the foot of the burger menu panel (tablets and phones), so the sentence and the city are not lost on small screens. */
-@media (min-width: 1200px) {
-    .header_place {
-        letter-spacing: 0.05em;
-    }
-}
 
 .burger-menu a,
 .contact-btn {
@@ -5614,7 +5173,6 @@ header {
     display: block;
     font-weight: 300;
 }
-
 
 /* The subtitle sits under the title (flex order logo 0, title 1, subtitle 2, button 3); without this it took order 0 and showed above the title. */
 .hero-container .hero-p2 {
@@ -5720,15 +5278,6 @@ header {
         height: auto;
         aspect-ratio: 3.236 / 1;
         margin: 0;
-    }
-
-    .nous_map img {
-        position: static;
-        inset: auto;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 54% 46%;
     }
 }
 
@@ -5859,7 +5408,6 @@ header {
    (tablets keep their own 4.5rem column) and the text fills the rest of the row, 542px at 1440 (was 493), up to the dividers' right edge. Rows keep their 24px gap.
    To go back, delete this block. */
 @media (min-width: 768px) {
-
     .immersion_texte {
         flex: 1 1 0;
         width: auto;
@@ -5868,7 +5416,6 @@ header {
 }
 
 @media (min-width: 1100px) {
-
     .immersion_num {
         flex: 0 0 5.75rem;
         width: 5.75rem;
@@ -5967,7 +5514,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .soins .flex a,
     .formation-hero .hero-button,
     .nous_trouver .btn.cta,
@@ -6037,7 +5583,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    used to force 203px are zeroed), title 0.618rem above a two-line text. Kept from the site, not the mockup: all colours (cream section, brown titles, gold numerals and hairlines), the type
    sizes (24px titles, 19.2px text) and the hands drawing in the right column. Phones are untouched. To go back, delete this block. */
 @media (min-width: 768px) {
-
     .immersion_container .immersion_box {
         padding-block: 2rem;
         padding-inline: 0;
@@ -6086,7 +5631,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    so the colours alternated white / cream / white. Header and items are now transparent (everything on the cream `#faf8f3`, as from 768px), the items lose their 0.618rem side padding
    (the card is gone) and the numerals take the gold of the desktop numerals, `#A07A22` (they were a rose `#A87B75`). To go back, delete this block. */
 @media (max-width: 767px) {
-
     .immersion_container .immersion_header,
     .immersion_container .immersion_box {
         background-color: transparent;
@@ -6105,7 +5649,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    its lower edge level with the bottom of the last item (2rem of padding, the item's own), instead of on the golden ratio of the free space (0.382 / 0.618, about 197px under the top of the list).
    The empty space is above it, beside the title and the first items. To go back, delete this block. */
 @media (min-width: 768px) {
-
     .immersion_container .immersion_deco::before {
         flex-grow: 1;
     }
@@ -6139,7 +5682,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* Savoir-faire: the straight row of four again, pitch bigger (2026-12-07, the user: "revert it et utilise la disposition non modifiée"): the two-row and 2 x 2 grid layouts are removed, so the pills are
    the original single row of four (945px at 1440, stacked below 1000px). Only the pitch keeps its larger size from 1000px (20px -> 1.59rem = 25.4px, 40rem measure), as asked just before. */
 @media (min-width: 1000px) {
-
     .formation-hero .hero-lead {
         font-size: 1.59rem;
         line-height: 1.5;
@@ -6163,7 +5705,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 1000px) {
-
     .formation-hero .hero-credentials span {
         font-size: 0.9375rem;
         letter-spacing: 0.12em;
@@ -6179,7 +5720,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    which is the designers' own stagger). From 1000px: the row is capped at 36rem so the pills wrap 2 + 2, and row 2 is `translateX(1rem)`. The current style (cream, full radius, colours, 0.618rem gap) and
    the finish pass above are kept. Phones and tablets stay stacked. To go back to one straight row, delete this block. */
 @media (min-width: 1000px) {
-
     .formation-hero .hero-credentials {
         max-width: 36rem;
         flex-wrap: wrap;
@@ -6290,7 +5830,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    (3) 768-999px: the photo goes above the card (one column, photo in landscape 1.618 : 1 cropped from the top third, card full width, three equal tiles), like the phone layout.
    Phones (under 768px) are unchanged. To go back, delete this block. */
 @media (min-width: 1200px) {
-
     .formation_band_students .students_row {
         gap: 2.618rem;
         grid-template-columns: 480px 1fr;
@@ -6298,7 +5837,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
-
     .formation_band_students .students_row {
         grid-template-columns: 1fr 1fr;
     }
@@ -6321,7 +5859,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 768px) and (max-width: 999px) {
-
     .formation_band_students .students_row {
         display: grid;
         grid-template-columns: 1fr;
@@ -6357,7 +5894,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 1000px) {
-
     .formation_band_students .students_row > picture {
         order: 2;
     }
@@ -6368,7 +5904,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 1200px) {
-
     .formation_band_students .students_row {
         grid-template-columns: 1fr 480px;
     }
@@ -6383,7 +5918,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    intro tier; were 19.2px), the numerals 2rem (32px; were 24px) in a 3.5rem column, and the card is 50rem (800px; was 44rem = 704px) so it fills more of the 1112px column. Phones unchanged.
    If the sides still feel empty, the next step is the brand drawing at low opacity (point 2, not done). To go back, delete this block. */
 @media (min-width: 768px) {
-
     .formation_band_programme .formation_programme {
         max-width: 50rem;
     }
@@ -6401,7 +5935,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* Son parcours: photo on the left (2026-12-07, the user: "la photo parcours devrait être à gauche"). From 768px the columns swap to `1fr 1.618fr` (photo | text, the golden ratio kept), the photo is in column 1 and the paragraphs and their dividers in column 2; the title stays in column 1 on the
    column edge like the other section titles, above the photo, and the photo still spans the paragraph rows (2 to 6). HTML order unchanged (phones: text then photo hidden below 768px). To go back, delete this block. */
 @media (min-width: 768px) {
-
     .formation_bio {
         grid-template-columns: 1fr 1.618fr;
     }
@@ -6424,7 +5957,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    space" rule on explicit request). From 768px it is centred horizontally in the left column (532px at 1440) and vertically between the bottom of the title and the bottom of the list (grid row 3).
    Delete this block to bring it back to the left edge, 1.618rem under the title. */
 @media (min-width: 768px) {
-
     .faq-section::after {
         justify-self: center;
         align-self: center;
@@ -6435,7 +5967,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* Son parcours: the title in the text column (2026-12-07, the user: "aligne le titre avec le texte"). From 768px the title sits in column 2 on the paragraphs' left edge, and the photo
    (column 1) spans from the title row to the last paragraph, so its top is level with the title. Delete this block to put the title back over the photo. */
 @media (min-width: 768px) {
-
     .formation_bio > .section_title {
         grid-column: 2;
     }
@@ -6448,7 +5979,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* Son parcours: the photo level with the paragraphs (2026-12-07, the user: "aligne la photo avec le paragraphe"; replaces the rows 1-6 span of the block above). From 768px the photo spans
    rows 2 to 6, so its top edge is level with the first paragraph and its bottom with the last one; the title stays alone in column 2 above the text. Delete this block to go back to the photo level with the title. */
 @media (min-width: 768px) {
-
     .formation_bio > .formation_bio_photo {
         grid-row: 2 / span 5;
     }
@@ -6457,7 +5987,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* FAQ: optical centring of the question mark (2026-12-07, the user: "le point d'interrogation est trop à droite"). The italic "?" has its ink 15.7px right of the centre of its advance box
    (measured with canvas measureText at 256px: ink 22.0 to 121.6 in a 112.1px advance), so the box centred in the column looked off to the right. Shifted left by 0.0615em (15.7px at 256px). */
 @media (min-width: 768px) {
-
     .faq-section::after {
         transform: translateX(-0.0615em);
     }
@@ -6466,7 +5995,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* FAQ: another question mark (2026-12-07, the user: "est-ce que tu peux en trouver un autre ? / un autre ?"; I read it as another "?" drawing). Playfair Display UPRIGHT instead of italic: a straighter, calmer
    shape whose ink is already centred in its box (canvas measureText: offset -0.3px at 256px), so the optical shift above is cancelled. Same size and colour. Delete this block to go back to the italic one. */
 @media (min-width: 768px) {
-
     .faq-section::after {
         font-style: normal;
         transform: none;
@@ -6477,7 +6005,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    on the left, left-aligned, the card on the right: 658px at 1440, right edge on the column edge). Under the title, in the free left space, the brand drawing of the hands (asset/BE CHILL illu.png,
    the one of Immersion) in the site gold at low opacity, decorative (a pseudo-element, not read out). Replaces the centred header and the 800px card. Phones unchanged. Delete this block to go back. */
 @media (min-width: 768px) {
-
     .formation_band_programme {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
@@ -6517,7 +6044,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 }
 
 @media (min-width: 768px) {
-
     .formation_band_programme .section_label,
     .formation_band_programme .section_title {
         padding-inline: 0;
@@ -6527,7 +6053,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 
 /* the card spans three rows: the extra height goes to the last row (under the title, where the drawing is), not between the label and the title */
 @media (min-width: 768px) {
-
     .formation_band_programme {
         grid-template-rows: auto auto 1fr;
     }
@@ -6535,14 +6060,12 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 
 /* Programme option B: the label-to-title gap was 54px (the title's own top margin); 16px like the FAQ header */
 @media (min-width: 768px) {
-
     .formation_band_programme .section_title {
         margin-top: 1rem;
     }
 }
 
 @media (min-width: 768px) {
-
     .formation_band_programme .section_label {
         margin-bottom: 0;
     }
@@ -6552,7 +6075,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    containing block, the "?" is absolutely placed in the grid area of the left column over the label and title rows (grid-row 1 / 3), centred in it, 20rem (320px, was 16rem) in the same upright Playfair and pale gold at 16%,
    and the label and title sit above it (position relative, z-index 1) so the text stays crisp. Contrast of the title over the ghost "?" is unchanged in practice (the "?" is #A07A22 at 16% on white). Delete this block to put it back under the title. */
 @media (min-width: 768px) {
-
     .faq-section {
         position: relative;
     }
@@ -6580,7 +6102,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 /* FAQ "?" behind the title, second try (2026-12-07): the grid-area placement above put it behind the questions box (the section's grid tracks are not the ones assumed). Now the "?" is a pseudo-element of the TITLE itself,
    centred on the title box (532px wide at 1440 = the left column), 20rem, behind the two words (z-index -1 inside the title's own stacking context). The section's own "?" is switched off. Delete this block and the one above to go back. */
 @media (min-width: 768px) {
-
     .faq-section::after {
         content: none;
     }
@@ -6610,7 +6131,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
 
 /* the "?" is centred on the words, not on the 532px column: the title box shrinks to its text (fit-content), so left: 50% is the middle of "Questions / fréquentes" */
 @media (min-width: 768px) {
-
     .faq-section .section_title {
         width: fit-content;
     }
@@ -6620,7 +6140,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
    goes from 532px to about 770px at 1440, its right edge staying on the column edge (1269); the left column (about 294px) still holds the title (238px). The box no longer shares its left edge with the Nous trouver
    right column. Delete this block to go back to 1 : 1. */
 @media (min-width: 768px) {
-
     .faq-section {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2.618fr);
     }
@@ -6641,9 +6160,7 @@ footer {
     background-color: #3A3835;
 }
 
-#toTop,
-.to-top,
-.back_to_top {
+#toTop {
     background-color: rgba(58, 56, 53, 0.92);
 }
 
@@ -6697,7 +6214,6 @@ header .contact-btn[aria-current="location"]:hover {
    The gap was 56px = the title's 16px margin + a 40px grid row-gap on the band. Row gap removed and the margin set to 15.2px (0.95rem), the value of the FAQ, Certification and Nous trouver
    headers, so label bottom to title top is 15px everywhere. The drawing keeps its own 2.618rem top margin. Delete this block to go back. */
 @media (min-width: 768px) {
-
     .formation_band_programme {
         row-gap: 0;
     }
@@ -6709,7 +6225,6 @@ header .contact-btn[aria-current="location"]:hover {
 
 /* same label-to-title gap on phones (it was 55px there too) */
 @media (max-width: 767px) {
-
     .formation_band_programme .section_title {
         margin-top: 0.95rem;
     }
@@ -6722,7 +6237,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 768px) {
-
     .reviews {
         --review-gap: 2.618rem;
     }
@@ -6730,7 +6244,6 @@ header .contact-btn[aria-current="location"]:hover {
 
 /* Programme on phones: the 40px flex row-gap of the band stacked on the title margin (label-to-title 55px, title-to-card 48px). Row gap removed, title-to-card kept at 48px with a margin on the card. */
 @media (max-width: 767px) {
-
     .formation_band_programme {
         row-gap: 0;
     }
@@ -6752,7 +6265,6 @@ header .contact-btn[aria-current="location"]:hover {
    (4.8vw below that, 24px minimum): 1289px wide at 1440 (the page is 1425), between the 1112px column and the full width. Phones stay full width (the next card peeks). Cards: about 401px at 1440. Delete this block to go
    back to the full width. */
 @media (min-width: 768px) {
-
     .reviews_viewport {
         width: calc(100% - 2 * clamp(1.5rem, 4.8vw, 4.236rem));
         margin-inline: auto;
@@ -6766,7 +6278,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 768px) {
-
     .reviews_rating {
         margin-top: 4.236rem;
     }
@@ -6787,7 +6298,6 @@ header .contact-btn[aria-current="location"]:hover {
 /* Navigation with five links (2026-12-07): from 1000 to 1199px the gap between the links goes from 2.236rem (36px) to 1.382rem (22px) so the fifth link ("Avis") does not touch the centred logo (gap 0 at 1000px
    with the wide gap, 56px with this one). 1200px and up keep 2.236rem (73px to the logo). Delete to go back. */
 @media (min-width: 1000px) and (max-width: 1199px) {
-
     header nav#burgerMenu ul,
     header .burger-menu ul {
         gap: 1.382rem;
@@ -6803,7 +6313,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 1000px) {
-
     .nav_right_copy {
         display: none;
     }
@@ -6849,7 +6358,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
-
     .header_nav_right ul {
         gap: 1.382rem;
     }
@@ -6862,7 +6370,6 @@ header .contact-btn[aria-current="location"]:hover {
 /* Navbar, symmetric around the logo (2026-12-07): the left links hug the logo (right-aligned in their half, 4.236rem = 68px from it) and the right links start the same 68px after it (3rem = 48px from 1000 to 1199px);
    Contact stays on the right edge of the 1112px column, so the left edge of the bar is empty and the logo is the centre of the composition. Delete to go back to links starting at the column edge. */
 @media (min-width: 1000px) {
-
     .header_aside-left {
         justify-content: flex-end;
         padding-right: 4.236rem;
@@ -6875,7 +6382,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
-
     .header_aside-left {
         padding-right: 3rem;
     }
@@ -6888,7 +6394,6 @@ header .contact-btn[aria-current="location"]:hover {
 /* Navbar symmetry fix: the 68px offset of the left links was padding on the flex:1 side, which made that half 34px wider than the other and moved the logo off the page centre (746 vs 712 at 1440).
    It is now a margin on the menu inside it, so both halves stay equal and the logo is on the exact centre. */
 @media (min-width: 1000px) {
-
     .header_aside-left {
         padding-right: 0;
     }
@@ -6899,7 +6404,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
-
     .header_aside-left .burger-menu {
         margin-right: 3rem;
     }
@@ -6926,7 +6430,6 @@ header .contact-btn[aria-current="location"]:hover {
    (card = (strip - 2 gaps) / 2.5: 482px at 1440, was 402; 1100px: 369px, was 335), so the third card peeks in, which suits the continuous marquee (the script reads the real card width). Under 1100px nothing
    changes (2 per view, 1 on phones). Delete this block to go back to 3 per view. */
 @media (min-width: 1100px) {
-
     .review-card {
         flex-basis: calc((100% - 2 * var(--review-gap)) / 2.5);
     }
@@ -6960,7 +6463,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 768px) {
-
     .review-card p {
         font-size: 1.5rem;
     }
@@ -6986,7 +6488,6 @@ header .contact-btn[aria-current="location"]:hover {
 }
 
 @media (min-width: 768px) {
-
     .footer_logo {
         width: 17rem;
     }
@@ -7007,7 +6508,6 @@ header .contact-btn[aria-current="location"]:hover {
    right (the legal text is left-aligned there). Below 1000px nothing changes (everything centred and stacked, icons under the logo). The hairline is a pseudo-element of the footer so it spans both columns.
    Delete this block to go back to the icons under the logo. */
 @media (min-width: 1000px) {
-
     .footer_inner {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -7056,7 +6556,6 @@ header .contact-btn[aria-current="location"]:hover {
    left edge of the screen (legal box x = -23 to 697 on a 753px page). Below 1000px the line is now a normal centred block (static, full width of the 40rem column, wrapping onto two lines). 1000px and up keep the
    grid of the previous block, phones keep their stack. */
 @media (min-width: 600px) and (max-width: 999px) {
-
     footer .footer_legal {
         position: static;
         left: auto;
@@ -7065,7 +6564,6 @@ header .contact-btn[aria-current="location"]:hover {
         max-width: 40rem;
     }
 }
-
 
 /* Footer: Salonkee booking link before the social icons (2026-12-07, the user: "ajoute le lien Salonkee à côté des réseaux sociaux, en premier ou en dernier?" - first: it is an action, not a network, and the
    row reads left to right as "book, then follow"). A text link "Réserver" (DM Sans 14px weight 500, white 85%, pale gold on hover and focus), 44px tall, followed by a fine vertical divider (1px, pale gold 25%, 22px) before
@@ -7176,7 +6674,6 @@ footer .social-icons a.social-book:focus-visible img {
     font-weight: 300;
 }
 
-/* Tile ampersand in italic (2026-12-07, the user's request): Jost 300 italic (the italic cut is already in the @import). Delete the rule to go back to upright. */
 .amp {
     font-style: italic;
 }
@@ -7244,7 +6741,6 @@ footer .social-icons a.social-book:focus-visible img {
 
 /* Son parcours photo shorter (2026-12-07, the user: "je veux que la hauteur de la photo soit plus petite"; the top-crop of the file was reverted). From 1000px the photo box no longer fills the three paragraphs (637px at 1440): it keeps its 406px width and takes the ratio 1 : 1.272 (the square root of phi, one type step below the golden portrait), 516px high, aligned with the top of the first paragraph (`align-self: start`); the image fills it (cover). From 768 to 999px the photo is already 251 x 406 and is not touched. Delete the block to go back to the full height. */
 @media (min-width: 1000px) {
-
     .formation_bio > .formation_bio_photo {
         align-self: start;
         height: auto;
@@ -7257,25 +6753,14 @@ footer .social-icons a.social-book:focus-visible img {
 }
 
 /* Caption under the Son parcours photo (2026-12-07, the user: a legend with the name, "juste Ana, avec un n"). `<p class="bio_caption">Ana</p>` inside `.formation_bio_photo`: Playfair Display 1.272rem (20px), brown `#4A241D` (about 13:1 on the cream), 1rem under the photo. From 1000px it sits just under the photo box, outside it (the box keeps its 5px radius and shadow, which now sit on the image: `overflow: visible`, the image rounds its own corners); from 768 to 999px it is the next flex item under the image; hidden with the photo on phones. The photo is still a stock portrait (Jake Nackos): the caption names Ana, so replace the photo with hers before going live. Delete this block and the `<p>` to remove it. */
-.formation_bio .bio_caption {
-    margin: 1rem 0 0;
-    max-width: none;
-    font-family: var(--font-heading);
-    font-size: 1.272rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: #4A241D;
-}
 
 @media (min-width: 768px) and (max-width: 999px) {
-
     .formation_bio_photo {
         position: relative;
     }
 }
 
 @media (min-width: 1000px) {
-
     .formation_bio > .formation_bio_photo {
         overflow: visible;
     }
@@ -7283,85 +6768,22 @@ footer .social-icons a.social-book:focus-visible img {
     .formation_bio_photo img {
         border-radius: 5px;
     }
-
-    .formation_bio .bio_caption {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        white-space: nowrap;
-    }
 }
 
 /* Caption "Ana" styled as a real caption (2026-12-07, the user: "la légende ne fait pas très légende"). A caption reads as a signature attached to the photo, not as a loose word: a fine gold line (1.618rem long, 1px, `#A07A22`) then the name in Playfair Display italic 1.272rem, `#4A241D`, on one baseline, 1.618rem under the photo (was 1rem) so the line and the name read as one unit under the image. The italic echoes the gold italic words of the titles. Delete the block to go back to the plain name. */
-.formation_bio .bio_caption {
-    display: flex;
-    align-items: center;
-    gap: 0.618rem;
-    margin-top: 1.618rem;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-}
-
-.formation_bio .bio_caption::before {
-    content: "";
-    flex: none;
-    width: 1.618rem;
-    height: 1px;
-    background: #A07A22;
-}
 
 /* Caption "Ana" centred under the photo (2026-12-07, "centre"): the caption spans the photo's width and centres the gold line and the name as one unit. Delete the block to go back to the left edge. */
-.formation_bio .bio_caption {
-    justify-content: center;
-}
-
-@media (min-width: 1000px) {
-
-    .formation_bio .bio_caption {
-        right: 0;
-    }
-}
 
 /* Caption "Ana" without the gold line (2026-12-07, "enlève la barre"): the `::before` line is removed; the name stays centred under the photo. Delete the rule to bring the line back. */
-.formation_bio .bio_caption::before {
-    content: none;
-}
 
 /* Caption "Ana (Be Chill massage Uccle)" (2026-12-07, the user: "rajoute (Be Chill massage Uccle)"): the place and brand follow the name in a `<span>`: DM Sans 14px weight 400, `#5E4F44` (7.8:1 on the cream), upright, on the same line as the italic name. The caption is a centred block (not flex) so on a narrow photo (251px at 768px) the span drops to a second line instead of overflowing; from 1000px the box is 340px or more and it stays on one line. Delete the block (and the span) to go back to the name alone. */
-.formation_bio .bio_caption {
-    display: block;
-    text-align: center;
-}
-
-.formation_bio .bio_caption span {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: #5E4F44;
-    white-space: nowrap;
-}
 
 /* Caption: "(Be Chill Massage Uccle)" in the same type as "Ana" (2026-12-07, the user's request): Playfair Display italic, same weight and tracking, 1rem (16px, a step under the 20px name so the name stays first), colour `#5E4F44`. Delete the block to go back to DM Sans 14px. */
-.formation_bio .bio_caption span {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1rem;
-    letter-spacing: 0.01em;
-}
 
 /* Caption: "(Be Chill Massage Uccle)" at the same size as "Ana" (2026-12-07, the user: "même taille que Ana"): 1.272rem (20px) instead of 1rem. On narrow photos the span may wrap: `white-space: normal` so it drops to a second line instead of overflowing. Delete the block to go back to 16px. */
-.formation_bio .bio_caption span {
-    font-size: 1.272rem;
-    white-space: normal;
-}
 
 /* Programme box: bigger step text (2026-12-07, the user: "le contenu de formation dans la box peut être plus grand en font size"). From 768px the eight steps go from 20px to 1.4rem (22.4px) and the numerals from 32px to 2.272rem (36.4px). The selectors repeat the `#programme` ones of the earlier programme block because an ID wins over a class. Phones unchanged. Delete the block to go back. */
 @media (min-width: 768px) {
-
     #programme li span:not(.programme_num) {
         font-size: 1.4rem;
     }
@@ -7395,7 +6817,6 @@ small.section_label,
 }
 
 @media (min-width: 768px) {
-
     small.section_label,
     .section_label,
     .contact-section small,
@@ -7421,7 +6842,6 @@ small.section_label,
 
 /* FAQ "?" a little lower (2026-12-07, the user: "descends un peu le ? dans faq"): 1rem (16px; it was 2.618rem / 42px, then raised "un peu" at the user's request) lower than the centre of the title, from 768px. Horizontal position unchanged. Delete the block to go back. */
 @media (min-width: 768px) {
-
     .faq-section .section_title::before {
         transform: translate(-50%, calc(-50% + 1rem));
     }
@@ -7975,7 +7395,6 @@ body header .header_nav_right a[aria-current="location"] {
 }
 
 /* "Savoir-faire" overtitle in the same gold as "du geste juste" (2026-12-07, the user's request). */
-body .formation-hero .section_label,
 body .formation-hero .hero-tag {
     color: #D9BE7C;
 }
@@ -8018,7 +7437,6 @@ body #top.hero-container .cta1:hover {
 }
 
 /* Savoir-faire: a subtle shadow on the other elements (2026-12-07, the user's request). Text gets a short, tight shadow (not the wide halo removed earlier); the pills take the button's shadow. */
-body .formation-hero .section_label,
 body .formation-hero .hero-tag,
 body .formation-hero .hero-title,
 body .formation-hero .hero-title span,
@@ -8041,7 +7459,6 @@ body .formation-hero .hero-credentials span {
     }
 }
 
-body .formation-hero .section_label,
 body .formation-hero .hero-tag,
 body .formation-hero .hero-title span {
     color: #E8CF93;
