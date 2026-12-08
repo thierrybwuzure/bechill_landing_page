@@ -85,3 +85,65 @@ npx serve .
 # or
 python3 -m http.server
 ```
+
+---
+
+## Pour l'équipe
+
+### Cloné avant le 8 décembre 2026 ?
+
+L'historique du dépôt a été réécrit ce jour-là. **Toute personne ayant cloné le dépôt avant doit refaire un clone neuf.** Ne faites pas de `pull` et ne poussez rien depuis l'ancienne copie : cela réintroduirait l'ancien historique. Recopiez à la main le travail pas encore poussé.
+
+```bash
+git clone https://github.com/thierrybwuzure/bechill_landing_page.git
+cd bechill_landing_page
+git switch v2-redesign
+```
+
+### Installation locale
+
+**DDEV (recommandé : le formulaire de contact a besoin de PHP).** Le dossier `.ddev/` n'est pas versionné, il faut le créer une fois :
+
+```bash
+ddev config --project-name=bechill --project-type=php --php-version=8.4 --webserver-type=apache-fpm --omit-containers=db
+cp config.example.php config.php   # puis remplir les deux adresses
+ddev start
+```
+
+Le site répond sur https://bechill.ddev.site. En local, les e-mails ne partent pas : DDEV les intercepte (`ddev mailpit`). `config.php` ne doit jamais être versionné.
+
+**Live Server (ou `python3 -m http.server`).** Suffit pour le HTML, le CSS et le JavaScript. Le formulaire n'envoie rien, faute de PHP.
+
+### Workflow
+
+- Une branche par tâche, créée depuis `v2-redesign`.
+- Pull request vers **`v2-redesign`**, jamais vers `main`. GitHub propose `main` par défaut : changez la branche de base.
+- `main` est la version du hackathon, publiée telle quelle sur GitHub Pages.
+- Un sujet par commit, message en anglais.
+
+### Structure du CSS
+
+`styles.css` suit l'ordre de la page, avec une bannière `/* ===== Nom ===== */` par partie :
+
+1. Tokens et éléments de base
+2. Mise en page partagée (surchargée par les sections qui suivent)
+3. Header et navigation
+4. Hero, Philosophie, Nos soins, Immersion, Savoir-faire, Son parcours, Formation (programme), Certification, FAQ, Nous trouver, Avis clients, Contact, Footer
+5. Composants partagés : titres de section, boutons, focus
+6. Animations
+
+Modifiez une règle là où elle se trouve, dans sa section. N'ajoutez pas de bloc de surcharge à la fin du fichier.
+
+### Attention : les boutons
+
+Les boutons reposent sur des **sélecteurs renforcés** (`html body …`, classe répétée comme `.contact-btn.contact-btn`, `:not(.x)`) et sur des **`!important`**. Ils sont fragiles : modifier ou « simplifier » l'une de ces règles peut changer l'apparence d'un autre bouton ou d'un autre état. **N'y touchez pas sans comparaison visuelle** avant / après : tous les boutons, au repos, au survol et au focus clavier, sur téléphone, tablette et ordinateur.
+
+### Conventions
+
+- **Mobile-first** : les styles de base visent le téléphone, puis `@media (min-width: 768px)` et `@media (min-width: 1000px)` (navigation complète). Quelques blocs `max-width` restent pour les petits écrans.
+- **Tokens** : utilisez les variables de `:root` quand la valeur existe déjà.
+- **Pas de changement visuel sans validation du design.**
+- Le contenu du site est en français. Gardez les attributs d'accessibilité (`aria-*`, labels, `alt`).
+- Pas de commentaires datés ni d'historique dans le code : c'est le rôle de Git.
+- Fins de ligne : `index.html` et `script.js` en CRLF, `styles.css` en LF.
+- La photo du hero est aussi préchargée dans `index.html` : changez les deux ensemble.
