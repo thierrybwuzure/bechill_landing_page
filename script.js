@@ -1,4 +1,4 @@
-// Menu burger: a real button, aria-expanded and label kept in step, closes on a link click, on Escape and on a click outside
+// Burger menu: aria-expanded and the label follow its state; a link click, Escape or a click outside closes it
 const burgerBtn = document.getElementById('burgerBtn');
 const burgerMenu = document.getElementById('burgerMenu');
 
@@ -236,22 +236,6 @@ if (toTop) {
 
     updateToTop();
 }
-
-// Header scroll background
-/* window.addEventListener('scroll', () => {
-    const header = document.querySelector('header');
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
-
-CSS
-header.scrolled {
-    background: #2d2d2d;
-    transition: background 0.3s ease;
-} */
 
 // Contact form: sent with fetch to contact.php (no reload); without JavaScript the form posts normally and the page comes back with ?envoye=1 or ?erreur=1
 const contactForm = document.querySelector('.contact-form');
