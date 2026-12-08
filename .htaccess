@@ -1,4 +1,36 @@
-# Ne jamais servir les fichiers de notes (Markdown)
+# Apache rules for shared hosting (LWS).
+# No "Options" directive and no (?!...) look-ahead: LWS answers 500 to both.
+
+# Notes and configuration files are never served
 <FilesMatch "\.(md|MD)$">
     Require all denied
 </FilesMatch>
+<FilesMatch "^config(\.example)?\.php$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Hidden files and folders (.git, .ddev, .gitignore...) are refused,
+# except .well-known, used to issue the HTTPS certificate
+RewriteRule ^\.well-known/ - [L]
+RewriteRule (^|/)\. - [F]
+
+# No folder listing: a folder without an index page is refused
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^ - [F]
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+</IfModule>
+
+# The page loads only its own files, plus the Google Maps frame.
+# A new third-party service (analytics, widget) has to be added to the policy.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>

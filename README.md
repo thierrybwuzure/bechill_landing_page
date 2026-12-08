@@ -147,3 +147,5 @@ Les boutons reposent sur des **sélecteurs renforcés** (`html body …`, classe
 - Pas de commentaires datés ni d'historique dans le code : c'est le rôle de Git.
 - Fins de ligne : `index.html` et `script.js` en CRLF, `styles.css` en LF.
 - La photo du hero est aussi préchargée dans `index.html` : changez les deux ensemble.
+- Les polices sont dans `asset/fonts/` : une nouvelle graisse ou un nouvel italique demande un fichier et un `@font-face` correspondants.
+- `.htaccess` impose une politique de sécurité (CSP). Un nouveau service externe (statistiques, widget, police) et tout script ou style écrit dans la page sont bloqués tant qu'elle n'est pas adaptée. Pas de directive `Options` : l'hébergement mutualisé la refuse.
