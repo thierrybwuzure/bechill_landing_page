@@ -356,7 +356,11 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     color: #FFD074;
 }
 
-body header .contact-btn,
+body header .contact-btn {
+    border-radius: 0.382rem;
+    font-weight: 500;
+}
+
 body header .contact-btn:hover {
     font-weight: 500;
 }
@@ -744,6 +748,10 @@ body .hero-container h1 * {
     font-size: 1rem;
 }
 
+body #top.hero-container .cta1:not(:hover) {
+    box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.2), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 767px) {
     .hero-container {
         padding: calc(63px + 1.5rem) 25px 2.5rem;
@@ -1044,6 +1052,7 @@ body .hero-container h1 * {
     background-size: 240px 240px, 100% 100%, 100% 100%;
     background-repeat: repeat, no-repeat, no-repeat;
     border-bottom: 0;
+    background-color: #faf8f3;
     background-image: none;
     padding-block: 2.618rem;
 }
@@ -1089,6 +1098,10 @@ body .hero-container h1 * {
 .soins_img_massage {
     aspect-ratio: 74 / 31;
     object-position: 0 0;
+}
+
+.soins img {
+    box-shadow: none;
 }
 
 .flex {
@@ -1353,6 +1366,7 @@ body .hero-container h1 * {
     font-weight: 400;
     margin-bottom: 8px;
     margin-top: 30px;
+    color: #3A1B15;
 }
 
 .immersion_texte p {
@@ -1415,6 +1429,12 @@ body .hero-container h1 * {
         padding: 60px 0 43px;
         grid-column: 1;
         padding-top: 6.854rem;
+    }
+
+    .immersion_header .section_label,
+    .immersion_header .section_title {
+        width: auto;
+        margin-inline: 0;
     }
 
     .immersion_deco {
@@ -1674,6 +1694,10 @@ body .formation-hero .hero-credentials span {
     color: #4A241D;
 }
 
+body .formation-hero .hero-button:not(:hover) {
+    box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
+}
+
 @media (max-width: 999px) {
     .formation-hero .hero-credentials {
         flex-direction: column;
@@ -1807,6 +1831,7 @@ body .formation-hero .hero-credentials span {
 
 .formation_bio_photo {
     display: none;
+    box-shadow: var(--shadow-photo);
 }
 
 @media (min-width: 768px) {
@@ -2040,9 +2065,18 @@ body .formation-hero .hero-credentials span {
         flex-basis: 3.5rem;
         font-size: 2.272rem;
     }
+
+    #programme li span:not(.programme_num) {
+        font-size: 1.4rem;
+    }
 }
 
 /* ===== Certification ===== */
+
+.formation_band_students {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
 
 .formation_students .section_label {
     width: auto;
@@ -2087,6 +2121,7 @@ body .formation-hero .hero-credentials span {
     padding: 2.5rem 2rem;
     text-align: center;
     border: 1px solid rgba(44, 40, 34, 0.1);
+    border-radius: 0;
     position: relative;
     isolation: isolate;
     background-color: #fffdf9;
@@ -2427,6 +2462,7 @@ body .formation-hero .hero-credentials span {
     padding: 1.2em 2em;
     cursor: pointer;
     list-style: none;
+    color: #3A1B15;
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -2518,6 +2554,8 @@ body .formation-hero .hero-credentials span {
 
     .faq-section .section_label {
         grid-column: 1;
+        width: auto;
+        margin-inline: 0;
         grid-row: 1;
         position: relative;
         z-index: 1;
@@ -2525,9 +2563,11 @@ body .formation-hero .hero-credentials span {
 
     .faq-section .section_title {
         grid-column: 1;
+        margin-inline: 0;
         grid-row: 2;
         position: relative;
         z-index: 0;
+        width: fit-content;
     }
 
     .faq-section .section_title::before {
@@ -2593,6 +2633,7 @@ body .formation-hero .hero-credentials span {
     color: #f5f3f0;
     width: 100%;
     text-align: left;
+    padding: 0 0 2.618rem;
 }
 
 .nous_trouver .nous_header {
@@ -2827,6 +2868,7 @@ body .nous_trouver .horaires .horaires_note {
         flex: 0 0 100%;
         grid-column: 1;
         grid-row: 1;
+        padding: 0;
     }
 
     .nous_header small.section_label,
@@ -2907,6 +2949,7 @@ body .nous_trouver .horaires .horaires_note {
     display: block;
     margin: 0 auto 1.5rem;
     padding-top: 3.5rem;
+    text-align: center;
     margin-bottom: 2.618rem;
 }
 
@@ -3670,43 +3713,127 @@ body #toTop:not(:hover) {
     }
 }
 
-/* ===== Not merged yet ===== */
+/* ===== Shared components: section headings, buttons, focus ===== */
 
-.soins img {
-    box-shadow: var(--shadow-photo);
+header,
+.hero-container,
+.formation-hero {
+    --focus-ring: #FFD074;
 }
 
-/* ===== Nos soins ===== */
-
-.soins img {
-    box-shadow: none;
+.logo_typo,
+.header_hand_logo {
+    height: auto;
 }
 
-/* ===== Not merged yet ===== */
-
-.formation_bio_photo,
-.students_photo,
-.contact_photo {
-    box-shadow: var(--shadow-photo);
+.soins .flex a,
+.formation-hero .hero-button,
+.nous_trouver .btn.cta,
+.info-localisation .btn,
+.contact-form button,
+.hero-container .cta1,
+.contact-btn {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.formation_band {
-    flex-direction: column;
-    padding-block: 3.5rem;
+body .soins .flex a,
+body .formation-hero .hero-button,
+body .nous_trouver .btn.cta,
+body .info-localisation .btn,
+body .contact-section .contact-form button,
+body #top.hero-container .cta1,
+body header .contact-btn {
+    text-transform: uppercase;
 }
 
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
+    background-color: #4A2E22 !important;
+    border-color: #4A2E22 !important;
+}
+
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):hover {
+    border-color: #4A2E22 !important;
+    color: #4A2E22 !important;
+}
+
+body .soins .flex a,
+body .formation-hero .hero-button,
+body .nous_trouver .btn.cta,
+body .info-localisation .btn,
+body .contact-section .contact-form button,
+body #top.hero-container .cta1 {
+    color: #fff;
+    border-radius: 0.618rem;
+    letter-spacing: 0.06em;
+}
+
+body .soins .flex a:hover,
+body .formation-hero .hero-button:hover,
+body .nous_trouver .btn.cta:hover,
+body .info-localisation .btn:hover,
+body .contact-section .contact-form button:hover,
+body #top.hero-container .cta1:hover {
+    background-color: #FAF8F3;
+    -webkit-text-stroke: 0.35px currentColor;
+}
+
+html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
+    box-shadow: inset 0 0 0 1px #4A2E22 !important;
+}
+
+.philo_container small,
+.immersion_header small,
+.faq-section small,
+.reviews .reviews_label {
+    color: var(--gold-on-light);
+}
+
+small.section_label,
+.section_label,
+.contact-section small,
+.hero-tag,
+.philo_container > small,
+.info_label,
+.nous_trouver .localisation small,
+.nous_trouver .horaires small {
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
+}
+
+.philo_container h2,
+.immersion_header h2,
+#programme h2,
+.faq-section h2 {
+    color: #4A241D;
+}
+
+.philo_h2-span,
+.immersion_header span,
+.faq-section h2 span,
+.faq-item span:last-child,
+.stars {
+    color: var(--gold-numeral-on-light);
+}
+
+.philo_container p,
+.immersion_texte p {
+    color: #5E4F44;
+}
+
+.soins_container,
 .formation_band_bio,
-.formation_band_students {
-    background-color: var(--card-color-primary);
-    color: var(--text-color-light);
+.formation_band_students,
+.nous_trouver,
+.contact-section {
+    --focus-ring: #4A241D;
 }
 
-.formation_bio,
-.formation_programme,
-.formation_certificate,
-.formation_students {
-    width: min(1112px, 100% - 3rem);
-    margin-inline: auto;
+small.section_label {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    line-height: 1.7;
+    text-transform: uppercase;
 }
 
 small.section_label,
@@ -3714,17 +3841,6 @@ h2.section_title {
     width: min(1112px, 100% - 3rem);
     margin-inline: auto;
     text-align: left;
-}
-
-small.section_label {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--light-color-secondary);
 }
 
 h2.section_title {
@@ -3736,335 +3852,45 @@ h2.section_title {
     line-height: 1.15;
 }
 
-.soins_header .section_label,
-.soins_header .section_title,
+.soins .flex a:focus-visible,
+.nous_trouver .btn.cta:focus-visible {
+    color: #4A241D;
+}
+
+.soins .flex a,
+.nous_trouver .btn.cta,
+.contact-form button,
+.formation-hero .hero-button {
+    font-size: 1rem;
+}
+
+.soins .flex a:focus-visible:not(:hover),
+.formation-hero .hero-button:focus-visible:not(:hover),
+.nous_trouver .btn.cta:focus-visible:not(:hover),
+.contact-section .contact-form button:focus-visible:not(:hover) {
+    box-shadow: none;
+}
+
+.soins .flex a:focus-visible:not(:hover),
+.formation-hero .hero-button:focus-visible:not(:hover),
+.nous_trouver .btn.cta:focus-visible:not(:hover),
+.info-localisation .btn:focus-visible:not(:hover),
+.contact-section .contact-form button:focus-visible:not(:hover) {
+    color: #fff;
+}
+
+body .soins .flex a:not(:hover),
+body .nous_trouver .btn.cta:not(:hover),
+body .info-localisation .btn:not(:hover),
+body .contact-section .contact-form button:not(:hover) {
+    box-shadow: 0 0.382rem 1rem rgba(44, 20, 10, 0.14), 0 0.146rem 0.236rem rgba(44, 20, 10, 0.1);
+}
+
 .immersion_header .section_label,
 .immersion_header .section_title,
 .faq-section .section_label,
 .faq-section .section_title {
     text-align: center;
-}
-
-@media (min-width: 768px) {
-    .formation_band {
-        padding-block: 5rem;
-    }
-
-    h2.section_title {
-        font-size: 3.25rem;
-    }
-
-    .nous_header {
-        padding: 60px 0 43px;
-    }
-}
-
-/* ===== Nous trouver ===== */
-
-.nous_header {
-    padding: 0 0 2.618rem;
-}
-
-@media (min-width: 768px) {
-    .nous_header {
-        padding: 0;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    #soins_header {
-        margin-left: 0;
-        background-color: transparent;
-    }
-
-    .immersion_header,
-    .nous_header {
-        margin-left: 0;
-    }
-}
-
-/* ===== Nos soins ===== */
-
-#soins_header {
-    background-color: #faf8f3;
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .immersion_header,
-    .nous_header {
-        background-color: transparent;
-    }
-
-    .soins_header .section_label,
-    .soins_header .section_title,
-    .immersion_header .section_label {
-        width: min(1112px, 100% - 3rem);
-    }
-}
-
-/* ===== Immersion ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_label {
-        width: auto;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_title {
-        width: min(1112px, 100% - 3rem);
-    }
-}
-
-/* ===== Immersion ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_title {
-        width: auto;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_label {
-        width: min(1112px, 100% - 3rem);
-    }
-}
-
-/* ===== FAQ ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_label {
-        width: auto;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_title {
-        width: min(1112px, 100% - 3rem);
-    }
-}
-
-/* ===== FAQ ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_title {
-        width: fit-content;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .reviews .reviews_label {
-        width: min(1112px, 100% - 3rem);
-    }
-
-    .soins_header .section_label,
-    .soins_header .section_title,
-    .immersion_header .section_label {
-        margin-inline: auto;
-    }
-}
-
-/* ===== Immersion ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_label {
-        margin-inline: 0;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_title {
-        margin-inline: auto;
-    }
-}
-
-/* ===== Immersion ===== */
-
-@media (min-width: 768px) {
-    .immersion_header .section_title {
-        margin-inline: 0;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_label {
-        margin-inline: auto;
-    }
-}
-
-/* ===== FAQ ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_label {
-        margin-inline: 0;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_title {
-        margin-inline: auto;
-    }
-}
-
-/* ===== FAQ ===== */
-
-@media (min-width: 768px) {
-    .faq-section .section_title {
-        margin-inline: 0;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .reviews .reviews_label {
-        margin-inline: auto;
-        text-align: left;
-    }
-
-    .soins_header .section_label,
-    .soins_header .section_title,
-    .immersion_header .section_label,
-    .immersion_header .section_title,
-    .faq-section .section_label,
-    .faq-section .section_title {
-        text-align: left;
-    }
-}
-
-/* ===== Avis clients ===== */
-
-.reviews .reviews_label {
-    text-align: center;
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
-    .immersion_box,
-    hr,
-    .faq-list {
-        margin-left: max(1.5rem, calc((100% - 1112px) / 2));
-        margin-right: auto;
-    }
-}
-
-.philo_container small,
-.immersion_header small,
-.faq-section small,
-.reviews .reviews_label {
-    color: var(--gold-on-light);
-}
-
-.philo_h2-span,
-.immersion_header span,
-.faq-section h2 span,
-.faq-item span:last-child,
-.programme_num,
-.certificate_icon,
-.certificate_stats strong,
-.stars {
-    color: var(--gold-numeral-on-light);
-}
-
-header,
-.hero-container,
-.soins_container,
-.formation-hero,
-.formation_band_bio,
-.formation_band_students,
-.nous_trouver,
-.contact-section {
-    --focus-ring: #FFD074;
-}
-
-.hero-tag,
-.localisation > small,
-.info_label,
-.horaires small {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-@media (min-width: 768px) {
-    .immersion_box,
-    hr {
-        grid-column: 1;
-        width: auto;
-        margin: 0;
-    }
-}
-
-.philo_container small,
-small.section_label,
-.contact-section small,
-.hero-tag,
-.localisation > small,
-.info_label,
-.horaires small {
-    font-size: 0.875rem;
-    letter-spacing: 0.16em;
-}
-
-.soins .flex a,
-.certificate_stats span,
-.avis,
-.info-localisation .btn,
-footer p {
-    font-size: 0.875rem;
-}
-
-.formation_programme,
-.formation_certificate {
-    border-radius: 5px;
-}
-
-/* ===== Certification ===== */
-
-.formation_certificate {
-    border-radius: 0;
-}
-
-/* ===== Not merged yet ===== */
-
-.formation_bio_photo {
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
-}
-
-/* ===== Son parcours ===== */
-
-.formation_bio_photo {
-    box-shadow: var(--shadow-photo);
-}
-
-/* ===== Not merged yet ===== */
-
-.students_photo,
-.formation_certificate {
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
 }
 
 #formation,
@@ -4073,31 +3899,51 @@ footer p {
     scroll-margin-top: 63px;
 }
 
+.hero-tag,
+.localisation > small,
+.info_label,
+.horaires small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.formation_band {
+    flex-direction: column;
+    padding-block: 3.5rem;
+}
+
 .formation_band_bio,
 .formation_band_students {
-    background-color: #faf8f3;
-    background-image: none;
+    color: var(--text-color-light);
 }
 
+.formation_band_bio,
+.formation_band_students,
 .nous_trouver,
 .contact-section,
 #contact {
     background-color: #faf8f3;
 }
 
-/* ===== Certification ===== */
-
-.formation_band_students {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-}
-
-/* ===== Not merged yet ===== */
-
+.formation_band_bio,
 .nous_trouver,
 .contact-section,
 #contact {
     background-image: none;
+}
+
+.formation_bio,
+.formation_programme,
+.formation_students {
+    width: min(1112px, 100% - 3rem);
+}
+
+.formation_bio,
+.formation_students {
+    margin-inline: auto;
 }
 
 .formation_band_bio .section_title,
@@ -4106,6 +3952,21 @@ footer p {
 .contact-section .section_title,
 .contact-section h2 {
     color: #4A241D;
+}
+
+.formation_band_bio p,
+.nous_trouver p,
+.nous_trouver .horaires_note {
+    color: #5E4F44;
+}
+
+.formation_programme {
+    border-radius: 5px;
+}
+
+#programme li span:not(.programme_num),
+.reviews .review-card p {
+    font-weight: 300;
 }
 
 .formation_band_students .section_label,
@@ -4127,341 +3988,77 @@ footer p {
     color: var(--gold-numeral-on-light);
 }
 
-.formation_band_bio p,
-.nous_trouver p,
-.nous_trouver .horaires_note {
-    color: #5E4F44;
+#faq,
+#avis {
+    scroll-margin-top: 63px;
 }
 
-.soins .flex a,
-.nous_trouver .btn.cta,
-.contact-form button {
-    background-color: var(--gold-numeral-on-light);
-    border-color: var(--gold-numeral-on-light);
-    color: #fff;
-}
-
-.soins .flex a:hover,
-.soins .flex a:focus-visible,
-.nous_trouver .btn.cta:hover,
-.nous_trouver .btn.cta:focus-visible,
-.contact-form button:hover,
-.contact-form button:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-    color: #4A241D;
-}
-
-.soins .flex a,
-.nous_trouver .btn.cta,
-.contact-form button {
-    background-color: var(--gold-on-light);
-    border-color: var(--gold-on-light);
-}
-
-.soins .flex a:hover,
-.soins .flex a:focus-visible,
-.nous_trouver .btn.cta:hover,
-.nous_trouver .btn.cta:focus-visible,
-.contact-form button:hover,
-.contact-form button:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-}
-
-.soins_container,
-.formation_band_bio,
-.formation_band_students,
-.nous_trouver,
-.contact-section {
-    --focus-ring: #4A241D;
-}
-
-.philo_container h2,
-.immersion_header h2,
-#programme h2,
-.faq-section h2 {
-    color: #4A241D;
-}
-
-.philo_container p,
-.immersion_texte p {
-    color: #5E4F44;
-}
-
-.immersion_texte h3 {
-    color: #4A241D;
-}
-
-/* ===== Immersion ===== */
-
-.immersion_texte h3 {
-    color: #3A1B15;
-}
-
-/* ===== Not merged yet ===== */
-
-.faq-item summary {
-    color: #4A241D;
-}
-
-/* ===== FAQ ===== */
-
-.faq-item summary {
-    color: #3A1B15;
-}
-
-/* ===== Not merged yet ===== */
-
-.soins .flex a,
-.nous_trouver .btn.cta,
-.contact-form button,
-.formation-hero .hero-button {
-    font-size: 1rem;
+.contact_photo {
+    box-shadow: var(--shadow-photo);
 }
 
 @media (min-width: 768px) {
+    small.section_label,
+    .contact-section small,
+    .hero-tag,
+    .philo_container > small,
+    .nous_trouver .localisation small,
+    .nous_trouver .horaires small {
+        font-size: 1rem;
+    }
+
+    #soins_header,
+    .immersion_header,
+    .nous_header {
+        margin-left: 0;
+    }
+
+    h2.section_title {
+        font-size: 3.25rem;
+    }
+
+    .immersion_header {
+        background-color: transparent;
+    }
+
+    .immersion_header .section_label,
+    .immersion_header .section_title,
+    .faq-section .section_label,
+    .faq-section .section_title {
+        text-align: left;
+    }
+
+    .immersion_box,
+    hr {
+        grid-column: 1;
+        width: auto;
+        margin: 0;
+    }
+
     .immersion_texte p,
-    #programme li span:not(.programme_num) {
-        font-size: 1.2rem;
-    }
-}
-
-/* ===== Formation (programme) ===== */
-
-@media (min-width: 768px) {
-    #programme li span:not(.programme_num) {
-        font-size: 1.4rem;
-    }
-}
-
-/* ===== Not merged yet ===== */
-
-@media (min-width: 768px) {
     .faq-item p {
         font-size: 1.2rem;
     }
-}
 
-.soins .flex a,
-.soins_container .flex a,
-.formation-hero .hero-button,
-.nous_trouver .btn.cta,
-.contact-form button {
-    text-transform: none;
-    letter-spacing: 0.01em;
-}
+    .formation_band {
+        padding-block: 5rem;
+    }
 
-.soins .flex a,
-.formation-hero .hero-button,
-.nous_trouver .btn.cta,
-.info-localisation .btn,
-.contact-form button,
-.hero-container .cta1,
-.contact-btn {
-    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.soins .flex a:hover,
-.formation-hero .hero-button:hover,
-.nous_trouver .btn.cta:hover,
-.info-localisation .btn:hover,
-.contact-section .contact-form button:hover {
-    background-color: #3A1B15;
-    border-color: #3A1B15;
-    color: #FAF8F3;
-    box-shadow: inset 0 0 0 1px rgba(232, 213, 163, 0.28);
+    .reviews .reviews_label {
+        width: min(1112px, 100% - 3rem);
+        margin-inline: auto;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .soins .flex a,
     .formation-hero .hero-button,
     .nous_trouver .btn.cta,
-    .info-localisation .btn,
     .contact-form button,
     .hero-container .cta1,
     .contact-btn {
         transition: none;
     }
-}
-
-.soins .flex a:focus-visible:not(:hover),
-.formation-hero .hero-button:focus-visible:not(:hover),
-.nous_trouver .btn.cta:focus-visible:not(:hover),
-.info-localisation .btn:focus-visible:not(:hover),
-.contact-section .contact-form button:focus-visible:not(:hover) {
-    background-color: #8F6B14;
-    border-color: #8F6B14;
-    color: #fff;
-    box-shadow: none;
-}
-
-#faq,
-#avis {
-    scroll-margin-top: 63px;
-}
-
-small.section_label,
-.section_label,
-.contact-section small,
-.hero-tag,
-.philo_container > small,
-.info_label,
-.nous_trouver .localisation small,
-.nous_trouver .horaires small {
-    font-size: 0.9375rem;
-    letter-spacing: 0.14em;
-}
-
-@media (min-width: 768px) {
-    small.section_label,
-    .section_label,
-    .contact-section small,
-    .hero-tag,
-    .philo_container > small,
-    .info_label,
-    .nous_trouver .localisation small,
-    .nous_trouver .horaires small {
-        font-size: 1rem;
-    }
-}
-
-#programme li span:not(.programme_num),
-.reviews .review-card p {
-    font-weight: 300;
-}
-
-.logo_typo,
-.header_hand_logo {
-    height: auto;
-}
-
-body .soins .flex a,
-body .formation-hero .hero-button,
-body .nous_trouver .btn.cta,
-body .info-localisation .btn,
-body .contact-section .contact-form button,
-body #top.hero-container .cta1 {
-    background-color: #4A241D;
-    border-color: #4A241D;
-    color: #fff;
-}
-
-body .soins .flex a:hover,
-body .formation-hero .hero-button:hover,
-body .nous_trouver .btn.cta:hover,
-body .info-localisation .btn:hover,
-body .contact-section .contact-form button:hover,
-body #top.hero-container .cta1:hover {
-    background-color: #3A3835;
-    border-color: #3A3835;
-    color: #fff;
-}
-
-body .soins .flex a:hover,
-body .formation-hero .hero-button:hover {
-    background-color: #FAF8F3;
-    border-color: #4A241D;
-    color: #4A241D;
-    box-shadow: inset 0 0 0 1px #4A241D;
-}
-
-body .nous_trouver .btn.cta:hover,
-body .info-localisation .btn:hover,
-body .contact-section .contact-form button:hover,
-body #top.hero-container .cta1:hover {
-    background-color: #FAF8F3;
-    border-color: #4A241D;
-    color: #4A241D;
-}
-
-/* ===== Savoir-faire ===== */
-
-body .formation-hero .hero-button:not(:hover) {
-    box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
-}
-
-/* ===== Not merged yet ===== */
-
-body .nous_trouver .btn.cta:hover,
-body .info-localisation .btn:hover,
-body .contact-section .contact-form button:hover,
-body #top.hero-container .cta1:hover {
-    box-shadow: inset 0 0 0 1px #4A241D;
-}
-
-/* ===== Hero ===== */
-
-body #top.hero-container .cta1:not(:hover) {
-    box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.2), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.15);
-}
-
-/* ===== Not merged yet ===== */
-
-body .soins .flex a,
-body .formation-hero .hero-button,
-body .nous_trouver .btn.cta,
-body .info-localisation .btn,
-body .contact-section .contact-form button,
-body #top.hero-container .cta1,
-body header .contact-btn {
-    border-radius: 0.618rem;
-}
-
-/* ===== Header and navigation ===== */
-
-body header .contact-btn {
-    border-radius: 0.382rem;
-}
-
-/* ===== Not merged yet ===== */
-
-body .soins .flex a:hover,
-body .formation-hero .hero-button:hover,
-body .nous_trouver .btn.cta:hover,
-body .info-localisation .btn:hover,
-body .contact-section .contact-form button:hover,
-body #top.hero-container .cta1:hover {
-    -webkit-text-stroke: 0.35px currentColor;
-}
-
-body .soins .flex a,
-body .formation-hero .hero-button,
-body .nous_trouver .btn.cta,
-body .info-localisation .btn,
-body .contact-section .contact-form button,
-body #top.hero-container .cta1,
-body header .contact-btn {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-body .soins .flex a:not(:hover),
-body .nous_trouver .btn.cta:not(:hover),
-body .info-localisation .btn:not(:hover),
-body .contact-section .contact-form button:not(:hover) {
-    box-shadow: 0 0.382rem 1rem rgba(44, 20, 10, 0.14), 0 0.146rem 0.236rem rgba(44, 20, 10, 0.1);
-}
-
-body .soins .flex a:hover,
-body .nous_trouver .btn.cta:hover,
-body .info-localisation .btn:hover,
-body .contact-section .contact-form button:hover {
-    box-shadow: inset 0 0 0 1px #4A241D, 0 0.382rem 1rem rgba(44, 20, 10, 0.14);
-}
-
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
-    background-color: #4A2E22 !important;
-    border-color: #4A2E22 !important;
-}
-
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):hover {
-    border-color: #4A2E22 !important;
-    color: #4A2E22 !important;
-}
-
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
-    box-shadow: inset 0 0 0 1px #4A2E22 !important;
 }
 
 /* ===== Animations ===== */
