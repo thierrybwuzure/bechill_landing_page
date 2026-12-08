@@ -24,7 +24,7 @@ Built during a **hackathon at EFP (École de Formation des Professions)** by a c
 | HTML5 | Semantic structure, accessibility |
 | CSS3 | Layout, animations, responsive design |
 | Vanilla JavaScript | Carousel, burger menu |
-| Google Fonts | Playfair Display, DM Sans, Jost |
+| Self-hosted WOFF2 fonts | Playfair Display, DM Sans, Jost (`asset/fonts/`) |
 | Git / GitHub Pages | Version control & deployment |
 
 No frameworks, no libraries — pure HTML/CSS/JS.
