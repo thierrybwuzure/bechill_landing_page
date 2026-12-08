@@ -374,7 +374,7 @@ body header .header_aside-right .contact-btn,
 body header .header_aside-right .contact-btn:not(:hover),
 body header .header_aside-right .contact-btn[aria-current="location"] {
     font-size: 0.875rem;
-    color: #FAF8F3;
+    color: var(--text-color-light);
     -webkit-text-stroke: 0;
 }
 
@@ -724,7 +724,7 @@ body .hero-container h1 * {
 }
 
 .hero-container .hero-p2 {
-    color: #fff;
+    color: var(--white-color-primary);
     font-family: 'Jost', sans-serif;
     display: block;
     font-weight: 300;
@@ -1090,7 +1090,7 @@ body #top.hero-container .cta1:not(:hover) {
 }
 
 .soins {
-    background-color: #fff;
+    background-color: var(--white-color-primary);
 }
 
 /* Lets the <img> be a direct flex item of its tile. */
@@ -1121,7 +1121,7 @@ body #top.hero-container .cta1:not(:hover) {
 .soins .flex {
     background-size: 240px 240px, 100% 100%, 100% 100%;
     background-repeat: repeat, no-repeat, no-repeat;
-    background-color: #fff;
+    background-color: var(--white-color-primary);
     background-image: none;
 }
 
@@ -1331,7 +1331,7 @@ body #top.hero-container .cta1:not(:hover) {
 }
 
 .immersion_header {
-    background-color: #fff;
+    background-color: var(--white-color-primary);
     padding: 25px 0 16px;
 }
 
@@ -1347,7 +1347,7 @@ body #top.hero-container .cta1:not(:hover) {
     gap: 1rem;
     width: min(680px, 100% - 3rem);
     margin-inline: auto;
-    background-color: #fff;
+    background-color: var(--white-color-primary);
     padding-inline: 1.618rem;
     box-sizing: border-box;
 }
@@ -1412,7 +1412,7 @@ body #top.hero-container .cta1:not(:hover) {
     }
 
     .immersion_container .immersion_num {
-        color: #A07A22;
+        color: var(--gold-numeral-on-light);
     }
 
     .immersion_texte h3 {
@@ -1625,11 +1625,11 @@ body .formation-hero .hero-title span {
     margin-bottom: 0;
     text-wrap: balance;
     font-weight: 200;
-    color: #fff;
+    color: var(--white-color-primary);
 }
 
 body .formation-hero .hero-lead {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
@@ -2185,7 +2185,7 @@ body .formation-hero .hero-button:not(:hover) {
 }
 
 .formation_band_students .certificate_icon {
-    color: #8F6B14;
+    color: var(--gold-on-light);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2432,7 +2432,7 @@ body .formation-hero .hero-button:not(:hover) {
     max-width: 900px;
     margin: 3em auto;
     padding-block: 4.236rem;
-    background-color: #fff;
+    background-color: var(--white-color-primary);
     background-image: none;
 }
 
@@ -2448,7 +2448,7 @@ body .formation-hero .hero-button:not(:hover) {
     background: #fff;
     border-radius: 10px;
     overflow: hidden;
-    background-color: #fff;
+    background-color: var(--white-color-primary);
     box-shadow: 0 10px 30px rgba(44, 40, 34, 0.08);
     border: 1px solid rgba(44, 40, 34, 0.1);
 }
@@ -3786,7 +3786,7 @@ body .nous_trouver .btn.cta,
 body .info-localisation .btn,
 body .contact-section .contact-form button,
 body #top.hero-container .cta1 {
-    color: #fff;
+    color: var(--white-color-primary);
     border-radius: 0.618rem;
     letter-spacing: 0.06em;
 }
@@ -3901,7 +3901,7 @@ h2.section_title {
 .nous_trouver .btn.cta:focus-visible:not(:hover),
 .info-localisation .btn:focus-visible:not(:hover),
 .contact-section .contact-form button:focus-visible:not(:hover) {
-    color: #fff;
+    color: var(--white-color-primary);
 }
 
 body .soins .flex a:not(:hover),
