@@ -14,10 +14,6 @@ body {
     background: #fff;
 }
 
-/* * {
-    outline: 1px solid orange;
-} */
-
 /* Tokens */
 
 :root {
@@ -32,10 +28,8 @@ body {
     /* Proportions */
     --golden-ratio: 1.618;
 
-    /* Light shadow shared by the photos of every section except the hero */
     --shadow-photo: 0 8px 24px rgba(0, 0, 0, 0.14);
 
-    /* Fonts: --font-heading is the one used by every heading; point it at any token below */
     --font-heading: var(--font-playfair);
     --font-playfair: 'Playfair Display', serif;
 }
@@ -182,7 +176,6 @@ header {
     gap: 18px;
     height: 100vh;
     background-color: #2c2822;
-    /* Dark overlay over the whole photo (40%, the photo is light), then the photo */
     background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("asset/hero-poster.webp");
     background-size: cover;
     background-position: center;
@@ -478,13 +471,9 @@ hr {
     margin-bottom: 20px;
 }
 
-/* Formation / Savoir-faire */
-
 .formation-hero {
     min-height: 520px;
-    /* Text sits on the golden ratio: about 1 : 1.618 of the space above : below */
     padding-block: 4.2rem 6.8rem;
-    /* Dark overlay over the whole photo (35%), then the photo */
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("asset/formation\ 1.png");
     background-size: cover;
     background-position: center;
@@ -536,8 +525,6 @@ hr {
     background-color: var(--white-color-primary);
 }
 
-/* Full-width colored bands, as in Version 3: brown (bio), white (programme and certificate), brown (students) */
-
 .formation_band {
     display: flex;
     flex-direction: column;
@@ -579,16 +566,12 @@ hr {
     color: var(--light-color-secondary);
 }
 
-/* Texture of the students band: fine film grain plus a soft warm glow behind the title, both drawn in CSS (no image file) */
-
 .formation_band_students {
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 208, 116, 0.16), transparent 70%),
         radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0, 0, 0, 0.18), transparent 70%);
 }
-
-/* Students photo: the whole picture at its natural portrait ratio (59 : 75), nothing cropped. Version 3's box looks landscape in its render, but the user chose to show the whole photo. The gold frame of the Figma export was dropped at the user's request. */
 
 .students_photo {
     display: block;
@@ -732,8 +715,6 @@ hr {
     color: #FFD074;
 }
 
-/* Row dividers as in the desktop frame: 1px, white at 5% opacity, none after the last row; 15px / 16px row padding */
-
 .horaire-item {
     display: flex;
     justify-content: space-between;
@@ -871,8 +852,6 @@ hr {
     font-weight: 400;
 }
 
-/* Details line right under the address, in a softer tone */
-
 .adresse + p {
     margin-top: 0.3rem;
     font-size: 0.9rem;
@@ -890,8 +869,6 @@ hr {
     text-decoration: underline;
 }
 
-/* Button as in the desktop frame: about 140 x 42px, 12px uppercase text */
-
 .info-localisation .btn {
     align-self: flex-start;
     width: auto;
@@ -903,8 +880,6 @@ hr {
     border-radius: 4px;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-
-/* Same hover as the contact form button: brand yellow fill, dark brown text */
 
 .info-localisation .btn:hover,
 .info-localisation .btn:focus-visible {
@@ -980,8 +955,6 @@ footer p {
     background-color: var(--white-color-primary);
 }
 
-/* Rating row under the cards: stars, 4.9/5, number of reviews */
-
 .reviews_rating {
     display: flex;
     align-items: baseline;
@@ -1016,8 +989,6 @@ footer p {
     font-weight: 300;
     color: #8A7A6A;
 }
-
-/* Looping strip: no arrows. One card per view (with the next one peeking) on mobile, three on desktop. script.js slides one card at a time. */
 
 .reviews_viewport {
     width: min(1112px, 100% - 3rem);
@@ -1072,7 +1043,6 @@ footer p {
 }
 
 button {
-    /* background: #c8a96a; */
     border: none;
     color: white;
     font-size: 20px;
@@ -1120,9 +1090,6 @@ button:hover {
     font-weight: 400;
 }
 
-/* Contact: the form and a photo share one row on the 1112px column, left edge on the same line as the headers.
-   The photo is desktop only (Version 3 has none on mobile). */
-
 .contact_layout {
     width: min(1112px, 100% - 3rem);
     margin: 2rem auto 0 max(1.5rem, calc((100% - 1112px) / 2));
@@ -1138,8 +1105,6 @@ button:hover {
 .contact_photo {
     display: none;
 }
-
-/* Fields and button share one width and one height; the textarea is that height x golden ratio squared (52px -> 136px) */
 
 .contact-form input,
 .contact-form textarea {
@@ -1268,8 +1233,6 @@ h2.section_title {
     line-height: 1.15;
 }
 
-/* Centered headers: Nos soins, Immersion and FAQ. Nous trouver, Contact and Son parcours stay left-aligned on the 1112px column. */
-
 .soins_header .section_label,
 .soins_header .section_title,
 .immersion_header .section_label,
@@ -1282,15 +1245,11 @@ h2.section_title {
 /* Responsive */
 
 @media (min-width: 768px) {
-    /* Formation band: 567px on the 1440px desktop frame (39.4% of the width), so it grows on wider screens */
-
     .formation-hero {
         min-height: max(567px, 39.4vw);
         flex-direction: column;
         padding-block: 0;
     }
-
-    /* The free space of the band is split 1 : 1.618 above : below the text */
 
     .formation-hero::before,
     .formation-hero::after {
@@ -1306,13 +1265,9 @@ h2.section_title {
         padding: 0 60px;
     }
 
-    /* Formation details: the programme and the certificate card split the 1112px column on the golden ratio (1.618 : 1) */
-
     .formation_band {
         padding-block: 5rem;
     }
-
-    /* Son parcours: the text and a photo split the 1112px column on the golden ratio (1.618 : 1) */
 
     .formation_bio {
         display: grid;
@@ -1353,8 +1308,6 @@ h2.section_title {
         width: auto;
         margin: 0;
     }
-
-    /* The whole photo at its own 59 : 75 ratio, centered, 480px wide (about 610px tall) */
 
     .students_photo {
         width: min(100%, 480px);
@@ -1420,16 +1373,12 @@ h2.section_title {
         padding-block: 60px 6rem;
     }
 
-    /* Form and photo split the 1112px column on the golden ratio (1.618 : 1), same height */
-
     .contact_layout {
         display: grid;
         grid-template-columns: 1.618fr 1fr;
         column-gap: 3rem;
         align-items: stretch;
     }
-
-    /* Submit button: the form width divided by the golden ratio (about 407px), centered under the fields */
 
     .contact-form button {
         align-self: center;
@@ -1450,8 +1399,6 @@ h2.section_title {
         height: 100%;
         object-fit: cover;
     }
-
-    /* Reviews: three cards per view on the 1112px column (the old frame has 360px cards with 16px gaps) */
 
     .reviews {
         --review-gap: 1.5rem;
@@ -1487,8 +1434,6 @@ h2.section_title {
         width: 100%;
     }
 
-    /* Two equal columns (532px each with the 48px gap), as in the desktop frame */
-
     .localisation {
         position: relative;
         grid-column: 1;
@@ -1496,14 +1441,10 @@ h2.section_title {
         padding: 0;
     }
 
-    /* A map next to the button and the phone number (about 64px from the button), as tall as that space (button top to phone bottom), 240px wide (148 x 1.618) */
-
     .container-localisation {
         flex: 1;
         justify-content: flex-start;
     }
-
-    /* Hours: right column, centered vertically between the section label and the bottom of the address block */
 
     .horaires {
         grid-column: 2;
@@ -1588,8 +1529,6 @@ h2.section_title {
         padding: 0;
     }
 
-    /* Golden ratio: free space above the text : below = 1 : 1.618 */
-
     .flex::before,
     .flex::after {
         content: "";
@@ -1620,8 +1559,6 @@ h2.section_title {
     }
 }
 
-/* Wide screens: scale the Formation text box with the band, to keep the desktop frame's proportions */
-
 @media (min-width: 1600px) {
     .hero-overlay {
         zoom: 1.1;
@@ -1640,12 +1577,7 @@ h2.section_title {
     }
 }
 
-/* Mobile alignment with Figma Version 4 (390px frame, scale 5.27): Immersion, Le toucher and opening hours.
-   Sizes rounded to 14px minimum. Desktop is untouched. */
-
 @media (max-width: 767px) {
-    /* Immersion: bigger muted numbers, smaller titles and text (Figma: 55px / 19.8px / 13.8px on 24px) */
-
     .immersion_num {
         flex: 0 0 4.25rem;
         font-size: 3.46rem;
@@ -1664,8 +1596,6 @@ h2.section_title {
         margin-bottom: 1.5rem;
     }
 
-    /* Le toucher de l'ame: title line-height 43.5px, text 17.8px on 32.9px */
-
     .philo_container h2 {
         line-height: 2.7rem;
     }
@@ -1675,16 +1605,11 @@ h2.section_title {
         line-height: 2.05rem;
     }
 
-    /* Opening hours: 14px on 23.5px */
-
     .horaire-item {
         font-size: 0.875rem;
         line-height: 1.68;
     }
 }
-
-/* Desktop alignment with Figma Desktop - 1: every left-aligned header (Nos soins, Immersion, FAQ, Nous trouver, Contact, Avis clients)
-   starts on the left edge of the 1112px column. Immersion and FAQ lists and the Nous trouver columns start on it too; their widths are unchanged. */
 
 @media (min-width: 768px) {
     .soins_header .section_label,
@@ -1711,15 +1636,11 @@ h2.section_title {
     }
 }
 
-/* Accessibility pass: contrast on light backgrounds, Contact and footer, focus, hover and tap targets (audit 2026-11-10). Design and layout unchanged. */
-
 :root {
     --gold-on-light: #8F6B14;
     --gold-numeral-on-light: #A07A22;
     --contact-bg: #735F52;
 }
-
-/* 1. Gold on white or cream: small labels 4.9:1, large italic words and numerals 4:1 or more (was 1.45:1 and 2.29:1) */
 
 .philo_container small,
 .immersion_header small,
@@ -1745,8 +1666,6 @@ h2.section_title {
     }
 }
 
-/* 2. Contact section: same warm taupe, a few steps darker, so white (6:1) and the gold (4.2:1) read; footer icons and text dark brown */
-
 #contact,
 .contact-section {
     background-color: var(--contact-bg);
@@ -1769,8 +1688,6 @@ footer p {
     filter: brightness(0) opacity(0.78);
 }
 
-/* 3. Focus ring: 2px, brown on light backgrounds and gold on dark ones */
-
 header,
 .hero-container,
 .soins_container,
@@ -1791,8 +1708,6 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
-/* Hover and focus feel: short colour transitions on links, hover colour on the plain text links */
-
 a {
     transition: color 0.15s ease, opacity 0.15s ease;
 }
@@ -1800,8 +1715,6 @@ a {
 .soins .flex a:hover {
     color: #fff;
 }
-
-/* Tap targets of at least 44px, with negative margins so the layout does not move */
 
 .soins .flex a {
     display: block;
@@ -1827,10 +1740,6 @@ a {
     margin: -6px;
 }
 
-/* Hero, type system and rhythm pass (audit 2026-11-10, items 3 to 5). */
-
-/* Hero: never shorter than the screen, never taller than its content; subtitle centred like the rest */
-
 .hero-container {
     height: auto;
     min-height: 100vh;
@@ -1843,8 +1752,6 @@ a {
 }
 
 @media (max-width: 767px) {
-    /* The logo no longer hides under the fixed 63px header, the title uses 4 lines instead of 6, and the button stays on screen */
-
     .hero-container {
         padding: calc(63px + 1.5rem) 25px 2.5rem;
     }
@@ -1870,9 +1777,6 @@ a {
     }
 }
 
-/* Type system: the Savoir-faire title uses the heading font, and every small label (hero tag, Adresse, Telephone, Horaires)
-   shares the section label style (12px, weight 500, tracking 0.18em). The Immersion numbers are no longer headings. */
-
 .hero-title {
     font-family: var(--font-heading);
 }
@@ -1894,9 +1798,6 @@ a {
     margin: 0.83em 0;
 }
 
-/* Rhythm on desktop: the gap between a section title and its content is 43px everywhere (FAQ and Contact were 32px),
-   and the hours start on the same line as the address instead of floating above it */
-
 @media (min-width: 768px) {
     .faq-list {
         margin-top: 43px;
@@ -1913,18 +1814,11 @@ a {
     }
 }
 
-/* Desktop composition (audit item 6, FAQ and Immersion left as they were):
-   the Certification card is as tall as the programme list with its content centred, so there is no empty block under it. */
-
 @media (min-width: 768px) {
     .formation_band_programme {
         align-items: stretch;
     }
 }
-
-/* Immersion on desktop: the list on the left and, in the right column, the brand drawing of the hands with their rays (asset/BE CHILL illu.png)
-   drawn in the dark gold as a mask, instead of the photo. Same 1.618 : 1 split as Contact and the programme row; the drawing is placed on the golden ratio
-   against the list (0.382 of the free space above, 0.618 below), scrolls with the page, and is hidden on mobile. */
 
 .immersion_deco {
     display: none;
@@ -1956,8 +1850,6 @@ a {
         margin: 0;
     }
 
-    /* The free space above and below the drawing (list height minus drawing height) is split on the golden ratio: 0.382 above, 0.618 below */
-
     .immersion_deco {
         display: flex;
         flex-direction: column;
@@ -1980,8 +1872,6 @@ a {
         flex-grow: 0.618;
     }
 
-    /* The drawing is cropped to its own outline (about 56% of the 1600 px square) and fills the column width */
-
     .immersion_deco span {
         flex: none;
         display: block;
@@ -1994,8 +1884,6 @@ a {
     }
 }
 
-/* Tablet: the list column is narrow, so the large numerals step down to fit it */
-
 @media (min-width: 768px) and (max-width: 1099px) {
     .immersion_num {
         flex: 0 0 4.5rem;
@@ -2004,12 +1892,6 @@ a {
         font-size: 3.5rem;
     }
 }
-
-/* Polish pass (audit items 8, 9, 11 and 12): reviews, service tiles, readability, mobile paragraph.
-   Golds are now ffd074 on dark backgrounds (the old ffcc00 and e0b96a were folded into it) and the two darker golds on light ones. */
-
-/* Reviews: signatures on one line, no divider above the quotes (removed at the user's request), the rating row on the same left edge as its label (now centred, see the end of the file),
-   and two cards per view on tablet instead of three cramped ones */
 
 .review-card {
     display: flex;
@@ -2034,15 +1916,11 @@ a {
     }
 }
 
-/* Service tiles on tablet: room above and below the text so the title does not touch the edge of the tile */
-
 @media (min-width: 768px) and (max-width: 1099px) {
     .soins .flex {
         padding-block: 1.75rem;
     }
 }
-
-/* Readability: nothing below 14px */
 
 .philo_container small,
 small.section_label,
@@ -2063,8 +1941,6 @@ footer p {
     font-size: 0.875rem;
 }
 
-/* Mobile: the Le toucher paragraph reads left-aligned with a normal line height under the centred title */
-
 @media (max-width: 767px) {
     .philo_container p {
         width: min(100%, 34rem);
@@ -2072,9 +1948,6 @@ footer p {
         line-height: 1.65;
     }
 }
-
-/* FAQ: each question opens its answer (a native details element: works with the keyboard and without JavaScript).
-   Only one answer is open at a time. The + turns into a x when open. */
 
 .faq-item {
     display: block;
@@ -2095,8 +1968,6 @@ footer p {
 .faq-item summary::-webkit-details-marker {
     display: none;
 }
-
-/* The hover tint covers the whole row (question and answer), so its edge always sits on the row borders */
 
 .faq-item {
     transition: background-color 0.15s ease;
@@ -2182,9 +2053,6 @@ footer p {
     }
 }
 
-/* FAQ answer, vertical spacing only: the answer sits closer to its question (about 26px = 1.618rem) than to the next row (about 42px = 2.618rem),
-   a 1 : 1.618 ratio. The -15px pulls the answer up on tablet and desktop, where the question is one line in a 106px row. */
-
 .faq-item p {
     padding-bottom: 2.618rem;
 }
@@ -2194,9 +2062,6 @@ footer p {
         margin-top: -15px;
     }
 }
-
-/* Service photos on tablet and desktop: landscape 1.618 : 1 (the golden ratio) instead of 4 : 3, so the tiles are about 18% lower.
-   The Massage photo keeps its top, where the Be Chill sign is. */
 
 @media (min-width: 768px) {
     .soins img.soins_img_landscape {
@@ -2208,14 +2073,9 @@ footer p {
     }
 }
 
-/* Nos soins title block: the neutral grey the site header had before (#2d2d2d), so it stands apart from the tiles' text panels (#765550) */
-
 #soins_header {
     background-color: #2D2D2D;
 }
-
-/* Service tile text in the same type as Le toucher de l'ame: the title in weight 300 with no extra letter-spacing and in the pale gold
-   (#e8d5a3, 4.5:1 on the tile brown), the paragraph in DM Sans weight 300 (sizes stay as they are) */
 
 .soins .flex h3 {
     font-weight: 300;
@@ -2226,8 +2086,6 @@ footer p {
 .soins .flex p {
     font-weight: 300;
 }
-
-/* Service tile titles, one step up the scale: 24px on phones, 28px on tablet, 32px from 1100px (were 18, 25.6 and 25.6) */
 
 .soins .flex h3 {
     font-size: 1.5rem;
@@ -2244,12 +2102,6 @@ footer p {
         font-size: 2rem;
     }
 }
-
-/* Hero composition: the photo is portrait and its face sits right of centre, so the text must not cover it.
-   Portrait tablets (768 to 999px): the logo and the tag stay at the top and the title, subtitle and button sit at the bottom
-   (margin-top: auto on the title), which leaves a clear band for the face in the middle.
-   Phones (under 768px) keep the previous centred hero, which the user prefers.
-   Wide and landscape screens: the same elements in a left column (28rem, at most 42% of the width) on the left edge of the 1112px column. */
 
 @media (min-width: 768px) {
     .hero-container {
@@ -2271,8 +2123,6 @@ footer p {
         text-align: left;
     }
 
-    /* 28rem, at most 42% of the width, and never past the left edge of the face (about 44% of the screen width) */
-
     .hero-container > *:not(.hero-video) {
         max-width: min(28rem, 42%, calc(44vw - max(24px, (100vw - 1112px) / 2) - 1.5rem));
     }
@@ -2293,14 +2143,10 @@ footer p {
         text-align: left;
     }
 
-    /* Each half of the title is one unit: "Prenez soin de" / "votre esprit" and "en prenant soin de" / "votre corps" (phones keep the free wrapping) */
-
     .hero-p1 .nw {
         white-space: nowrap;
     }
 }
-
-/* Hero tuning: compact hero on short landscape screens, so the button stays on screen */
 
 @media (min-width: 700px) and (orientation: landscape) and (max-height: 780px) {
     .logo_typo {
@@ -2316,26 +2162,17 @@ footer p {
     }
 }
 
-/* Nos soins: layout analysis of 2026-11-11 (the golden ratio, one vertical axis, even photos) */
-
-/* Desktop: the title block is 1/phi of a tile (272px for a 440px tile): 70px above the label and 43px below the title, which is also 1.618 : 1 */
-
 @media (min-width: 1100px) {
     #soins_header {
         padding-top: 70px;
     }
 }
 
-/* Tablet: the four tiles share one height (the text decides it; the last one was 32px lower), so the photos have one shape */
-
 @media (min-width: 768px) and (max-width: 1099px) {
     .soins {
         min-height: 19.25rem;
     }
 }
-
-/* Phones: the four photos are landscape 1.618 : 1 (the Massage one was 2.4 : 1 and the others 0.85 : 1), cut from the same 4 : 3 files as on desktop,
-   and the tile text starts on the 24px gutter instead of 42px */
 
 .soins_img_massage {
     object-position: 0 0;
@@ -2351,9 +2188,6 @@ footer p {
         padding-inline: 1.5rem;
     }
 }
-
-/* Réserver as a real button: solid white with dark text, padding 1 : 1.618 (14px by 23px, 48px tall), the same 4px radius
-   as the other buttons, the brighter gold on hover and focus, and the arrow slides. It only covers its own width (it used to be a full-width link). */
 
 .soins .flex a {
     display: inline-flex;
@@ -2403,22 +2237,15 @@ footer p {
     }
 }
 
-/* Tablet: the button adds 30px of height, so the four tiles share 21.2rem (339px) instead of 19.25rem */
-
 @media (min-width: 768px) and (max-width: 1099px) {
     .soins {
         min-height: 21.2rem;
     }
 }
 
-/* Nos soins title block: the menu link lands with the block just under the 63px fixed bar */
-
 #soins_header {
     scroll-margin-top: 63px;
 }
-
-/* Nos soins title block: a dark photo behind the title (a therapist's hands on a back, seen from above; Unsplash, Katherine Hanlon, 2400 px wide)
-   under a dark brown overlay of 68%, so the white title and the gold label and italic words stay readable */
 
 #soins_header {
     background-color: #2D2D2D;
@@ -2426,14 +2253,6 @@ footer p {
     background-size: cover;
     background-position: center 58%;
 }
-
-/* Savoir-faire: same style as the other sections (2026-11-11). The content is unchanged; only the order of the two links is, so the button comes first.
-   - Everything stays centred (the user's call, 2026-11-11; a left-aligned version on the column edge was tried first)
-   - Label in the section label style, title at the section title size (32px phone, 52px from 768px) with the gold italic words
-   - Facts as small boxed chips on one line (a hairline list, a one-line text version with stars and a bottom bar were tried; the user came back to the chips)
-   - The button is the solid white button of the Nos soins tiles (4px radius, 48px tall, uppercase with an arrow), the link a quiet pale gold text link
-   - A flat brown-black overlay of 68%, the same as the Nos soins header, over a new photo: hands at work in soft light (Unsplash, Toa Heftiba, asset/savoir-faire.jpg);
-     the previous photo is asset/formation 1.png */
 
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.68), rgba(19, 10, 5, 0.68)), url("asset/savoir-faire.jpg");
@@ -2459,8 +2278,6 @@ footer p {
     font-weight: 400;
     line-height: 1.15;
 }
-
-/* The four facts are boxed chips again (faint fill, 1px border, 4px corners), on one line from 768px; wrapped below that */
 
 @media (min-width: 768px) {
     .formation-hero .hero-overlay {
@@ -2527,15 +2344,9 @@ footer p {
     }
 }
 
-/* Savoir-faire refinements: the vertical gaps follow the golden-ratio scale (label 0.95rem, title 1.75rem, chips 2.618rem).
-   The band height and its 1 : 1.618 vertical placement are unchanged. */
-
 .formation-hero .hero-title {
     margin-bottom: 1.75rem;
 }
-
-/* Son parcours: the paragraphs use the type of the other sections on a brown background (the Nos soins tiles: 19.2px, weight 300, line height 1.65);
-   on phones the size of Le toucher de l'ame (17.6px). It was 16px in weight 400. */
 
 .formation_bio p {
     font-size: 1.1rem;
@@ -2549,19 +2360,12 @@ footer p {
     }
 }
 
-/* Son parcours photo on tablet and narrow desktop (768 to 999px): a portrait 1 : 1.618 aligned to the top of the text, instead of a strip as tall
-   as the three paragraphs (251 x 1037 px at 768 px, which cut the bottle in half). From 1000px it still fills the height of the text. */
-
 @media (min-width: 768px) and (max-width: 999px) {
     .formation_bio_photo {
         align-self: start;
         aspect-ratio: 1 / 1.618;
     }
 }
-
-/* Programme and Certification band: the type of the other white sections (Immersion list text 17.6px, the Le toucher paragraph in weight 300),
-   the gold numerals at the Nos soins title scale, the 5px radius of the photos, and a darker muted text on the cream card (it was 3.8:1, now 7.7:1).
-   The content and the layout (1.618 : 1, same height) are unchanged. */
 
 .formation_programme,
 .formation_certificate {
@@ -2609,11 +2413,6 @@ footer p {
         font-size: 1.1rem;
     }
 }
-
-/* Certification card, sober and minimal (same content: the star, the title, the two lines, the three figures).
-   One hairline dark-gold frame on flat cream, the star as a small plain mark, the title in the heading font with a short hairline under it,
-   the two lines in plain light text, and the three figures as a quiet row between hairlines. A framed version with a double border,
-   corner ornaments, a medallion and italic text was tried and judged too much. */
 
 .formation_certificate {
     --cert-gold: #A07A22;
@@ -2679,10 +2478,6 @@ footer p {
     }
 }
 
-/* Option 1 (2026-11-11): the Certification card moves into the students band, beside the photo that shows the certificates
-   (photo left, card right, centred), and the programme steps have their band to themselves, with a label and a title like the other
-   sections and the list in one column (a two-column version was tried and the user preferred one column). */
-
 .students_row {
     display: grid;
     gap: 1.5rem;
@@ -2700,8 +2495,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-    /* Photo and card side by side, centred, at the sizes they had before (480 and 406 px, ratio 1.18 : 1): the card is not stretched across the column */
-
     .students_row {
         grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
         gap: 3rem;
@@ -2729,8 +2522,6 @@ footer p {
 .programme_list li span:not(.programme_num) {
     text-wrap: balance;
 }
-
-/* Programme band header and list: centred like the students band, the list in one readable column of 44rem */
 
 .formation_band_programme .section_label,
 .formation_band_programme .section_title {
@@ -2760,13 +2551,6 @@ footer p {
         margin-top: 2.618rem;
     }
 }
-
-/* Nous trouver: the type and the button of the other brown sections (2026-11-11). Same content and same two columns.
-   - Address and phone 17.6px (19.2px from 768px) and the hours 17.6px, all in weight 300 like the Nos soins tiles and Son parcours
-     (the hours were 16px in weight 200 on desktop and 14px in weight 400 on phones)
-   - The details line 16px in weight 300, the note under the hours 16px italic
-   - Hairlines between the hours at 14% white (they were 5%, almost invisible)
-   - "Nous trouver" as the solid white button of the Nos soins tiles and the Savoir-faire band (4px radius, 48px tall, dark text, arrow, gold on hover) */
 
 .adresse,
 .telephone {
@@ -2844,8 +2628,6 @@ footer p {
     }
 }
 
-/* The address block no longer forces a 300px minimum width, which made the page 21px wider than a 320px phone */
-
 .info-localisation {
     min-width: 0;
 }
@@ -2853,8 +2635,6 @@ footer p {
 .container-localisation {
     flex-wrap: nowrap;
 }
-
-/* Students band on very narrow phones: the single column may shrink below the intrinsic width of the photo (it made the page 1px wider at 320px) */
 
 .students_row {
     grid-template-columns: minmax(0, 1fr);
@@ -2866,9 +2646,6 @@ footer p {
     }
 }
 
-/* Nous trouver: the pale gold of the Nos soins tile titles (#e8d5a3, 4.5:1 on the brown) instead of the bright #ffd074 for the labels,
-   the italic word of the title and the link under the hours, which was too much yellow in this section */
-
 .nous_trouver small,
 .nous_header span,
 .nous_header span i,
@@ -2879,9 +2656,6 @@ footer p {
 .horaires_note a {
     text-decoration-color: rgba(232, 213, 163, 0.5);
 }
-
-/* Nous trouver: the hours are level with "Adresse" again (row 2) and the space beside the title holds the street plan (asset/map.jpeg, the pin is on Be Chill),
-   a link to the directions. A static image: nothing is loaded from a third party. A light 8px radius and a fine light border. */
 
 .nous_map {
     display: block;
@@ -2906,12 +2680,7 @@ footer p {
         margin: 60px 0 34px;
         min-height: 0;
     }
-
-    /* The image fills its box without setting the height of the row (the row is as tall as the title block) */
 }
-
-/* Avis clients, centred (2026-11-11): the label, the quotes with their signatures, and the rating row with its stars and figures.
-   It was left-aligned on the column edge from 768px. */
 
 .reviews .reviews_label {
     text-align: center;
@@ -2932,15 +2701,10 @@ footer p {
     }
 }
 
-/* The reviews strip scrolls on its own, so its two edges fade out softly instead of cutting the quotes in the middle of a word */
-
 .reviews_viewport {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
-
-/* Avis clients: more white space (2026-11-11), steps of the golden scale: 4.236rem above and below on phones, 6.854rem from 768px;
-   1.618rem more between the label and the quotes, and between the quotes and the rating row. */
 
 .reviews {
     padding-top: 4.236rem;
@@ -2962,8 +2726,6 @@ footer p {
     }
 }
 
-/* Avis clients: 2.618rem (next golden step) between the label and the quotes, and between the quotes and the rating row */
-
 .reviews .reviews_label {
     margin-bottom: 2.618rem;
 }
@@ -2971,9 +2733,6 @@ footer p {
 .reviews_rating {
     margin-top: 2.618rem;
 }
-
-/* Contact (2026-11-11): same language as Nous trouver. Pale gold instead of the bright yellow, a visible label above each field
-   (the Figma frame has them; placeholders alone disappear when typing), and the submit button keeps its original dark brown (#4A241D) and gold hover (the user asked to revert the white version). */
 
 .contact-section small,
 .contact-section h2 span {
@@ -3037,9 +2796,6 @@ footer p {
     }
 }
 
-/* Nous trouver: more white space (2026-11-11), the same golden steps as Avis clients: 4.236rem above and below on phones, 6.854rem from 768px,
-   and 2.618rem between the title block and the address / hours row. */
-
 .nous_trouver {
     padding-top: 4.236rem;
     padding-bottom: 4.236rem;
@@ -3058,9 +2814,6 @@ footer p {
     }
 }
 
-/* The section padding above now sets the space around the title block, so the header's own 60px / 43px padding is dropped
-   (it doubled the space and pushed the title down inside a taller row); the title block starts level with the top of the street plan. */
-
 .nous_header {
     padding: 0 0 2.618rem;
 }
@@ -3071,25 +2824,15 @@ footer p {
     }
 }
 
-/* Contact: the form was 658px wide (1.618 : 1 with the photo), too wide for fields with short answers. From 768px the form and the photo
-   split the column in two equal halves (532px at 1440), the same columns as the address and the hours in Nous trouver, so both sections
-   share one vertical axis. The submit button stays the form width divided by the golden ratio (about 329px). */
-
 @media (min-width: 768px) {
     .contact_layout {
         grid-template-columns: 1fr 1fr;
     }
 }
 
-/* Contact: a placeholder that is too long for a very narrow field (320px phones) ends in an ellipsis instead of being cut */
-
 .contact-form input {
     text-overflow: ellipsis;
 }
-
-/* Contact photo: slightly less tall (2026-11-11). It keeps the full column width (532px at 1440, same edges as the hours above) and its height
-   is the form height divided by the fourth root of the golden ratio (88.6%, about 412px at 1440 instead of 465px). It starts level with the
-   first label, so the extra space sits under the photo. */
 
 @media (min-width: 768px) {
     .contact_photo {
@@ -3097,9 +2840,6 @@ footer p {
         height: 88.6%;
     }
 }
-
-/* Footer: same colour as the header bar (#130a05, 2026-11-11). Text and icons turn light (the icons are black SVGs, inverted to white at 78%),
-   the hover keeps the small zoom, and the keyboard focus ring turns gold like on the other dark areas. */
 
 footer {
     background: #130a05;
@@ -3121,9 +2861,6 @@ footer p {
     box-shadow: none;
 }
 
-/* FAQ (2026-11-11): the section had 60px above and below while Avis clients and Nous trouver have the golden steps, so it looked tight between them.
-   Same steps now: 4.236rem on phones, 6.854rem from 768px. */
-
 .faq-section {
     padding-block: 4.236rem;
 }
@@ -3133,18 +2870,11 @@ footer p {
         padding-block: 6.854rem;
     }
 
-    /* The italic "f" of "fréquentes" hangs 0.2em to the left of the column edge (measured 10.6px at 52px; the other italic titles start inside it),
-       so the word is moved right by that overhang and the ink of both title lines starts on the same edge. Desktop only: on phones the title is centred. */
-
     .faq-section .section_title span {
         display: inline-block;
         padding-left: 0.2em;
     }
 }
-
-/* Formation bands: texture (2026-11-11). The students band already has film grain, a warm glow and a vignette. The two other bands now get the same
-   family of textures so the three read as one section: Son parcours (brown) the same white grain at 10% with a warm glow in the corner behind the
-   text, and the programme band (white) a fine dark grain at 5% on a faint warm cream gradient (paper). Both are CSS only, no image file. */
 
 .formation_band_bio {
     background-image:
@@ -3158,13 +2888,6 @@ footer p {
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         linear-gradient(180deg, #fff 0%, #fbf8f1 100%);
 }
-
-/* Certification card in the style of the final Figma version (Version 4, "MagicHandCertificate"), at the size it already has (the card is
-   stretched to the height of the photo and keeps its width, so nothing around it moves). From Figma: a white card with a 1px border at 10% of
-   #2C2822 and a 12px radius (2.25px x 5.27), the star in a round gold-tinted badge (gold at 20%), the title in the heading font in gold, and
-   the three figures as separate tiles (#faf8f3, 4px radius, border at 5%) with gold numerals and muted labels. The Figma gold #ffd074 is
-   1.4:1 on white, so the title and numerals use the site's gold for light backgrounds (#A07A22, 4:1, large text) and the labels keep the darker
-   #5F5043; the Figma label size (10px) is kept at the site's 14px minimum. */
 
 .formation_certificate {
     background-color: #fff;
@@ -3213,8 +2936,6 @@ footer p {
     color: var(--gold-numeral-on-light);
 }
 
-/* Certification card on very narrow phones: the three tiles share the width equally and the card padding is smaller, so they stay inside the card */
-
 @media (max-width: 359px) {
     .formation_certificate {
         padding-inline: 0.5rem;
@@ -3235,20 +2956,11 @@ footer p {
     }
 }
 
-/* Formation images: a deeper shadow (2026-11-11). The site-wide photo shadow (0 8px 24px at 14% black) almost disappears on the brown bands, now that they
-   have texture. A two-layer shadow instead: a wide soft one for the lift (0 22px 48px at 38%) and a tight one for the contact edge (0 4px 10px at 22%).
-   It applies to the Son parcours photo and the students photo, and to the Certification card that stands beside the photo, so the pair matches. */
-
 .formation_bio_photo,
 .students_photo,
 .formation_certificate {
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
 }
-
-/* FAQ, balanced with its neighbours (2026-11-11). From 768px the section uses the same two equal columns as Nous trouver and Contact on the
-   1112px column (532px each with the 48px gap at 1440): the label and the title on the left, the four questions on the right, so the section
-   shares the vertical axis (x=737 at 1440) with the street plan, the hours, the form and the photo. Before, the 800px list sat on the left with
-   about 300px of empty white space to its right. On phones nothing changes (one centred column). */
 
 @media (min-width: 768px) {
     .faq-section {
@@ -3283,12 +2995,6 @@ footer p {
     }
 }
 
-/* FAQ: a white box on a cream section, and a decoration under the title (2026-11-11).
-   The box was already #fff but the section behind it was white too, so it only showed as a thin outline. The section now has the warm cream paper of the
-   programme band (a fine dark grain at 5% on a gradient from #fbf8f1 to #f6f1e7), so the white box stands out, with a slightly deeper soft shadow.
-   Under the title, in the left column that the list leaves empty, a large question mark in the heading font, italic, in the site gold at 16%:
-   decorative only (a pseudo-element, so screen readers do not read it), and hidden on phones, where there is no empty column. */
-
 .faq-section {
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -3301,8 +3007,6 @@ footer p {
 }
 
 @media (min-width: 768px) {
-    /* The section is a grid on the 1112px column, but its background must fill the whole page width: the column is made with padding instead of width */
-
     .faq-section {
         width: auto;
         margin-inline: 0;
@@ -3326,35 +3030,20 @@ footer p {
     }
 }
 
-/* FAQ: a wider box (2026-11-11). From 768px the columns are 1 : 1.618 (title : questions) instead of 1 : 1, so the box goes from 532px to 658px at 1440
-   (the width the contact form had before). Its right edge stays on the column edge (x=1269 at 1440, like the hours and the plan above); the left edge now
-   comes 125px further left (x=612), which is the price of a wider box on the same column. The title column is 407px, wide enough for "fréquentes" (about 250px). */
-
 @media (min-width: 768px) {
     .faq-section {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
     }
 }
 
-/* Savoir-faire: a darker background (2026-11-11). The flat overlay goes from 68% to 84% of the header brown-black (#130a05), so the photo stays as a
-   quiet texture of hands and light behind the title, and the white title, the chips and the button stand out more. */
-
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.84), rgba(19, 10, 5, 0.84)), url("asset/savoir-faire.jpg");
 }
-
-/* Savoir-faire: more white space between the elements (2026-11-11), steps of the golden scale: label to title 1.618rem (was 0.95rem), title to chips
-   2.618rem (was 1.75rem), chips to button 3.236rem (was 2.618rem), button to link 0.618rem (they were touching, only the link's own padding separated them).
-   The band keeps its height and its 1 : 1.618 vertical placement unless the content no longer fits. */
 
 .formation-hero .hero-title {
     margin-top: 1.618rem;
     margin-bottom: 2.618rem;
 }
-
-/* Savoir-faire: texture (2026-11-11). The same film grain as the students and Son parcours bands (white noise, here at 6% instead of 10% so the band stays dark, a 240px tile) and a faint warm gold
-   glow (9%) at the top centre, behind the title, on top of the 84% dark overlay and the photo. Layers from top to bottom: grain, glow, dark overlay, photo.
-   Each layer has its own size and position, so the grain stays a small tile and the photo keeps its "cover" and its 45% vertical position. */
 
 .formation-hero {
     background-image:
@@ -3366,11 +3055,6 @@ footer p {
     background-position: 0 0, center, center, center 45%;
     background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
-
-/* Nos soins: the four photos graded to the site's warm palette (2026-11-11). They came from different phones and lights and clashed: a cool grey-beige
-   massage, a head spa in saturated magenta and violet, an orange drainage, a pink-red facial. CSS filters only (the files are untouched, so this is
-   easy to undo or tune). Each photo gets what it needs: warmth for the grey massage, a slight hue shift, strong desaturation and a warm sepia for the magenta head spa (a bigger hue shift turned the arch green),
-   and a light sepia and softer saturation for the two skin photos, so they all sit on the same brown. */
 
 .soins img[src*="service-massage"] {
     filter: sepia(0.28) saturate(1.1) brightness(0.98) contrast(1.03);
@@ -3388,10 +3072,6 @@ footer p {
     filter: sepia(0.2) saturate(0.82) hue-rotate(-6deg) brightness(1.01);
 }
 
-/* Nos soins text tiles: texture (2026-11-11). Film grain and a soft vignette, CSS only. Unlike the bands, the grain here is dark (black noise at 12%) and there
-   is no gold glow: a white grain or a glow lightens the brown and took the pale gold titles under 4.5:1 (3.4:1 measured), while a dark grain keeps the tile
-   at least as dark as before, so the contrast is unchanged. A soft dark vignette at the bottom (14%). Only the text tile gets it, the photo keeps its colours. */
-
 .soins .flex {
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -3399,11 +3079,6 @@ footer p {
     background-size: 240px 240px, 100% 100%;
     background-repeat: repeat, no-repeat;
 }
-
-/* Footer, redesigned (2026-11-11). The footer was a thin 200px strip: three icons 160px apart and one long line of small text, with no way to move around the page.
-   Now, centred on the header's brown-black, from top to bottom: the hand logo (the one of the hero; the text logo of the header was tried first) (the four menu links were tried and removed at the user's request),
-   the three social icons close together (44px tap targets), a fine gold hairline, then the legal lines: the year (2026), the address, and the phone number as a
-   tap-to-call link. A faint grain, like the other dark bands. The spacing follows the golden scale (0.618rem, 1rem, 1.618rem, 2.618rem). */
 
 footer {
     height: auto;
@@ -3466,10 +3141,6 @@ footer .social-icons a {
     text-align: center;
 }
 
-/* Back to top button (2026-11-11). Fixed at the bottom right, hidden on the first screen and shown by script.js after 80% of a screen of scrolling.
-   A 48px square (above the 44px tap minimum) with the 4px corners of the site's buttons, the header's brown-black with a fine pale-gold border so it stays visible
-   on the white, cream, brown and dark footer sections alike, a gold chevron that lifts on hover, and the chocolate brown (#4A241D, the colour of the form button) as the hover background. The scroll itself is the page's smooth scroll. */
-
 .to_top {
     position: fixed;
     right: 1.618rem;
@@ -3531,9 +3202,6 @@ footer .social-icons a {
     }
 }
 
-/* Footer: the address, the phone number and the copyright on one line (2026-11-11), separated by middle dots. Under 600px they stack
-   one above the other instead, so a narrow phone never breaks the address and leaves a lone word on the next line. */
-
 .footer_address,
 .footer_phone,
 .footer_copy {
@@ -3558,10 +3226,6 @@ footer .social-icons a {
         content: none;
     }
 }
-
-/* Certification card balanced with the photo (2026-11-11). From 1000px the card is 406 x 609px beside a dense photo, but its content was only 280px tall,
-   which left 164px of empty white above and below it. The content is scaled up so it fills about 62% of the card height (1 / golden ratio): a 48px badge,
-   the title at 2.05rem on one line, the text at 1.1rem and bigger figure tiles. The card keeps its size, and nothing changes below 1000px, where the card is narrower. */
 
 @media (min-width: 1000px) {
     .certificate_icon {
@@ -3600,10 +3264,6 @@ footer .social-icons a {
     }
 }
 
-/* Students photo: the top is cropped (2026-11-11). From 1000px the photo is shown at 480 x 460 (ratio 1.04 : 1) instead of its full 59 : 75 portrait (480 x 609),
-   cut from the top (object-position: bottom), so the windows and the ceiling above the faces go and the faces, the three certificates and the thumbs-up stay.
-   The card beside it stretches to the same, shorter height. Below 1000px (tablets and phones) the photo keeps its full portrait: the card is narrower there and needs more height than a cropped photo. */
-
 @media (min-width: 1000px) {
     .students_row .students_photo {
         height: auto;
@@ -3612,10 +3272,6 @@ footer .social-icons a {
         object-position: center bottom;
     }
 }
-
-/* Certification card, landscape (2026-11-11). From 1200px the students row uses the whole 1112px column, the one of every other section (edges at x=157
-   and x=1269 at 1440): the photo keeps its 480px and the card takes the rest, 584 x 460px (1.27 : 1, the square root of the golden ratio) instead of 406 x 460
-   (portrait). Between 1000 and 1199px the row keeps its 934px width and the card its 406px, because the column is not wide enough for a landscape card. */
 
 @media (min-width: 1200px) {
     .students_row {
@@ -3628,21 +3284,13 @@ footer .social-icons a {
     }
 }
 
-/* Certification card: square corners (2026-11-11, the user's call). The 12px radius taken from the Figma card is removed. */
-
 .formation_certificate {
     border-radius: 0;
 }
 
-/* Students photo: rounded corners (2026-11-11, the user's call). 12px instead of 3px, on the photo only: the Certification card beside it stays square. */
-
 .students_row .students_photo {
     border-radius: 12px;
 }
-
-/* Nous trouver: texture (2026-11-11). The same dark film grain (black noise at 12%) and soft dark vignette at the bottom (14%) as the Nos soins text tiles,
-   so the section is no longer a flat brown block that blends into the Contact section below it. A dark grain, not the white one of the Formation bands:
-   it keeps the section at least as dark as before, so the pale gold labels keep their contrast (a white grain lowers it). CSS only, no image file. */
 
 .nous_trouver {
     background-image:
@@ -3652,9 +3300,6 @@ footer .social-icons a {
     background-repeat: repeat, no-repeat;
 }
 
-/* Nous trouver: the blocks inside the section (the address block, its text column) carried their own flat brown background, which showed as a lighter rectangle
-   on top of the textured section. They are transparent now, so the texture runs behind all of the content. */
-
 .nous_trouver .localisation,
 .nous_trouver .container-localisation,
 .nous_trouver .info-localisation,
@@ -3663,14 +3308,9 @@ footer .social-icons a {
     background-color: transparent;
 }
 
-/* Nous trouver: the new menu link lands with the section just under the 63px fixed bar, like the Nos soins link */
-
 #nous_trouver {
     scroll-margin-top: 63px;
 }
-
-/* Anchors: every menu and page link lands with its section just under the 63px fixed bar (2026-11-11 link test). Only the Nos soins and Nous trouver anchors had
-   this, so the top of the Formation band, of Son parcours and of the Contact section hid under the bar. */
 
 #formation,
 #formation-details,
@@ -3678,20 +3318,11 @@ footer .social-icons a {
     scroll-margin-top: 63px;
 }
 
-/* Son parcours photo aligned with the paragraphs (2026-11-11). From 1000px the photo started at the top of the "Son parcours" title and ended at the bottom of the
-   last paragraph. It now spans the rows from the first paragraph to the last one (grid rows 2 to 6), so its top edge is level with the first line of the first
-   paragraph's box and its bottom edge with the end of the last paragraph; the title stays alone above the text. Between 768 and 999px it keeps its portrait ratio. */
-
 @media (min-width: 1000px) {
     .formation_bio_photo {
         grid-row: 2 / span 5;
     }
 }
-
-/* Savoir-faire, one idea per band (2026-11-11). The band tried to do three jobs at the same weight: introduce the training, give four credentials as boxed chips
-   (which looked clickable and were not) and offer two competing actions. Now the hierarchy is: the label and the title, one line saying what the training is,
-   one button, "Découvrir la formation", that scrolls to Son parcours (the next thing to read), and the four credentials as a quiet line of plain text under it.
-   The contact button that was moved under the programme list was then removed at the user's request. */
 
 .formation-hero .hero-title {
     margin-bottom: 1.618rem;
@@ -3724,10 +3355,6 @@ footer .social-icons a {
     margin-inline: 0.75em;
 }
 
-/* (The "Me contacter pour la formation" button under the programme box was removed at the user's request, 2026-11-11.) */
-
-/* Under 768px the four credentials stack one per line, without the dots, which would otherwise land at the start of the wrapped lines (the line needs about 750px) */
-
 @media (max-width: 767px) {
     .formation-hero .hero-credentials {
         flex-direction: column;
@@ -3740,15 +3367,9 @@ footer .social-icons a {
     }
 }
 
-/* "Découvrir la formation" (Savoir-faire) lands on the Formation band, the programme (#programme), with its top just under the 63px fixed bar like the other anchors.
-   It used to point at #formation-details, which starts with Son parcours. */
-
 #programme {
     scroll-margin-top: 63px;
 }
-
-/* Nos soins photos, warmer (2026-11-11, the user's request). The grade above is raised one step towards amber: more sepia on all four, a little more saturation back on the
-   massage and drainage photos so they do not look washed out, and the head spa hue turned a touch further towards warm so its lilac cast fades. Filters only. */
 
 .soins img[src*="service-massage"] {
     filter: sepia(0.42) saturate(1.2) brightness(0.98) contrast(1.03);
@@ -3766,16 +3387,8 @@ footer .social-icons a {
     filter: sepia(0.34) saturate(0.92) hue-rotate(-4deg) brightness(1.01);
 }
 
-/* Hero, desktop (2026-11-11, "is the hero too big?"). Same media query as the desktop hero above; phones and tablets are untouched.
-   1. The title fits on two lines ("Prenez soin de votre esprit" / "en prenant soin de votre corps") instead of four: the text column is capped so that it never reaches the
-      model's face, so the type is sized to that column (between 1.5rem and 2.15rem: 34px at 1440, about 32px at 1920) instead of widening the column.
-   2. The hand logo goes from 13rem (208px) to 8.75rem (140px).
-   3. The button has the size of the other buttons of the page: 14px text, about 50px tall, instead of 273 x 69px.
-   4. (An 88%-of-the-screen height, so the top of Philosophie would peek in, was applied and removed at the user's request: the hero is the full screen height again.) */
-
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-p1 {
-        /* the size follows the text column (the same cap as above, divided by 12.9: the width of the longer line in em), so it stays on two lines at every desktop width */
         font-size: clamp(1.5rem, min(2.4vw, calc((44vw - max(24px, (100vw - 1112px) / 2) - 1.5rem) / 12.9)), 2.15rem);
     }
 
@@ -3797,16 +3410,9 @@ footer .social-icons a {
     }
 }
 
-/* Nos soins title block: more white space below the title (2026-11-11). The block had 43px under "L'essentiel du bien-être" (70px above the label); it now has
-   2.618rem + 1.618rem = 68px, about the same as the space above, so the title sits centred in its band. */
-
 #soins_header {
     padding-bottom: 4.236rem;
 }
-
-/* Nos soins title block on white (2026-11-11, the user's request). The dark photo and its overlay are removed; the block is white like the Immersion header, with the
-   dark-on-light type of the other white sections: label in --gold-on-light (4.9:1), title in black, the italic words in --gold-numeral-on-light (4:1, large text).
-   The photo file asset/soins-header.jpg is no longer used. */
 
 #soins_header {
     background-color: #fff;
@@ -3826,21 +3432,12 @@ footer .social-icons a {
     color: var(--gold-numeral-on-light);
 }
 
-/* (The gold line at the bottom of Philosophie was removed at the user's request, 2026-11-11: the cream Nos soins header now separates the two sections.) */
-
-/* Nos soins title centred (2026-11-11, the user's request). Same title, label and colours; only the alignment changes, like Philosophie and the Formation bands.
-   It was left-aligned on the 1112px column from 768px. */
-
 #soins_header .section_label,
 #soins_header .section_title {
     width: auto;
     margin-inline: auto;
     text-align: center;
 }
-
-/* Nos soins header on cream paper (2026-11-11, the user's request: a texture or a cream background). The same paper as the FAQ section and the programme band: a fine dark grain
-   (5%, 240px tile) on a vertical gradient from #fbf8f1 to #f6f1e7. It also separates the header from the white Philosophie section above it. The text colours are unchanged
-   (contrast re-measured on the cream). */
 
 #soins_header {
     background-color: #f9f5ec;
@@ -3851,15 +3448,9 @@ footer .social-icons a {
     background-repeat: repeat, no-repeat;
 }
 
-/* On the cream the label gold (#8F6B14) measured 4.4:1, just under 4.5:1 for small text, so it is darkened one step here */
-
 #soins_header .section_label {
     color: #7F5E10;
 }
-
-/* Nos soins header, part of the tile stack (2026-11-11, the user found it disconnected from the tiles). It takes the warm brown of the tile text panels (--card-color-primary,
-   #765550) with the same dark grain (black noise at 12%) and soft dark vignette at the bottom, so it reads as one more tile; the title stays centred, on the seam of the first
-   tile. Text: label and italic words in the pale gold of the tile titles (#E8D5A3, 4.5:1 on this brown), the title in white. The cream paper version is replaced. */
 
 #soins_header {
     background-color: var(--card-color-primary);
@@ -3883,9 +3474,6 @@ footer .social-icons a {
     color: #E8D5A3;
 }
 
-/* Nos soins title left-aligned again (2026-11-11, the user's request): on the left edge of the 1112px column from 768px, like the other section headers (x=157 at 1440).
-   It stays centred on phones. The brown tile background is kept. */
-
 @media (min-width: 768px) {
     #soins_header .section_label,
     #soins_header .section_title {
@@ -3894,10 +3482,6 @@ footer .social-icons a {
         text-align: left;
     }
 }
-
-/* Nos soins banner, decoration on the right (2026-11-11). The brand drawing of the hands with their rays (the one of the Immersion section, asset/BE CHILL illu.png) as a
-   pale-gold mask at 30% (the same crop as in Immersion), sitting on the right edge of the 1112px column and centred vertically in the band, so the empty right side of the
-   brown banner is filled and the drawing faces the title. Decorative only (a pseudo-element, so it is not read out) and hidden on phones, where the title is centred. */
 
 @media (min-width: 768px) {
     #soins_header {
@@ -3920,28 +3504,16 @@ footer .social-icons a {
     }
 }
 
-/* Nos soins, a more classic chocolate (2026-11-11, the user's request). The rosy brown #765550 of the header and of the four tile text panels is replaced by a deeper, warmer
-   cocoa, #5B392D, with no pink in it (candidates tried: #4A2F27 espresso, too dark next to the photos, and #6A4535 mocha, slightly orange). Contrast: pale gold #E8D5A3 7:1,
-   white 10.2:1 (it was 4.5:1 and 6.6:1). The grain and the vignette stay. Only the Nos soins block changes; the other brown sections keep #765550. */
-
 #soins_header,
 .soins .flex {
     background-color: #5B392D;
 }
-
-/* Header logo, smaller on desktop (2026-11-11, "too big"). Its width was 60% of the centre cell, so it grew with the screen (116px at 1440, 156px at 1920) and at 1920
-   it even made the bar taller (72px instead of 63px). From 1000px it is now a fixed 5.5rem (88px wide, 31px tall), so the bar stays 63px at every width. Tablets and phones
-   keep their 60 to 65px logo. */
 
 @media (min-width: 1000px) {
     .header_hand_logo {
         width: 5.5rem;
     }
 }
-
-/* Nos soins header and tile panels: the colour and the texture of the Certification band (2026-11-11, the user's request): the brown #765550 (--card-color-primary), the white
-   film grain at 10%, a warm gold glow at the top centre (16%) and a dark vignette at the bottom (18%). This replaces the cocoa #5B392D and the dark grain used a moment ago.
-   The texture was then halved at the user's request (grain 5%, glow 7%, vignette 10%). The pale gold text had less contrast than on the cocoa and the dark grain. */
 
 #soins_header,
 .soins .flex {
@@ -3953,10 +3525,6 @@ footer .social-icons a {
     background-size: 240px 240px, 100% 100%, 100% 100%;
     background-repeat: repeat, no-repeat, no-repeat;
 }
-
-/* Savoir-faire credentials, better styled (2026-11-11, the user's request). The four facts were a plain line of pale-gold text with dots. They are now a framed strip: a fine
-   gold line above and below (35%), the four items in uppercase, 14px, tracking 0.14em, with a thin vertical gold divider between them (25%) and generous padding; on hover
-   nothing happens (they are not links). Under 1000px they stack (four across need about 870px), one per line, separated by thin horizontal lines. */
 
 .formation-hero .hero-credentials {
     display: flex;
@@ -4011,15 +3579,11 @@ footer .social-icons a {
     }
 }
 
-/* The text block of the band is capped at 32rem; the strip needs the width of its four items, so the cap is lifted from 1000px (the title and the line keep their own limits) */
-
 @media (min-width: 1000px) {
     .formation-hero .hero-overlay {
         max-width: min(62rem, 100%);
     }
 }
-
-/* On very narrow phones the longest credential may wrap inside the strip */
 
 @media (max-width: 379px) {
     .formation-hero .hero-credentials span {
@@ -4027,8 +3591,6 @@ footer .social-icons a {
         letter-spacing: 0.1em;
     }
 }
-
-/* Credentials strip: a closed frame (2026-11-11). The strip only had lines above and below; the left and right edges now have the same fine gold line, so it is a full box. */
 
 .formation-hero .hero-credentials {
     border: 1px solid rgba(232, 213, 163, 0.35);
@@ -4040,31 +3602,19 @@ footer .social-icons a {
     }
 }
 
-/* "Découvrir la formation": no arrow (2026-11-11, the user's request). The button keeps its white fill, text and hover. */
-
 .formation-hero .hero-button::after {
     content: none;
 }
 
-/* Nos soins: a separation line between the header and the first tile (2026-11-11, the user's request): a fine pale-gold line (1px, 35%, the colour of the credentials frame)
-   across the full width, along the bottom edge of the header. */
-
 #soins_header {
     border-bottom: 1px solid rgba(232, 213, 163, 0.35);
 }
-
-/* Nos soins banner drawing, further left (2026-11-11, the user's request): it was on the right edge of the 1112px column; it now sits 9rem (144px) further in, so it is no longer
-   against the edge of the column. Same size and colour. */
 
 @media (min-width: 768px) {
     #soins_header::after {
         right: calc(max(1.5rem, (100% - 1112px) / 2) + 9rem);
     }
 }
-
-/* Header "Contact" button, restyled (2026-11-11, "class and pro"). It was bare white text. It is now an outlined button in the language of the site: a 1px pale-gold border (60%),
-   pale-gold uppercase text (14px, weight 500, tracking 0.14em), 4px corners, 44px tall, and on hover or keyboard focus a solid gold fill (#FFD074) with the header's dark brown
-   text, with a short transition. The gold ring on focus is the one of the dark sections. */
 
 .contact-btn {
     min-height: 44px;
@@ -4102,9 +3652,6 @@ footer .social-icons a {
     }
 }
 
-/* Header "Contact" button in the heading font (2026-11-11, the user's request): Bodoni Moda, the serif of the section titles, instead of DM Sans. A little larger (15px) and
-   less spaced (0.1em) than the sans version, because the thin strokes of a high-contrast serif need the room to stay readable at this size. */
-
 .contact-btn {
     font-family: var(--font-heading);
     font-size: 0.9375rem;
@@ -4112,17 +3659,11 @@ footer .social-icons a {
     letter-spacing: 0.1em;
 }
 
-/* Header "Contact" button, not uppercase (2026-11-11, the user's request): the serif reads best in normal case ("Contact"). With no capitals the tracking is dropped to 0.02em and
-   the size raised to 17px (the serif's lowercase is small at 15px). */
-
 .contact-btn {
     text-transform: none;
     font-size: 1.0625rem;
     letter-spacing: 0.02em;
 }
-
-/* Nos soins photos: no filters (2026-11-11, the user's request). Both colour grades above (the first and the warmer one) are cancelled, so the four photos show in their own
-   colours. The grade blocks are left in place so it is easy to bring one back: delete this rule. */
 
 .soins img,
 .soins img[src*="service-massage"],
@@ -4132,31 +3673,19 @@ footer .social-icons a {
     filter: none;
 }
 
-/* Header "Contact" button, no border (2026-11-11, the user's request): the thin gold outline is removed, so at rest it is gold text on the dark bar; the gold fill with dark text on
-   hover and keyboard focus is unchanged. */
-
 .contact-btn,
 .contact-btn:hover,
 .contact-btn:focus-visible {
     border: 0;
 }
 
-/* Nos soins, last photo (Visage anti-âge) placed lower in its box (2026-11-11, the user's request): the picture is shifted down inside the tile, so the top of the photo shows
-   (the hand and the forehead) and a little of the bottom (the fingers) is cropped. Same tile size and crop ratio; only object-position changes, from the centre (50% 50%)
-   to 50% 8%. */
-
 .soins img[src*="service-soin-visage"] {
     object-position: 50% 8%;
 }
 
-/* "Réserver" buttons of Nos soins: no arrow (2026-11-11, the user's request). The four buttons keep their white fill, text and gold hover. */
-
 .soins .flex a::after {
     content: none;
 }
-
-/* Savoir-faire: the button is the last element of the band (2026-11-11, the user's request). The order is now label, title, line, credentials, button. The space between the line and
-   the credentials is 2.618rem (the credentials' top margin, the line's bottom margin is dropped), and the button sits 2.618rem under the credentials. */
 
 .formation-hero .hero-lead {
     margin-bottom: 0;
@@ -4166,18 +3695,11 @@ footer .social-icons a {
     margin-top: 2.618rem;
 }
 
-/* Tablets (768 to 999px): the four credentials are stacked there, so the content is as tall as the band (3px above, 0px below at 768px). The band gets 4.236rem of padding
-   above and below and grows with its content. */
-
 @media (min-width: 768px) and (max-width: 999px) {
     .formation-hero {
         padding-block: 4.236rem;
     }
 }
-
-/* Savoir-faire: the same white space above and below the content (2026-11-11, the user's request). The band split its free space 1 : 1.618 above : below (52px above the
-   label, 80px below the button at 1440) and its phone padding was 4.2rem above and 6.8rem below (70px / 109px). Now both are equal: the free space is split 1 : 1 on desktop,
-   and the padding is 4.236rem on both sides on phones and tablets. */
 
 .formation-hero::before,
 .formation-hero::after {
@@ -4189,17 +3711,6 @@ footer .social-icons a {
         padding-block: 4.236rem;
     }
 }
-
-/* Nos soins, tile layout (2026-11-11, the user's request "more pro, more classy and fitting the other sections"). Colours, photos, tile sizes (1.618 : 1) and the Réserver
-   button are unchanged. What changes is where the text sits and how it is built:
-   - From 768px the text of every tile sits on the 1112px column used by all the other sections and is mirrored around the centre line: a tile with the text on the left
-     starts on the column's left edge (the same x as the section title), a tile with the text on the right ends on the column's right edge, and the gap to the photo is the same
-     (3.75rem) on both sides. Before, the text hugged the outer page edge in two tiles and the photo in the other two. Percentages resolve against the full row, so
-     50% - 556px is exactly (row width - 1112px) / 2 with no scrollbar error.
-   - The old stack of margins and paddings (40 + 20px on the title and paragraph, 60px on the button) is replaced by one padding on the tile, so title, paragraph and button
-     share one left edge.
-   - (The fine pale-gold rule above each title was added and then removed at the user's request.) The paragraph keeps a 30rem measure
-     (31rem = 496px = half the column minus the 3.75rem gap, about 52 characters). Phones: same structure on the 24px gutter, paragraph raised from 14px to 16px. */
 
 .soins .flex h3,
 .soins .flex p,
@@ -4220,9 +3731,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) {
-    /* Photo and text are exactly one half each (border-box, so the text panel's padding no longer eats into the photo: above about 2000px the photo stayed at its
-       1000px file width and the text panel took the rest). */
-
     .soins img,
     .soins .flex {
         flex: 0 0 50%;
@@ -4247,26 +3755,14 @@ footer .social-icons a {
     }
 }
 
-/* Nos soins: no line under the header (2026-11-11, the user's request). Cancels the separation line added earlier; the header and the first tile now meet directly. */
-
 #soins_header {
     border-bottom: 0;
 }
-
-/* Chocolate with less rose (2026-11-11, the user's request "remove a bit of the rosy tint"): the brown token goes from #765550 (hue 8 degrees) to #76564A (hue 16 degrees), the same
-   lightness, so it is a little less pink and a little more brown. Contrast is unchanged (pale gold #E8D5A3 4.52:1, was 4.54; white 6.56:1, was 6.59). It is the token, so every
-   section that uses it (Nos soins, Son parcours, Certification, Nous trouver) changes together and the page keeps one brown. Contact keeps its own taupe #735f52. */
 
 :root {
     --card-color-primary: #76564A;
 }
 
-/* Nos soins on white and gold (2026-12-06, the user's request after the client's feedback: white and gold lead, brown steps
-   back). TEST on this section only: the header is cream paper (#faf8f3), the four text tiles are white, the type is dark
-   brown (#4A241D) with gold accents, the grain, glow and vignette are gone, and the Reserver button is dark brown with a gold
-   hover like the Contact button. The photos, the 1.618:1 tiles and the mirrored layout are unchanged. To go back to the
-   brown, delete this block. Gold on light uses the tokens that pass contrast: #7F5E10 for the small label on cream (about
-   5.4:1), #A07A22 for the large italic words (4:1, large text). */
 #soins_header {
     background-color: #faf8f3;
     background-image: none;
@@ -4316,13 +3812,6 @@ footer .social-icons a {
     color: #4A241D;
 }
 
-/* White and gold, step 2 (2026-12-07, the user's request: the other brown sections take the cream of the Nos soins banner, so they stay
-   distinct from the whiter sections). One block, so deleting it brings the browns back.
-   1. Son parcours, Certification, Nous trouver and Contact are cream paper #faf8f3 (no grain, glow or vignette), with the type of the
-      Nos soins banner: label #7F5E10, title #4A241D, italic words #A07A22, body #5E4F44. The header and the footer stay dark.
-   2. The page now alternates white and cream: Immersion (white), Savoir-faire (photo), Son parcours (cream), Programme (white),
-      Certification (cream), FAQ (white, was cream), Nous trouver (cream), Avis (white), Contact (cream), footer (dark). The FAQ list keeps its
-      white box, now with a fine border since the section is white. */
 .formation_band_bio,
 .formation_band_students,
 .nous_trouver,
@@ -4422,10 +3911,6 @@ footer .social-icons a {
     border: 1px solid rgba(44, 40, 34, 0.1);
 }
 
-/* Nos soins tiles centred (2026-12-07, the user's request: the text centred in each box, left and right). From 768px the text block (31rem = 496px,
-   the paragraph measure) sits in the middle of its half with the same padding on both sides, and vertically with equal free space above and below (it was
-   1 : 1.618), for the four tiles. The title, paragraph and button still share one left edge. This replaces the 1112px-column mirroring of 2026-11-11. */
-
 @media (min-width: 768px) {
     .soins .flex,
     .soins.flex_reverse .flex {
@@ -4437,28 +3922,14 @@ footer .social-icons a {
         flex-grow: 1;
     }
 
-    /* Tablet check (2026-12-07): the 60px minimum left the text only 257px wide at 768px and broke "anti-/âge"; the minimum is the 2.618rem step (42px)
-       and the titles are balanced, so "Soins visage & anti-âge" breaks as "Soins visage" / "& anti-âge". */
     .soins .flex h3 {
         text-wrap: balance;
     }
 }
 
-/* Nos soins: no brown strip between a photo and its text panel (2026-12-07). The .soins row kept the old brown behind the tiles, which showed as a
-   thin line under each photo on phones (and between tiles on desktop) once the panels turned white. The row is white too. */
 .soins {
     background-color: #fff;
 }
-
-/* Tablet fixes and the Head Spa photo (2026-12-07, the user's request after the tablet check).
-   1. Head Spa photo: the subject (the hair under the arch) sat at 68% of the 1000px file, so it looked pushed to the right of its box and the 4:3 file only
-      leaves vertical slack, so object-position could not move it. A new file asset/service-head-spa-centered.jpg (700 x 433, the 1.618 : 1 of the tile) is cut
-      from the right side of the original with the subject in the middle; index.html uses it. The original file stays in asset/.
-   2. Nos soins on tablets (768 to 1099px): the four tiles have the same height (the tallest one, the last text), so the rows line up. The two row wrappers
-      become `display: contents` and the container is a grid with one header row and four equal rows.
-   3. Son parcours photo on tablets (768 to 999px): it keeps its portrait 1 : 1.618 but sits in the free space beside the text on the golden ratio
-      (0.382 above, 0.618 below, as the Immersion photo does) instead of leaving a blank column under it. The shadow moves from the box to the image.
-   4. Certification card title and text are balanced, so "Certification Be Chill" breaks as "Certification / Be Chill" and the text has no one-word last line. */
 
 @media (min-width: 768px) and (max-width: 1099px) {
     .soins_container {
@@ -4509,10 +3980,6 @@ footer .social-icons a {
     text-wrap: balance;
 }
 
-/* Buttons in the gold of the titles (2026-12-07, the user's request: the buttons take the colour of "de l'âme", "du bien-être"). The Réserver buttons of Nos soins,
-   "Nous trouver" and "Envoyer le message" use var(--gold-numeral-on-light) (#A07A22, the italic words) with white text, instead of dark brown. Known cost: white on
-   #A07A22 is 3.9:1 for 14px text (4.5:1 is the target); #8F6B14 (--gold-on-light) would pass at 4.9:1 but is not the colour of the titles. The hover stays the light
-   gold with dark brown text. The dark header and the Savoir-faire band keep their own buttons. */
 .soins .flex a,
 .nous_trouver .btn.cta,
 .contact-form button {
@@ -4532,8 +3999,6 @@ footer .social-icons a {
     color: #4A241D;
 }
 
-/* Buttons in the darker gold (2026-12-07, the user's request). The title gold #A07A22 gave 3.9:1 with white text, so the buttons use --gold-on-light (#8F6B14, 4.9:1 with
-   white). The italic title words keep #A07A22. Hover stays the light gold with dark brown text. */
 .soins .flex a,
 .nous_trouver .btn.cta,
 .contact-form button {
@@ -4551,10 +4016,6 @@ footer .social-icons a {
     border-color: #FFD074;
 }
 
-/* Savoir-faire back to the designers' layout (2026-12-07, the user's choice after the tile): a full-width photo band with the text centred over it, as in the Figma
-   frames, with the designers' photo (asset/formation 1.png: the practitioner standing and clients lying in candlelight) instead of the Toa Heftiba hands. To fit the light
-   sections better than the old band: no grain or glow, a lighter warm overlay (46% of the header brown-black, was 60% at first and 84% plus texture before; 42% put the gold text at 4.1 to 4.3:1 on the brightest 2% of the photo, 46% keeps it above 4.5:1), the button in the darker gold like the
-   other buttons (#8F6B14, white text), and the focus ring stays light gold here because the band is dark. The tile version of this section is in git (f0945ad). */
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.6), rgba(19, 10, 5, 0.6)), url("asset/savoir-faire-huile.jpg");
     background-size: cover;
@@ -4562,8 +4023,6 @@ footer .social-icons a {
     background-repeat: no-repeat;
 }
 
-/* Credentials as separate pills (2026-12-07, the user's request: a gap between the pills): the frame is gone, each item is its own cream pill with dark-brown text
-   (about 12:1), a 0.382rem radius and a 0.618rem gap (golden scale), no dividers. Four across from 1000px, stacked below. */
 .formation-hero .hero-credentials {
     gap: 0.618rem;
     background: none;
@@ -4605,8 +4064,6 @@ footer .social-icons a {
     --focus-ring: #4A241D;
 }
 
-/* Savoir-faire: the yellow text in the gold of the titles (2026-12-07, the user's request). The titles' gold on the light sections is #A07A22 (italic words) and #7F5E10 (labels), but those
-   give only 2.7:1 on the dark photo, so the same hue is taken lighter: italic words #D4A53F (3.3:1 against the brightest 2% under the title, large text) and the label #E3C171 (4.9:1). */
 .formation-hero .hero-tag {
     color: #E3C171;
 }
@@ -4615,8 +4072,6 @@ footer .social-icons a {
     color: #D4A53F;
 }
 
-/* Savoir-faire taller (2026-12-07, the user's request). Desktop: min-height 45rem (720px; was 567px at 1440, x1.27 = a step of sqrt(phi)); the free space is still split equally
-   above and below by the ::before / ::after spacers. Phones and tablets: padding-block 6.854rem (110px) instead of 4.236rem (68px), so the band grows by about 84px. */
 @media (min-width: 1000px) {
     .formation-hero {
         min-height: 45rem;
@@ -4628,14 +4083,6 @@ footer .social-icons a {
         padding-block: 6.854rem;
     }
 }
-
-/* Design pass (2026-12-07, the user's request: better placement, coherence of positions and type sizes, bigger hero text, regular alignment between sections).
-   Audit at 1440px found: the hero text at 34px with a 100-weight subtitle and a 14px button; section padding 96/120 (Philosophie), 60/99 (Immersion) and 72/110 (Contact)
-   against 110/110 elsewhere; the Immersion numerals centred in their column (left edge 187 to 193px, the title at 164px); half of the titles in pure black and half in the
-   dark brown #4A241D; body text #8A7A6A on white (4.2:1) next to #5E4F44 elsewhere; line heights from 1.0 to 2.0 in the same kind of paragraph. Rules:
-   - titles all #4A241D, body copy on light sections #5E4F44 (7.8:1);
-   - every full section has the same padding above and below (110px desktop, 68px phone: 6.854rem / 4.236rem of the golden scale);
-   - numerals and text share the left edge of the 1112px column. */
 
 .philo_container h2,
 .immersion_header h2,
@@ -4666,7 +4113,6 @@ footer .social-icons a {
         padding-top: 6.854rem;
     }
 
-    /* the numerals start on the column edge, like the section title and label (they are flex items centred in their column) */
     .immersion_num {
         justify-content: flex-start;
     }
@@ -4694,10 +4140,6 @@ footer .social-icons a {
         padding-bottom: 43px;
     }
 }
-
-/* Hero, bigger text (2026-12-07, the user's request "all the text should be bigger"). Desktop: the title column may now reach 53% of the width (the model's face starts at about
-   57%), title up to 2.9rem (46px; was 2.15rem), subtitle 1.5rem at weight 300 (was 20px at weight 100, which is too thin over the photo), button 16px (was 14px), logo 10.5rem.
-   Phones: subtitle 20px at weight 300 (was 18px at 100), button 17px; the title keeps its 4 lines. */
 
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-p1 {
@@ -4735,23 +4177,17 @@ footer .social-icons a {
     }
 }
 
-/* Same dark brown for the item titles of Immersion and the FAQ questions (they were pure black next to #4A241D section titles) */
 .immersion_texte h3,
 .faq-item summary {
     color: #4A241D;
 }
 
-/* Immersion item text on phones: 16px like the other body text on phones (it was 14px, the smallest paragraph of the page; 17.6px on desktop) */
 @media (max-width: 767px) {
     .immersion_texte p {
         font-size: 1rem;
         line-height: 1.65;
     }
 }
-
-/* Type sizes made consistent (2026-12-07, the user agreed to the proposal after the size audit). Three tiers on desktop (768px and up): intro paragraphs 20px (Philosophie,
-   Savoir-faire), body copy 19.2px (Immersion, the eight steps, FAQ answers; Nos soins, Son parcours, addresses and reviews already were), main buttons 16px like the hero
-   button. Under 768px the body keeps 16px and the intro 17.6px, only the buttons go to 16px. Notes (hours note, small print) stay at 16px. */
 
 .soins .flex a,
 .nous_trouver .btn.cta,
@@ -4772,10 +4208,6 @@ footer .social-icons a {
     }
 }
 
-/* Hero text block (logo, small line, title, subtitle, button) centred higher on desktop (2026-12-07, the user: it looked too low). The block was centred in the area under the
-   header (63px bar) with 95px above and 48px below, i.e. its centre sat at 52.6% of the hero height. The padding is now 79px above and 79px + 10vh below, which puts the block's
-   centre at 45% of the hero height (a little above the geometric centre, as the eye reads it). */
-
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-container {
         padding-top: calc(63px + 1rem);
@@ -4783,8 +4215,6 @@ footer .social-icons a {
     }
 }
 
-/* Hero back to the left-aligned layout like javier-suarez (2026-12-07, the user: "ok" after the comparison): the centred trials are removed; text on the left over a horizontal gradient
-   (dark on the text side, light on the face side), a bigger title, photo at 50% 31%. Desktop only (same media query as the hero above); phones keep their centred layout. */
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-container {
         background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.05) 75%), url("asset/hero-poster.webp");
@@ -4800,19 +4230,16 @@ footer .social-icons a {
         line-height: 1.1;
     }
 
-    /* hand logo centred above the title: its centre sits at 2.4 times the title size from the text edge, a little left of the middle of the widest line (3.33 looked too far right) */
     .hero-container .logo_typo {
         align-self: flex-start;
         margin-left: calc(var(--hero-title-size) * 2.4);
         transform: translateX(-50%);
     }
 
-    /* text column 44% of the width, so the title takes 4 lines and stays clear of the nose (a 56% column put the second line on the nose; the face starts at about 57%) */
     .hero-container > *:not(.hero-video) {
         max-width: min(40rem, 44vw);
     }
 
-    /* subtitle on two lines ("Massage personnalisé &" / "rituels de bien-être à Uccle") */
     .hero-container .hero-p2 {
         max-width: 25rem;
         text-wrap: balance;
@@ -4827,35 +4254,23 @@ footer .social-icons a {
     line-height: 1.3;
 }
 
-/* Hero subtitle hidden for now (2026-12-07, the user: "masque-le pour le moment"). The text stays in index.html; delete this rule to show it again. */
 .hero-container .hero-p2 {
     display: none;
 }
 
-/* TRIAL (2026-12-07, the user: "essaie 1 et 3 en même temps pour comparer"): the two hidden hero texts shown twice, to compare.
-   Option 1: `.hero-note`, one line at the bottom left of the hero (desktop, on the text edge), under the button on phones.
-   (Option 3, the sentence in Philosophie, was removed at the user's request, so option 1 stays.) */
-
-/* The hero line sits right under the title, above the button, at every width (2026-12-07, the user: "mets la phrase en dessous du titre"; it was under the logo before): flex order logo, title, line, button.
-   Left-aligned on the text edge on desktop, centred on phones. */
 .hero-container .logo_typo { order: 0; }
 .hero-container .hero-p1 { order: 1; }
 .hero-container .cta1 { order: 3; }
-
-/* The place goes on its own second line at every width (2026-12-07, the user: "Uccle, Belgique en deuxième ligne"); it was on one line with a dot on desktop. */
 
 .hero-container .hero-p2 {
     font-family: 'Jost', sans-serif;
 }
 
-/* Hero button in lower case (2026-12-07, the user: "utilise des minuscules pour le bouton"): "S'offrir un instant" as written in the HTML, no uppercase transform, tracking 0.01em (it was 0.12em for capitals). */
 .hero-container .cta1 {
     text-transform: none;
     letter-spacing: 0.01em;
 }
 
-/* Other buttons in lower case too (2026-12-07, the user: "pareil pour les autres boutons"): Réserver (x4), Découvrir la formation, Nous trouver, Envoyer le message, like the hero button;
-   tracking 0.01em instead of the 0.12em made for capitals. The header Contact button was already in normal case. */
 .soins .flex a,
 .soins_container .flex a,
 .formation-hero .hero-button,
@@ -4865,8 +4280,6 @@ footer .social-icons a {
     letter-spacing: 0.01em;
 }
 
-/* Header "Contact" like the other buttons (2026-12-07, the user: "pareil pour Contact dans le header"): it was already in normal case, so what changes is the type: DM Sans 16px weight 500, tracking 0.01em
-   (it was Playfair Display 17px, the heading font). Colours (pale gold, gold fill on hover) unchanged. */
 .contact-btn {
     font-family: "DM Sans", sans-serif;
     font-size: 1rem;
@@ -4874,9 +4287,6 @@ footer .social-icons a {
     letter-spacing: 0.01em;
 }
 
-/* Desktop navbar (2026-12-07, the user: links in the header on desktop, "option 2": logo on the left, links and Contact on the right; the burger stays below 1000px).
-   From 1000px: the burger is hidden and the same `nav#burgerMenu` (Accueil, Services, Formations, Nous trouver) becomes an inline list; the last item (Contact) is hidden there because the
-   Contact button on the right does the job. The header content sits on the same 1112px column as the sections (157px at 1440). Phones and tablets are untouched. */
 @media (min-width: 1000px) {
     header {
         padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
@@ -4951,8 +4361,6 @@ footer .social-icons a {
     }
 }
 
-/* Header "Contact" lighter and white (2026-12-07, the user: "diminue la font-weight de contact et mets-le en blanc comme Be Chill"): weight 300 (was 500) and `#fff` (was pale gold `#E8D5A3`),
-   the colour of the "Be Chill" logo next to it; the gold fill with dark text on hover and focus is unchanged. */
 .contact-btn {
     font-weight: 300;
     color: #fff;
@@ -4963,8 +4371,6 @@ footer .social-icons a {
     color: #130a05;
 }
 
-/* TRIAL (2026-12-07, the user: "essaie avec le logo au milieu"): desktop navbar with the logo centred, the links on the left and Contact on the right (option 1 of the earlier proposal).
-   The two sides are `flex: 1` so the logo is on the exact centre. Revert: delete this block (logo left, links and Contact right come back). */
 @media (min-width: 1000px) {
     .header_aside-left {
         order: 0;
@@ -4984,8 +4390,6 @@ footer .social-icons a {
     }
 }
 
-/* Navbar details (2026-12-07, the user's requests): the "Be Chill" logo is a link to the top of the page (`a.header_logo_link`, `href="#top"`, at every width); on desktop the "Accueil" link is hidden
-   (the logo does the job; it stays in the burger menu of tablets and phones) and the links are in Jost weight 300 (was DM Sans 400). */
 .header_logo_link {
     display: flex;
     align-items: center;
@@ -5015,7 +4419,6 @@ footer .social-icons a {
     }
 }
 
-/* Navbar links without underline on hover (2026-12-07, the user's request): only the colour changes to gold `#FFD074` (hover and keyboard focus); the 1px gold border-bottom is removed. */
 @media (min-width: 1000px) {
     .burger-menu a,
     .burger-menu a:hover,
@@ -5025,9 +4428,6 @@ footer .social-icons a {
     }
 }
 
-/* Header in the hero button colour from the start (2026-12-07, the user: "oublie l'en-tête transparent et mets-le directement dans la couleur du bouton"): the immersive transparent header
-   (version B) is dropped; the header is always the solid `#2C2822`, the `.cta1` background, and so is the burger menu panel on tablets and phones. On desktop the links panel stays transparent
-   (the links sit directly on the header). */
 header {
     background-color: #2C2822;
 }
@@ -5043,8 +4443,6 @@ header {
     }
 }
 
-/* Navbar audit fixes (2026-12-07, the user: "fais tout"): the burger is a real <button> (reset of the native look), the header is 63px at every width (the hero padding and scroll-margin-top use 63),
-   Contact is in Jost 300 like the links, the current section's link is gold (`aria-current="location"`, set by script.js), and a fine pale-gold line closes the header. */
 .header_burger-btn {
     background: none;
     border: 0;
@@ -5081,7 +4479,6 @@ header {
     color: #130a05;
 }
 
-/* Header Contact in the same cream as the links (2026-12-07, the user: "oui"): `#FAF8F3` instead of pure white; hover and focus keep the gold fill with dark text. */
 .contact-btn {
     color: #FAF8F3;
 }
@@ -5099,24 +4496,11 @@ header {
     color: #130a05;
 }
 
-/* Tagline in the navbar (2026-12-07, the user: "massage personnalisé... dans la nav à droite du logo"): desktop only from 1200px (it needs about 300px between the centred logo and Contact),
-   absolutely placed to the right of the logo so the logo stays centred; a fine vertical line separates it from the logo. Hidden below 1200px (burger and narrow desktops). */
-
 @media (min-width: 1200px) {
     .header_center {
         position: relative;
     }
 }
-
-/* Uccle moved to the navbar (2026-12-07, the user: "bouge aussi Uccle"): "Uccle · Belgique" is a second line under the tagline (small, pale gold at 80%, tracking .08em); the hero no longer has the line. */
-
-/* Uccle after "Nous trouver" (2026-12-07, the user: "c'est trop en deux lignes, mets Uccle Belgique après Nous trouver"): the tagline is back to one line; "Uccle · Belgique" is a plain text (not a link)
-   right after the navbar links, from 1200px, pale gold uppercase 14px with a fine vertical line before it. The second-line rules above no longer apply (the span is gone). */
-
-/* Navbar polish (2026-12-07, the user: "fais appel au frontend et UX skill pour améliorer la nav"; front-end audit):
-   (1) "Uccle · Belgique" tracking .05em so the left half is less crowded and the gaps either side of the logo are close (about 30px);
-   (2) a 0.2s colour transition on links and Contact (none with prefers-reduced-motion);
-   (3) the tagline and the place, hidden below 1200px, are shown as a small note at the foot of the burger menu panel (tablets and phones), so the sentence and the city are not lost on small screens. */
 
 .burger-menu a,
 .contact-btn {
@@ -5130,7 +4514,6 @@ header {
     }
 }
 
-/* The global `button:hover` fill (gold) must not colour the burger now that it is a <button> (2026-12-07). */
 .header_burger-btn,
 .header_burger-btn:hover,
 .header_burger-btn:active {
@@ -5139,23 +4522,15 @@ header {
     box-shadow: none;
 }
 
-/* Audit fixes (2026-12-07, the user: "corrige les trois points"): review signatures darker (`#8A7A6A` on white measured 4.14:1, now `#5E4F44`, about 7.8:1); the Nous trouver section button reads
-   "Itinéraire" in the HTML (it opens Google Maps directions, and the navbar link of the same name goes to the section). The page content is wrapped in <main id="main"> (no style change). */
 .review-card span {
     color: #5E4F44;
 }
 
-/* Same cause in the rating row under the reviews: "15 avis vérifiés" (`#8A7A6A`, 4.14:1) and "/5" (`#777`, 4.48:1) are `#5E4F44` too; the gold stars (3.96:1) are a graphic that carries meaning (3:1 is the bar), left as is. */
 .reviews_rating .avis,
 .reviews_rating strong span {
     color: #5E4F44;
 }
 
-/* Tagline and "Uccle · Belgique" removed from the navbar (2026-12-07, the user: "enlève de la barre"): the two paragraphs are deleted from the header HTML; their CSS above is now unused.
-   The burger panel keeps its small note (tablets and phones) until the new place is decided. */
-
-/* "Belgique" added to the footer address (2026-12-07, the user: option with the city in the footer): "Chaussée d'Alsemberg 842, 1180 Uccle · Belgique" is longer, so the legal line breaks out of the 40rem
-   footer column from 600px and stays on one line (the logo and icons keep the narrow column). Phones stack it as before. */
 @media (min-width: 600px) {
     .footer_legal {
         width: min(100vw - 3rem, 46rem);
@@ -5166,23 +4541,15 @@ header {
     }
 }
 
-/* Bigger hero title and the sentence as its subtitle (2026-12-07, the user: "et agrandir le titre ? massage en sous-titre"): `.hero-p2` ("Massage personnalisé & rituels de bien-être", Jost 300 white 1.5rem, balanced on two lines)
-   shows again under the title at every width; on desktop the title goes from 56px to `clamp(2.75rem, 4.6vw, 4.6rem)` (66px at 1440) while the text column stays capped at 44vw so it keeps clear of the face.
-   Phones keep their title size. Revert: delete this block (the hiding rule above comes back into force). */
 .hero-container .hero-p2 {
     display: block;
     font-weight: 300;
 }
 
-/* The subtitle sits under the title (flex order logo 0, title 1, subtitle 2, button 3); without this it took order 0 and showed above the title. */
 .hero-container .hero-p2 {
     order: 2;
 }
 
-/* Hero title back to its size before the 2026-12-07 trials (the user: "revert the title size"): the base rule `clamp(2.25rem, 3.9vw, 3.9rem)` applies again (56px at 1440, 50 at 1280, 62 at 1920, 39 at 1000);
-   the 66px and 59px blocks are removed. The subtitle under the title stays. */
-
-/* Subtitle on one line (2026-12-07, the user: "massage perso... en une ligne"): desktop only; the 25rem balanced box is lifted and wrapping is off. Phones keep two lines (327px is too narrow for 24px type). */
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     .hero-container .hero-p2 {
         max-width: none;
@@ -5190,9 +4557,6 @@ header {
     }
 }
 
-/* Tighter gap logo / title (2026-12-07, the user: "le gap entre le logo main et le titre un peu trop grand ou non ?"): measured at 1440 the drawing's bottom edge is at y=262 and the title's cap height starts at about y=303
-   (about 41px, against about 25px between the title and the subtitle): the logo box, the 9px transparent margin inside the image, the 18px flex gap and the title's line leading add up.
-   The logo gets a negative bottom margin (-1rem desktop, -0.75rem phones) so the visual gap is about 25px, like the other hero gaps. Revert: delete this block. */
 .hero-container .logo_typo {
     margin-bottom: -1rem;
 }
@@ -5203,19 +4567,12 @@ header {
     }
 }
 
-/* FAQ back on two equal columns (2026-12-07, the user: the FAQ is misaligned with Nous trouver). The 1 : 1.618 split of 2026-11-11 put the
-   questions at x=611 at 1440, while the hours, the plan, the form and the photo start at x=737 (532px columns, 48px gap). The list is 532px wide again,
-   right edge unchanged (1268.5). To go back to the wider box, delete this block. */
-
 @media (min-width: 768px) {
     .faq-section {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 }
 
-/* Reviews in Jost (2026-12-07, the user: "change la police des avis clients en jost"): the quotes (italic, weight 300), the signatures and the rating row.
-   The section label "Avis clients" keeps the shared label style. Jost is already imported (300-500, normal and italic). Quote size 1.15rem -> 1.2rem
-   because Jost reads smaller than Playfair at the same size. To go back, delete this block. */
 .review-card p {
     font-family: 'Jost', sans-serif;
     font-weight: 300;
@@ -5232,28 +4589,18 @@ header {
     font-weight: 400;
 }
 
-/* FAQ answers a little lighter (2026-12-07, the user's request): `#5F5043` -> `#7A6B5E` so the answers sit below the questions (`#4A241D`) in the hierarchy.
-   Contrast on the white FAQ box is about 5.1:1 (4.5:1 is the bar). The gold "écrivez-moi" link is unchanged. To go back, delete this block. */
 .faq-item p {
     color: #7A6B5E;
 }
 
-/* Contact message field taller (2026-12-07, the user's request): min-height 52px x phi^2 (136px) -> 52px x phi^3 (220px), one golden step up. Applies at every width;
-   still `resize: vertical`. The contact photo is 88.6% of the form height, so it grows with the form on desktop. To go back, delete this block. */
 .contact-form textarea {
     min-height: calc(3.25rem * var(--golden-ratio) * var(--golden-ratio) * var(--golden-ratio));
 }
 
-/* FAQ questions a little darker (2026-12-07, the user's request): `#4A241D` -> `#3A1B15` (same hue, about 15:1 on white; was about 13:1). The answers stay `#7A6B5E`, so the
-   gap between question and answer is wider. The Immersion item titles keep `#4A241D`. To go back, delete this block. */
 .faq-item summary {
     color: #3A1B15;
 }
 
-/* Contact: photo bottom on the message field's bottom edge (2026-12-07, the user: "textarea un peu plus grand pour être aligné avec le bottom de la photo").
-   The photo (88.6% of the form) ended 25px under the textarea. Making the textarea taller alone could not close that gap (the photo grows with the form), so on desktop the photo
-   height is now the form height minus the button row (button 3.25rem + row gap 1.618rem + button margin 0.618rem), which puts its bottom on the textarea's bottom edge, and the textarea
-   is 15.3rem (245px, was 220px) so the photo keeps about its height (487px at 1440, was 486). Layout stays 1 : 1. To go back, delete this block. */
 .contact-form textarea {
     min-height: 15.3rem;
 }
@@ -5264,10 +4611,6 @@ header {
     }
 }
 
-/* Nous trouver: the street plan full width under the two columns (2026-12-07, the user chose "pleine largeur"). It was a 532 x 158px strip at the top right, level with the title,
-   cropped at the top. From 768px it is the third grid row, spanning both columns of the 1112px column (left edge on the title, right edge on the hours), with a ratio of 2 phi : 1
-   (3.236 : 1, 343px high at 1440), the pin kept in view by `object-position`. It still opens Google Maps in a new tab. Phones are unchanged (plan at the end of the section).
-   The file `asset/map.jpeg` is 769px wide, so it is upscaled about 1.45x at 1440 (soft): a larger export of the plan would sharpen it. To go back, delete this block. */
 @media (min-width: 768px) {
     .nous_map {
         position: static;
@@ -5281,9 +4624,6 @@ header {
     }
 }
 
-/* Nous trouver: live Google Maps embed (2026-12-07, the user: "pour la carte utilise google maps"). The static plan image is replaced by an iframe in the same box
-   (2 phi : 1 and full width from 768px, 202px high on phones). The "Itinéraire" button still opens the directions in a new tab. The photo filters and hover rule
-   no longer apply (no <img>). To go back, restore the `<a class="nous_map">` with `asset/map.jpeg` in index.html (git diff shows it). */
 .nous_map iframe {
     display: block;
     width: 100%;
@@ -5298,28 +4638,18 @@ header {
     }
 }
 
-/* Nous trouver button without arrow, new label (2026-12-07, the user's request): the label reads "Voir l'itinéraire" (was "Itinéraire") and the "→" is removed
-   (`::after` content none, so the hover slide goes too). To go back, delete this block and restore the label in index.html. */
 .info-localisation .btn::after {
     content: none;
 }
 
-/* Nous trouver: smaller gap between the address block and "Téléphone" (2026-12-07, the user: too big). It was 64px (16px under the details + 48px above the label), left over from
-   when the button sat between them. The label's top margin is now 1.618rem (26px), so the gap is 42px (2.618rem); the 24px under the number to the button is unchanged.
-   To go back, delete this block. */
 .info-localisation .info_label {
     margin-top: 1.618rem;
 }
 
-/* Nous trouver: more space above the map (2026-12-07, the user: "descends un peu la carte, elle est trop proche des éléments du dessus"). From 768px the 42px row gap
-   gets 1.618rem (26px) more, so the map sits 68px (4.236rem) under the hours and the address column; phones get 1.618rem above it too. To go back, delete this block. */
 .nous_map {
     margin-top: 1.618rem;
 }
 
-/* Nous trouver: Horaires level with the section label (2026-12-07, the user: "realigne horaire comme la box FAQ avec son titre"). In the FAQ the white box starts on the same line
-   as the label (both at y=8174 at 1440). The hours used to start in row 2, level with the "Adresse" label, 200px under the section label. From 768px they now span rows 1 and 2
-   of the right column, so the "Horaires" label sits on the line of "Nous trouver" (y=8822 at 1440). The address column and the map are unchanged. To go back, delete this block. */
 @media (min-width: 768px) {
     .nous_trouver .horaires {
         grid-row: 1 / span 2;
@@ -5327,30 +4657,20 @@ header {
     }
 }
 
-/* Nous trouver: Horaires centred vertically against the left column (2026-12-07, the user: "bien le centrer verticalement"; this replaces the top alignment with the section label
-   of the block just above). The hours span rows 1 and 2 (title block + address column, 510px at 1440) and are centred in that span, so the free space above and below the
-   hours is equal. To go back to the top alignment, change `center` to `start` or delete this block. */
 @media (min-width: 768px) {
     .nous_trouver .horaires {
         align-self: center;
     }
 }
 
-/* Nous trouver: still too much space between the address and "Téléphone" (2026-12-07, the user). The label's top margin goes from 1.618rem to 0.618rem: with the 16px under the
-   address details the gap is 26px (1.618rem, the "between groups" step) instead of 42px. To go back, delete this block. */
 .info-localisation .info_label {
     margin-top: 0.618rem;
 }
 
-/* Nous trouver: the note under the hours is centred (2026-12-07, the user: "besoin d'adapter horaire centré en dessous de la grille horaire"). It was left-aligned under the
-   first column; it is now centred on the 532px hours grid (at 1440), and on phones under the full-width grid. To go back, delete this block. */
 .nous_trouver .horaires_note {
     text-align: center;
 }
 
-/* Nous trouver: Horaires a little lower (2026-12-07, the user: "descends un peu le contenu horaire, il est un peu trop haut"). The block stays centred in its rows, then is moved
-   down 1rem (16px) with `position: relative`, which gives about 0.618 : 0.382 of the free space above and below instead of 1 : 1 (the golden split). The map stays where it is.
-   To go back, delete this block. */
 @media (min-width: 768px) {
     .nous_trouver .horaires {
         position: relative;
@@ -5358,10 +4678,6 @@ header {
     }
 }
 
-/* Nous trouver: the "Horaires" label on the baseline of "disposition" (2026-12-07, the user: "il devrait peut-être être aligné avec disposition, le titre horaire").
-   This replaces the vertical centring and the 1rem nudge above. The hours block starts at the top of its rows plus 8.375rem (134px, measured: baseline of the italic "disposition"
-   minus the label's baseline offset; the title is 52px at every width from 768px, so it is the same value at 1440, 1000 and 768), so the small "HORAIRES" label and the
-   big "disposition" share one baseline. To go back to the centred version, set `align-self: center`, `margin-top: 0`, `top: 1rem`. */
 @media (min-width: 768px) {
     .nous_trouver .horaires {
         align-self: start;
@@ -5371,9 +4687,6 @@ header {
     }
 }
 
-/* Contact: photo top on the first input's top edge (2026-12-07, the user: "la hauteur de la photo contact n'est pas alignée avec le premier input"). The photo started at the top of the
-   form, i.e. level with the "Prénom" label, 28.4px above the first input (label line 18.5px + 9.9px gap). From 768px it now starts 1.774rem (28.4px) lower and is that much shorter, so
-   its bottom stays on the textarea's bottom edge: top = first input, bottom = message field. To go back, delete this block. */
 @media (min-width: 768px) {
     .contact_photo {
         margin-top: 1.774rem;
@@ -5381,32 +4694,20 @@ header {
     }
 }
 
-/* Contact: the submit button fits its label (2026-12-07, the user: "le cta dans contact est trop large"). It was form width / phi (329px at 1440, 275 at 1000) on desktop and the full
-   327px on phones, for a 150px label. Now `width: auto` with 2.618rem (42px) of side padding (about 234px), 52px tall, centred under the fields at every width. To go back, delete this block. */
 .contact-form button {
     width: auto;
     align-self: center;
     padding-inline: 2.618rem;
 }
 
-/* Contact: the submit button on the left edge of the fields (2026-12-07, the user asked whether it should be left-aligned; yes: the labels, the fields, the section title and the other
-   buttons of the page (Réserver, Nous trouver, Découvrir) all sit on a left edge, so a centred button was the odd one out). Same size (234 x 52px). To go back to centred,
-   set `align-self: center`. */
 .contact-form button {
     align-self: flex-start;
 }
 
-/* Nos soins: no shadow on the tile photos (2026-12-07, the user's request). The four service photos fill their half of the tile edge to edge, so the `--shadow-photo` shadow
-   (0 8px 24px at 14%) only showed as a grey haze on the neighbouring text panel and the next tile. The shadow stays on the Son parcours, students and contact photos.
-   To go back, delete this block. */
 .soins img {
     box-shadow: none;
 }
 
-/* Immersion: wider text (2026-12-07, the user's request). The text block was 75% of the row (493px at 1440) and the numeral column took all the rest (140px for a numeral about 85px wide),
-   so the paragraphs wrapped on three short lines. From 768px the text now takes everything the numeral column does not need: the numeral column is 5.75rem (92px) from 1100px
-   (tablets keep their own 4.5rem column) and the text fills the rest of the row, 542px at 1440 (was 493), up to the dividers' right edge. Rows keep their 24px gap.
-   To go back, delete this block. */
 @media (min-width: 768px) {
     .immersion_texte {
         flex: 1 1 0;
@@ -5422,22 +4723,15 @@ header {
     }
 }
 
-/* Immersion item titles a little darker (2026-12-07, the user: "les titres devraient être un peu plus foncés", read as the titles of the Immersion list, right after the text-width change).
-   `#4A241D` -> `#3A1B15`, the same dark brown as the FAQ questions (about 15:1 on white). The section titles and the numerals are unchanged. To go back, delete this block. */
 .immersion_texte h3 {
     color: #3A1B15;
 }
 
-/* Philosophie: bigger star (2026-12-07, the user: "la star devrait être plus grande"). The star under the paragraph was 25px high; it is now 2.618rem (42px, one golden step up),
-   its width follows the image ratio. The gap above it (32px) is unchanged. To go back, delete this block. */
 .star_icon {
     height: 2.618rem;
     width: auto;
 }
 
-/* Philosophie: even gaps between the elements (2026-12-07, the user: "améliore le gap entre les trois éléments"). Measured on the ink (pixel scan, 1440): label to title 35px, title to
-   paragraph 40px, paragraph to star 36px. The title margin goes from 23.2px to 1.1rem (17.6px) and the star margin from 2rem to 1.9rem (30.4px), so the three gaps are about 35px
-   (one beat) instead of 35 / 40 / 36. The label margin (1rem) is unchanged: it is the same as the other section headers. To go back, delete this block. */
 .philo_container h2 {
     margin-bottom: 1.1rem;
 }
@@ -5446,12 +4740,6 @@ header {
     margin-top: 1.9rem;
 }
 
-/* Philosophie, finishing pass (2026-12-07, after the frontend-design proposals; the user picked points 1, 3 and 4).
-   1. Paragraph: `text-wrap: balance` and a 36rem (576px) measure, so the three lines have similar lengths instead of a short last line.
-   3. Title: line-height 1.15 -> 1.1 and letter-spacing -0.01em (large Playfair type reads better a little tighter).
-   4. Star: the colour is the gold of the italic title words (`#A07A22`, in `asset/star.svg`; it was the lighter `#C9A84C`), and the section's bottom padding loses half the star's height
-      (1.309rem, 21px) because the star's pointed tips make the space under it look bigger than it measures.
-   To go back, delete this block, restore `#C9A84C` in `asset/star.svg`. */
 .philo_container p {
     text-wrap: balance;
     max-width: 36rem;
@@ -5472,13 +4760,6 @@ header {
     }
 }
 
-/* Premium hover system (2026-12-07, the user: the yellow hover (#FFD074) is cheap, "plutôt les rendre plus foncés"; designed with the frontend-design skill).
-   One rule for every button: on hover and keyboard focus the fill goes DEEPER, never lighter or yellow, and a fine pale-gold hairline (inset 1px, #E8D5A3 at 55%) appears like a gilded edge;
-   the text turns cream. Nothing moves. 0.35s on colour, border and shadow, none under `prefers-reduced-motion`.
-   - Gold buttons (Réserver x4, Nous trouver, Envoyer le message, Découvrir la formation): `#8F6B14` -> espresso `#3A1B15`, text `#FAF8F3` (about 14.7:1).
-   - Hero button: `#2C2822` -> `#130A05` (hairline in `#C9A84C` on the photo), text cream (about 18:1).
-   - Header "Contact": transparent -> `#130A05`, one step deeper than the `#2C2822` bar, same hairline (the nav links keep their gold text on hover).
-   The focus ring (2px, offset 3px, defined earlier) is not touched, so focus stays distinct from hover. To go back, delete this block. */
 .soins .flex a,
 .formation-hero .hero-button,
 .nous_trouver .btn.cta,
@@ -5525,8 +4806,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* No hover look on keyboard focus (2026-12-07, the user: "enlève le focus", answer "le style focus des boutons"): the buttons keep their resting colours when they only have focus
-   (the older yellow focus fills are cancelled too). The 2px focus ring stays, so keyboard users still see where they are. */
 .soins .flex a:focus-visible:not(:hover),
 .formation-hero .hero-button:focus-visible:not(:hover),
 .nous_trouver .btn.cta:focus-visible:not(:hover),
@@ -5554,18 +4833,10 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     color: #FFD074;
 }
 
-/* Hover hairline more discreet (2026-12-07, the user: "plus discret"): 55% -> 28% (pale gold) and 70% -> 35% (hero). Same 1px inset line, about half as visible. To remove it, delete the
-   `box-shadow` lines of the hover rules above. */
-
-/* Immersion on cream (2026-12-07, the user: no difference between the last Nos soins tile and Immersion, both pure white): `#faf8f3` like the other cream sections, so the page
-   alternates white (tiles) / cream (Immersion) / white (FAQ). To go back, delete this block. */
 .immersion_container {
     background-color: #faf8f3;
 }
 
-/* Immersion box padding (2026-12-07, the user: revert the transparent box, "ajoute du padding dans la immersion box"): the box is white again on the cream section, with inner padding
-   1.618rem (26px) on the sides (0.618rem on phones, so the text keeps its width) so the numerals and text no longer touch the edge of the white card. Vertical spacing already comes from
-   the item titles' top margin and the paragraphs' bottom margin. To go back, delete this block. */
 .immersion_box {
     padding-inline: 1.618rem;
     box-sizing: border-box;
@@ -5577,11 +4848,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Immersion redrawn like the designers' desktop version (2026-12-07, the user: "redessine l'immersion comme la version desktop" of the Dev team Figma, file t2OGECnXiNcFB2qzfLftZq,
-   frame Desktop - 1, section 33:118; "mais garde les couleurs actuelles"). Structure taken from the mockup: no white card (items sit on the section, numerals on the column edge like the title),
-   56px numerals in a fixed 80px column, TOP-aligned with the item title (not centred), items about 145px tall on thin hairlines (32px above and below the content, the 66px numeral margins that
-   used to force 203px are zeroed), title 0.618rem above a two-line text. Kept from the site, not the mockup: all colours (cream section, brown titles, gold numerals and hairlines), the type
-   sizes (24px titles, 19.2px text) and the hands drawing in the right column. Phones are untouched. To go back, delete this block. */
 @media (min-width: 768px) {
     .immersion_container .immersion_box {
         padding-block: 2rem;
@@ -5617,19 +4883,12 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Immersion, white space under the list (2026-12-07, the user: "ajoute le white space nécessaire en dessous de immersion box"): from 768px the section's bottom padding is
-   6.854rem minus the last item's own 2rem, so the text of the last item ends exactly 6.854rem (110px) above the end of the section, the same as the space above the label
-   (it was 43px). Phones already had 67px under the text for 68px above. To go back, delete this block. */
 @media (min-width: 768px) {
     .immersion_container {
         padding-bottom: calc(6.854rem - 2rem);
     }
 }
 
-/* Immersion on phones, one background (2026-12-07, the user: "vérifie en mobile, immersion box a des problèmes avec le bg des line break qui n'ont pas la même couleur"):
-   under 768px the section header and the five items were white (`#fff`) on the cream section and the 8px margins of the hairlines showed cream stripes between the white boxes,
-   so the colours alternated white / cream / white. Header and items are now transparent (everything on the cream `#faf8f3`, as from 768px), the items lose their 0.618rem side padding
-   (the card is gone) and the numerals take the gold of the desktop numerals, `#A07A22` (they were a rose `#A87B75`). To go back, delete this block. */
 @media (max-width: 767px) {
     .immersion_container .immersion_header,
     .immersion_container .immersion_box {
@@ -5645,9 +4904,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Immersion drawing at the bottom (2026-12-07, the user: "essaie c'", option C' of the frontend-design comparison): from 768px the hands drawing sits at the BOTTOM of its column,
-   its lower edge level with the bottom of the last item (2rem of padding, the item's own), instead of on the golden ratio of the free space (0.382 / 0.618, about 197px under the top of the list).
-   The empty space is above it, beside the title and the first items. To go back, delete this block. */
 @media (min-width: 768px) {
     .immersion_container .immersion_deco::before {
         flex-grow: 1;
@@ -5663,24 +4919,17 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Immersion drawing a little further right (2026-12-07, the user: "il pourrait être un peu plus à droite"): the ink of the drawing ended about 21px before the right edge of the 1112px column
-   (the mask has its own margin), so the drawing is shifted by 5.2% of its width (21px at 1440) and its rightmost ray ends on the column edge, like the right edge of the Contact and FAQ boxes.
-   A percentage, so it scales with the column from 768px. To go back, delete this block. */
 @media (min-width: 768px) {
     .immersion_container .immersion_deco span {
         transform: translateX(5.2%);
     }
 }
 
-/* Savoir-faire credentials: fully rounded pills (2026-12-07, the user: "et la forme des pillules plus de border radius"): radius 0.382rem (6px) -> 999px (a true pill, the radius is half of the height
-   whatever the text); the side padding is 1.618rem so the text keeps clear of the curve. Same colours, shadow, gap and layout. To go back, delete this block (0.382rem). */
 .formation-hero .hero-credentials span {
     border-radius: 999px;
     padding-inline: 1.618rem;
 }
 
-/* Savoir-faire: the straight row of four again, pitch bigger (2026-12-07, the user: "revert it et utilise la disposition non modifiée"): the two-row and 2 x 2 grid layouts are removed, so the pills are
-   the original single row of four (945px at 1440, stacked below 1000px). Only the pitch keeps its larger size from 1000px (20px -> 1.59rem = 25.4px, 40rem measure), as asked just before. */
 @media (min-width: 1000px) {
     .formation-hero .hero-lead {
         font-size: 1.59rem;
@@ -5689,11 +4938,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Savoir-faire, all the elements improved on the straight row (2026-12-07, the user: "improve it", "tous les éléments", "pas que les pastilles"). Measured at 1440: label 14px, title 52px, pitch 25.4px,
-   pills 14px, button 16px, gaps 26 / 26 / 42 / 42px and the content centred in the band (132px above and below), so the rhythm is kept; what changes is the finish:
-   (1) pitch `text-wrap: balance` (even lines instead of a long first line) and 92% white (was 86%); (2) a soft dark text-shadow under the title and the pitch for legibility on the photo;
-   (3) pills 15px (0.9375rem) with 0.12em tracking, the size step towards the 16px button, same 51px height; (4) the label gets a little more tracking (0.18em) as the quiet top of the stack.
-   Phones and tablets keep their sizes except the shadow and the balance. To go back, delete this block. */
 .formation-hero .hero-lead {
     text-wrap: balance;
     color: rgba(255, 255, 255, 0.92);
@@ -5715,10 +4959,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Savoir-faire pills like the designers (2026-12-07, the user: "je voulais dire remets-les comme les designers"): Figma Dev team, Desktop - 1, band 33:163: two rows in a 600px column, row 1 = Magic Hands
-   + École reconnue (x 148-450, centre 299), row 2 = Diplôme esthétique + Techniques internationales (x 99-534, centre 316), i.e. natural widths, centred, with row 2 a hair to the right (+16px,
-   which is the designers' own stagger). From 1000px: the row is capped at 36rem so the pills wrap 2 + 2, and row 2 is `translateX(1rem)`. The current style (cream, full radius, colours, 0.618rem gap) and
-   the finish pass above are kept. Phones and tablets stay stacked. To go back to one straight row, delete this block. */
 @media (min-width: 1000px) {
     .formation-hero .hero-credentials {
         max-width: 36rem;
@@ -5728,49 +4968,34 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 
     .formation-hero .hero-credentials span:nth-child(n+3) {
-        transform: none; /* was translateX(1rem): row 2 back on the centre axis (the user: "décale la deuxième ligne un peu vers la gauche pour un meilleur équilibre") */
+        transform: none;
     }
 }
 
-/* Savoir-faire: wider letter-spacing on "du geste juste" (2026-12-07, the user's request): the gold italic span of the title, 0.06em (was normal). Only that span; delete this block to go back. */
 .formation-hero .hero-title span {
     letter-spacing: 0.06em;
 }
 
-/* Savoir-faire button in capitals (2026-12-07, the user's request): "DÉCOUVRIR LA FORMATION" with 0.12em tracking (the same as the pills), overriding the all-buttons lower case of earlier today for this button
-   only. Delete this block to go back to lower case. */
 .formation-hero .hero-button {
     text-transform: uppercase;
     letter-spacing: 0.12em;
 }
 
-/* Savoir-faire pills slightly bolder (2026-12-07, the user: "le font weight des pastilles plus gras légèrement ?"): weight 600 (was 500). Delete this block to go back. */
 .formation-hero .hero-credentials span {
     font-weight: 600;
 }
 
-/* The bolder pills (weight 600) are wider (241 + 328px + gap = 579px > 36rem = 576px), which pushed the last pill to a third row: the row cap goes to 38rem (608px), still under the 647px
-   that row 1 + the third pill would need, so it stays 2 + 2. */
 @media (min-width: 1000px) {
     .formation-hero .hero-credentials {
         max-width: 38rem;
     }
 }
 
-/* Savoir-faire pitch lighter (2026-12-07, the user's request): weight 200 (was 300; DM Sans is imported as a variable font 100-1000). White 100% instead of 92% to keep the thin strokes legible on the
-   photo. Delete this block to go back to 300. */
 .formation-hero .hero-lead {
     font-weight: 200;
     color: #fff;
 }
 
-/* Son parcours, Programme, Certification, Avis clients: type and alignment pass (2026-12-07, the user: "améliorer ... taille de la police, meilleurs alignements dans la section", with the typography,
-   spacing and frontend-design skills). Audit at 1440 / 390: Son parcours 19.2px / 300 (7.4:1) and Programme 19.2px / 400 (14.7:1) are on the type tiers and left alone; the Certification card had
-   off-scale sizes (paragraph 18.4px, stat labels 14.4px) and a star icon at 2.74:1 (a graphic needs 3:1); the review quotes (19.2px light italic) were small for the feature of the section and the
-   rating row mixed 20 / 28 / 14px. Changes: (1) Certification paragraph 1.2rem (19.2px, the body tier), stat labels 0.875rem (14px), icon `#8F6B14` (4.9:1 on the pale disc); (2) review quotes 1.35rem
-   (21.6px) with line-height 1.55, signatures 0.9375rem weight 500 (15px, hierarchy by weight 400 -> 500, not by a heavier face), "15 avis vérifiés" 0.9375rem; (3) rating row aligned on the baseline
-   (it already was) with the "/5" at 1rem. Left for the user: Son parcours has no label above its title (the other sections do), and the Programme and Certification headers are centred while Son parcours,
-   FAQ, Nous trouver and Contact are left-aligned. To go back, delete this block. */
 .formation_band_students .certificate_icon {
     color: #8F6B14;
 }
@@ -5797,20 +5022,14 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     font-size: 0.9375rem;
 }
 
-/* Certification: no shadow on the students photo (2026-12-07, the user's request). The certificate card keeps its shadow. Delete this block to bring it back. */
 .formation_band_students .students_photo {
     box-shadow: none;
 }
 
-/* Certification card: lighter shadow (2026-12-07, the user: "diminue la shadow sur la carte"): the two-layer shadow (0 22px 48px .38 + a second at .22) is replaced by the site's soft photo
-   shadow `0 8px 24px rgba(0,0,0,.14)` (`--shadow-photo`). Delete this block to bring the deep shadow back. */
 .formation_band_students .formation_certificate {
     box-shadow: var(--shadow-photo);
 }
 
-/* Certification icon like the mobile mockup (2026-12-07, the user: "trouve le bon icône au-dessus du titre certification en comparaison avec le mockup mobile"): Figma Version 4, MagicHandCertificate
-   `93:183`, icon `93:186` = a circle with a check mark (stroke SVG, 3 x 3 viewBox) centred in a 6px disc filled with gold at 20% (icon = 50% of the disc). The ✦ star (the Philosophie sparkle) was a
-   wrong pick. The SVG is inline in `index.html` (stroke `currentColor`, so it takes the card's dark gold `#8F6B14`, 4.9:1; the mockup's `#FFD074` is 1.4:1 on white), sized at 50% of the disc. */
 .formation_band_students .certificate_icon {
     display: flex;
     align-items: center;
@@ -5823,12 +5042,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     height: 50%;
 }
 
-/* Certification: photo and card sizes (2026-12-07, the user: "ok" to the frontend-design diagnosis). Measured before: 1440 / 1200 photo 480 x 460 + card 584 x 460 with a 48px gap (off the scale);
-   1000-1199 photo 480 wider than the card 406; 768-999 photo 356 + card 301 side by side, stat tiles 74 / 76 / 87px and heights 452 vs 464. Now:
-   (1) from 1200px the gap is 2.618rem (42px, golden step) and the card takes the rest (480px photo | 1fr, still 460px tall for both);
-   (2) 1000-1199px: two equal columns, so the card is never narrower than the photo;
-   (3) 768-999px: the photo goes above the card (one column, photo in landscape 1.618 : 1 cropped from the top third, card full width, three equal tiles), like the phone layout.
-   Phones (under 768px) are unchanged. To go back, delete this block. */
 @media (min-width: 1200px) {
     .formation_band_students .students_row {
         gap: 2.618rem;
@@ -5846,7 +5059,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         align-self: stretch;
     }
 
-    /* the photo fills its wrapper without sizing it (absolute), so the card alone sets the row height */
     .formation_band_students .students_photo {
         position: absolute;
         inset: 0;
@@ -5886,9 +5098,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Certification: photo on the right, square corners (2026-12-07, the user: "la photo devrait être à droite en coin carré"). From 1000px (side by side) the card is on the left and the photo on the right
-   (`order` only, the HTML order stays photo first for phones and the reading order), the columns swap to `1fr 480px` from 1200px, and the photo loses its 12px radius (the card is square). The stacked
-   layouts (under 1000px) keep the photo above the card, now with square corners too. To go back, delete this block. */
 .formation_band_students .students_photo {
     border-radius: 0;
 }
@@ -5909,14 +5118,10 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Certification photo: a very small radius (2026-12-07, the user's request): 0.236rem (3.8px, the smallest golden step `--s-3`), at every width. Delete this block to go back to square corners. */
 .formation_band_students .students_photo {
     border-radius: 0.236rem;
 }
 
-/* Programme (Formation) bigger type and card (2026-12-07, the user: "ok fais 1 d'abord pour formation", point 1 of the frontend proposal: "agrandir la police d'abord"): from 768px the steps are 1.25rem (20px, the
-   intro tier; were 19.2px), the numerals 2rem (32px; were 24px) in a 3.5rem column, and the card is 50rem (800px; was 44rem = 704px) so it fills more of the 1112px column. Phones unchanged.
-   If the sides still feel empty, the next step is the brand drawing at low opacity (point 2, not done). To go back, delete this block. */
 @media (min-width: 768px) {
     .formation_band_programme .formation_programme {
         max-width: 50rem;
@@ -5932,8 +5137,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Son parcours: photo on the left (2026-12-07, the user: "la photo parcours devrait être à gauche"). From 768px the columns swap to `1fr 1.618fr` (photo | text, the golden ratio kept), the photo is in column 1 and the paragraphs and their dividers in column 2; the title stays in column 1 on the
-   column edge like the other section titles, above the photo, and the photo still spans the paragraph rows (2 to 6). HTML order unchanged (phones: text then photo hidden below 768px). To go back, delete this block. */
 @media (min-width: 768px) {
     .formation_bio {
         grid-template-columns: 1fr 1.618fr;
@@ -5947,15 +5150,11 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
         grid-column: 1;
     }
 
-    /* the title takes the whole first row, so the paragraphs (column 2) start on row 2, level with the photo */
     .formation_bio > .section_title {
         grid-column: 1 / -1;
     }
 }
 
-/* FAQ: the question mark centred in the left box (2026-12-07, the user: "questions fréquentes, le point d'interrogation devrait être centré dans la box"; this reverses the earlier "stays at the start of the free
-   space" rule on explicit request). From 768px it is centred horizontally in the left column (532px at 1440) and vertically between the bottom of the title and the bottom of the list (grid row 3).
-   Delete this block to bring it back to the left edge, 1.618rem under the title. */
 @media (min-width: 768px) {
     .faq-section::after {
         justify-self: center;
@@ -5964,8 +5163,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Son parcours: the title in the text column (2026-12-07, the user: "aligne le titre avec le texte"). From 768px the title sits in column 2 on the paragraphs' left edge, and the photo
-   (column 1) spans from the title row to the last paragraph, so its top is level with the title. Delete this block to put the title back over the photo. */
 @media (min-width: 768px) {
     .formation_bio > .section_title {
         grid-column: 2;
@@ -5976,24 +5173,18 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Son parcours: the photo level with the paragraphs (2026-12-07, the user: "aligne la photo avec le paragraphe"; replaces the rows 1-6 span of the block above). From 768px the photo spans
-   rows 2 to 6, so its top edge is level with the first paragraph and its bottom with the last one; the title stays alone in column 2 above the text. Delete this block to go back to the photo level with the title. */
 @media (min-width: 768px) {
     .formation_bio > .formation_bio_photo {
         grid-row: 2 / span 5;
     }
 }
 
-/* FAQ: optical centring of the question mark (2026-12-07, the user: "le point d'interrogation est trop à droite"). The italic "?" has its ink 15.7px right of the centre of its advance box
-   (measured with canvas measureText at 256px: ink 22.0 to 121.6 in a 112.1px advance), so the box centred in the column looked off to the right. Shifted left by 0.0615em (15.7px at 256px). */
 @media (min-width: 768px) {
     .faq-section::after {
         transform: translateX(-0.0615em);
     }
 }
 
-/* FAQ: another question mark (2026-12-07, the user: "est-ce que tu peux en trouver un autre ? / un autre ?"; I read it as another "?" drawing). Playfair Display UPRIGHT instead of italic: a straighter, calmer
-   shape whose ink is already centred in its box (canvas measureText: offset -0.3px at 256px), so the optical shift above is cancelled. Same size and colour. Delete this block to go back to the italic one. */
 @media (min-width: 768px) {
     .faq-section::after {
         font-style: normal;
@@ -6001,9 +5192,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* Programme (Formation), option B (2026-12-07, the user: "fais B pour formation"): aligned like the FAQ. From 768px the band is a grid on the 1112px column, columns 1 : 1.618 (label and title
-   on the left, left-aligned, the card on the right: 658px at 1440, right edge on the column edge). Under the title, in the free left space, the brand drawing of the hands (asset/BE CHILL illu.png,
-   the one of Immersion) in the site gold at low opacity, decorative (a pseudo-element, not read out). Replaces the centred header and the 800px card. Phones unchanged. Delete this block to go back. */
 @media (min-width: 768px) {
     .formation_band_programme {
         display: grid;
@@ -6051,14 +5239,12 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* the card spans three rows: the extra height goes to the last row (under the title, where the drawing is), not between the label and the title */
 @media (min-width: 768px) {
     .formation_band_programme {
         grid-template-rows: auto auto 1fr;
     }
 }
 
-/* Programme option B: the label-to-title gap was 54px (the title's own top margin); 16px like the FAQ header */
 @media (min-width: 768px) {
     .formation_band_programme .section_title {
         margin-top: 1rem;
@@ -6071,9 +5257,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* FAQ: a bigger "?" behind the title (2026-12-07, the user: "le ? pourrait être un peu plus grand et être en arrière-plan du titre Questions fréquentes"; replaces the "?" under the title). From 768px the section is the
-   containing block, the "?" is absolutely placed in the grid area of the left column over the label and title rows (grid-row 1 / 3), centred in it, 20rem (320px, was 16rem) in the same upright Playfair and pale gold at 16%,
-   and the label and title sit above it (position relative, z-index 1) so the text stays crisp. Contrast of the title over the ghost "?" is unchanged in practice (the "?" is #A07A22 at 16% on white). Delete this block to put it back under the title. */
 @media (min-width: 768px) {
     .faq-section {
         position: relative;
@@ -6099,8 +5282,6 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* FAQ "?" behind the title, second try (2026-12-07): the grid-area placement above put it behind the questions box (the section's grid tracks are not the ones assumed). Now the "?" is a pseudo-element of the TITLE itself,
-   centred on the title box (532px wide at 1440 = the left column), 20rem, behind the two words (z-index -1 inside the title's own stacking context). The section's own "?" is switched off. Delete this block and the one above to go back. */
 @media (min-width: 768px) {
     .faq-section::after {
         content: none;
@@ -6129,25 +5310,18 @@ header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
     }
 }
 
-/* the "?" is centred on the words, not on the 532px column: the title box shrinks to its text (fit-content), so left: 50% is the middle of "Questions / fréquentes" */
 @media (min-width: 768px) {
     .faq-section .section_title {
         width: fit-content;
     }
 }
 
-/* FAQ: a much wider box (2026-12-07, the user: "est-ce que la box FAQ pourrait être bien plus large ?"; replaces the 1 : 1 columns of the alignment pass). From 768px the columns are 1 : 2.618 (phi squared), so the box
-   goes from 532px to about 770px at 1440, its right edge staying on the column edge (1269); the left column (about 294px) still holds the title (238px). The box no longer shares its left edge with the Nous trouver
-   right column. Delete this block to go back to 1 : 1. */
 @media (min-width: 768px) {
     .faq-section {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2.618fr);
     }
 }
 
-/* Header and footer in charcoal instead of near-black (2026-12-07, the user: "pour le header et footer une couleur charbon plutôt que noir"). One neutral warm charcoal, #3A3835 (header was #2C2822,
-   footer #130a05): header bar, burger panel, footer, back-to-top button (92%) and the header Contact hover (one step deeper, #2B2927). Pale text on it: cream #FAF8F3 about 11:1, pale gold #E8D5A3 about
-   8:1, gold #FFD074 about 9:1 (computed from the colours); footer text white at 78% about 7:1. The hero button, the Savoir-faire overlay and the Réserver hovers keep their own colours. Delete this block to go back. */
 header {
     background-color: #3A3835;
 }
@@ -6169,10 +5343,6 @@ header .contact-btn[aria-current="location"]:hover {
     background-color: #2B2927;
 }
 
-/* Reviews, easier to read (2026-12-07, the user: "les trois points" after "le texte des avis est centré, que faire pour améliorer la lecture ?"). (1) The quote and its signature are left-aligned in each card (a fixed left edge for
-   the eye; the "Avis clients" label and the rating row stay centred). (2) A large gold opening quote mark above each quote (Playfair Display, 4.236rem = phi^3 rem, #A07A22 at 45%, decorative: a pseudo-element, not
-   read out); the real quotes stay in the text. (3) The quote in upright Jost 400 instead of Jost 300 italic (the thin italic was the hardest part to read at 21.6px). Size, line-height and colours unchanged.
-   Delete this block to go back to the centred italic quotes. */
 .review-card {
     text-align: left;
 }
@@ -6201,7 +5371,6 @@ header .contact-btn[aria-current="location"]:hover {
     text-align: left;
 }
 
-/* the signature is a flex item of the card (centred by align-items): start-aligned like the quote */
 .review-card {
     align-items: flex-start;
 }
@@ -6210,9 +5379,6 @@ header .contact-btn[aria-current="location"]:hover {
     align-self: flex-start;
 }
 
-/* Programme: the label-to-title gap like the other titles (2026-12-07, the user: "programme et formation Be Chill ont un trop grand gap, remonte le grand titre à la même distance que les autres titres").
-   The gap was 56px = the title's 16px margin + a 40px grid row-gap on the band. Row gap removed and the margin set to 15.2px (0.95rem), the value of the FAQ, Certification and Nous trouver
-   headers, so label bottom to title top is 15px everywhere. The drawing keeps its own 2.618rem top margin. Delete this block to go back. */
 @media (min-width: 768px) {
     .formation_band_programme {
         row-gap: 0;
@@ -6223,15 +5389,12 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* same label-to-title gap on phones (it was 55px there too) */
 @media (max-width: 767px) {
     .formation_band_programme .section_title {
         margin-top: 0.95rem;
     }
 }
 
-/* Reviews: more space between the cards (2026-12-07, the user: "écarte le gap entre les avis, ils sont trop collés"). The gap was 24px (1rem on phones is 16px); it is now 2.618rem = 42px from 768px and 1.618rem = 26px
-   on phones (phi steps). The script reads the CSS gap, and the cards' width follows (three cards of 343px at 1440, was 355px). Delete this block to go back. */
 .reviews {
     --review-gap: 1.618rem;
 }
@@ -6242,7 +5405,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Programme on phones: the 40px flex row-gap of the band stacked on the title margin (label-to-title 55px, title-to-card 48px). Row gap removed, title-to-card kept at 48px with a margin on the card. */
 @media (max-width: 767px) {
     .formation_band_programme {
         row-gap: 0;
@@ -6253,17 +5415,11 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Avis clients full width (2026-12-07, the user: "peut-être mettre la section avis client en full width"). The strip now runs edge to edge (100% of the page, was the 1112px column) with the
-   same edge fade; the number of cards per view is unchanged (3 from 1100px, 2 from 768px, one and a bit on phones), so the cards are wider (about 447px at 1440, was 343px) and the marquee has more
-   room. The label and the rating row stay centred on the page; the section's padding is unchanged (6.854rem above and below, 4.236rem on phones). Delete this block to go back to the column. */
 .reviews_viewport {
     width: 100%;
     margin-inline: 0;
 }
 
-/* Avis clients: a little less than full width (2026-12-07, the user: "un peu moins full"). From 768px the strip has a side margin of 4.236rem (68px, phi^3 rem) at most on each side, shrinking with the page
-   (4.8vw below that, 24px minimum): 1289px wide at 1440 (the page is 1425), between the 1112px column and the full width. Phones stay full width (the next card peeks). Cards: about 401px at 1440. Delete this block to go
-   back to the full width. */
 @media (min-width: 768px) {
     .reviews_viewport {
         width: calc(100% - 2 * clamp(1.5rem, 4.8vw, 4.236rem));
@@ -6271,8 +5427,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Avis clients: more space above the rating row (2026-12-07, the user: "ligne avis vérifiés trop près des avis"). The gap from the cards to the "4.9/5 · 15 avis vérifiés" row goes from 2.618rem (42px) to
-   4.236rem (68px) on desktop and tablets, and from 1.618rem to 2.618rem (42px) on phones; the section padding is reduced by the same difference at the bottom is NOT done (the bottom white space grows). Delete to go back. */
 .reviews_rating {
     margin-top: 2.618rem;
 }
@@ -6283,20 +5437,15 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Reviews: a larger name (2026-12-07, the user: "le nom plus grand"). The signature goes from 15px to 1.125rem (18px, one step below the 21.6px quote) at all widths, weight 500 and colour unchanged.
-   Delete this block to go back to 15px. */
 .review-card span {
     font-size: 1.125rem;
 }
 
-/* Navigation: two more anchors (2026-12-07, "ok pour FAQ et Avis"): the FAQ and the reviews sections land 63px under the fixed header like the other anchors. */
 #faq,
 #avis {
     scroll-margin-top: 63px;
 }
 
-/* Navigation with five links (2026-12-07): from 1000 to 1199px the gap between the links goes from 2.236rem (36px) to 1.382rem (22px) so the fifth link ("Avis") does not touch the centred logo (gap 0 at 1000px
-   with the wide gap, 56px with this one). 1200px and up keep 2.236rem (73px to the logo). Delete to go back. */
 @media (min-width: 1000px) and (max-width: 1199px) {
     header nav#burgerMenu ul,
     header .burger-menu ul {
@@ -6304,10 +5453,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Navbar: links on both sides of the logo (2026-12-07, the user: add "Parcours" and "use the two sides of the logo, there is room next to Contact"). The burger list gains "Parcours" (to #formation-details, Son parcours and what follows). From 1000px the
-   links are split in page order: left of the logo Services, Formations, Parcours; right of the logo FAQ, Nous trouver, Avis, then the Contact button (`nav.header_nav_right`, same Jost 300 17px links as the left). The three
-   right-hand links are also in the burger list (`.nav_right_copy`), which is hidden from 1000px so nothing is read twice; below 1000px the right nav is hidden and the burger lists all eight entries. Delete this
-   block, the `nav.header_nav_right`, the "Parcours" item and the `nav_right_copy` classes to go back to one side. */
 .header_nav_right {
     display: none;
 }
@@ -6367,8 +5512,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Navbar, symmetric around the logo (2026-12-07): the left links hug the logo (right-aligned in their half, 4.236rem = 68px from it) and the right links start the same 68px after it (3rem = 48px from 1000 to 1199px);
-   Contact stays on the right edge of the 1112px column, so the left edge of the bar is empty and the logo is the centre of the composition. Delete to go back to links starting at the column edge. */
 @media (min-width: 1000px) {
     .header_aside-left {
         justify-content: flex-end;
@@ -6391,8 +5534,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Navbar symmetry fix: the 68px offset of the left links was padding on the flex:1 side, which made that half 34px wider than the other and moved the logo off the page centre (746 vs 712 at 1440).
-   It is now a margin on the menu inside it, so both halves stay equal and the logo is on the exact centre. */
 @media (min-width: 1000px) {
     .header_aside-left {
         padding-right: 0;
@@ -6409,55 +5550,37 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Nos soins banner: drawing hidden (2026-12-07, the user: "masque le dessin"). Delete this rule to show the hands drawing again. */
 #soins_header::after {
     content: none;
 }
 
-/* Ampersand in "Soins visage & anti-âge" (2026-12-07, the user: the "&" is unreadable, use another one): Playfair Display's ampersand is a decorative, calligraphic form that reads as a "t" or a "6" at 26px.
-   It is now set in DM Sans (the body font), a plain, open "&", same size and colour. Only this title has an ampersand in the heading font. Delete the rule to go back. */
 .amp {
     font-family: 'DM Sans', sans-serif;
     font-weight: 500;
 }
 
-/* Ampersand lighter (2026-12-07, "diminue la font-weight du &"): weight 500 -> 300. */
 .amp {
     font-weight: 300;
 }
 
-/* Avis clients: wider quote text (2026-12-07, "élargis le texte avis client"). The text fills the whole card, so the only way to widen it is to widen the cards: from 1100px the strip shows 2.5 cards instead of 3
-   (card = (strip - 2 gaps) / 2.5: 482px at 1440, was 402; 1100px: 369px, was 335), so the third card peeks in, which suits the continuous marquee (the script reads the real card width). Under 1100px nothing
-   changes (2 per view, 1 on phones). Delete this block to go back to 3 per view. */
 @media (min-width: 1100px) {
     .review-card {
         flex-basis: calc((100% - 2 * var(--review-gap)) / 2.5);
     }
 }
 
-/* Reviews: the name right under its quote (2026-12-07, the user: "essaie l'option 2"). The quote no longer grows to fill the card (`flex: 1` removed), so each signature follows its own text and sits
-   at its own height; the cards keep the same height (the row stays even), the free space is below the signature. The quote's bottom margin (1rem) is the gap to the name. Delete this block to put the names
-   back on one line at the bottom of the cards. (Restored 2026-12-07 after I removed it without being asked.) */
 .review-card p {
     flex: 0 0 auto;
 }
 
-/* Reviews: Monique's name no longer jumps up (2026-12-07, the user: "résous le problème d'affichage de Monique avec Playwright vérification"). Measured at 1440: her quote has one line, so with the names under the
-   quotes her name sat at 97px from the top of the card against 131px (two-line quotes) and 164px (three lines). Every quote now has a minimum height of two lines (quote mark 34px + 6px margin + 2 x 33.5px line),
-   so the names fall on two levels only (131 and 164px) and the one-line quote is level with the two-line ones. Delete this block to go back. */
 .review-card p {
     min-height: calc(0.5 * 4.236rem + 0.382rem + 2 * 1.55em);
 }
 
-/* Reviews: the short quote is no longer centred in its card (2026-12-07, the user's screenshot: Monique's quote and its quote mark started about 175px right of her name). Cause: an older rule gave the quote
-   `margin-inline: auto` (from the centred cards); since the cards are left-aligned the quote only shrinks to its text for short quotes, and the auto margins centred that narrow box. Now `margin-inline: 0`,
-   so every quote, quote mark and name share the card's left edge. Delete to go back. */
 .review-card p {
     margin-inline: 0;
 }
 
-/* Reviews: larger quote text (2026-12-07, "agrandis la police des avis"): 1.35rem (21.6px) -> 1.5rem (24px, 1.111x; the line-height 1.55 and the two-line minimum height follow because they are in em). Phones: 1.25rem (20px)
-   to keep the lines readable on 308px cards. Delete this block to go back. */
 .review-card p {
     font-size: 1.25rem;
 }
@@ -6468,21 +5591,14 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Nos soins banner, option 2 (2026-12-07, the user: "pour la bannière Nos soins essaie le 2"): label and title alone on the left, no right column, a LOWER banner so the visitor reaches the treatments sooner.
-   The intro sentence (option 1) is removed from the HTML. Vertical padding 1.618rem (26px) above the label and under the title (was about 70px / 68px): banner about 211px at 1440
-   (was 296px), the label-to-title gap stays 15px. The drawing stays hidden. Delete this block to get the 296px banner back. */
 #soins_header {
     padding-block: 1.618rem;
 }
 
-/* Nos soins banner, more air (2026-12-07, "ajoute de l'air"): vertical padding 2.618rem (42px) instead of 1.618rem (26px), so the banner is about 242px at 1440 (was 210px). Delete to go back. */
 #soins_header {
     padding-block: 2.618rem;
 }
 
-/* Footer: "Be Chill" in large (2026-12-07, "que faudrait-il mettre mais qui reste sobre, peut-être Be Chill en grand?" then "ok"): the footer logo is the hand drawing WITH the "Be Chill" lettering
-   (`asset/footer-logo-bechill.png`, 940 x 1000, cropped from `BE CHILL blanc  Typo+logo.png`, white on transparent) instead of the hands alone (136px). 17rem (272px) wide on desktop, 12.5rem (200px) on phones,
-   centred, nothing else in the footer changes (icons, gold hairline, address line). Delete this block and put `BE CHILL blanc  logo.png` back in index.html to go back. */
 .footer_logo {
     width: 12.5rem;
 }
@@ -6493,20 +5609,12 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Footer review (2026-12-07, "appelle le front end pour améliorer le footer"). Measured at 1440 and 390: the vertical rhythm is already on the phi scale (68px above the logo, 26px logo to icons, 42px icons to hairline,
-   26px hairline to text, 42px under the text: 42 / 26 = 1.615), the three icons are 44px targets on a 60px pitch, the legal line is one line at 736px (stacked on phones), text 14px at 78% white (about 9:1). Nothing
-   there is changed. One real defect: the phone number is a tap-to-call link only 25px tall (the global minimum for touch is 44px, WCAG 2.5.8 asks 24px but the site's own rule is 44px). Its hit area is now 44px
-   (padding 9.5px with equal negative margin, so the layout does not move). Not changed on purpose: no navigation links (the client removed them), no extra copy. */
 .footer_phone a {
     display: inline-block;
     padding-block: 0.594rem;
     margin-block: -0.594rem;
 }
 
-/* Footer: social icons on the legal line (2026-12-07, the user chose option 3 for "les liens réseaux sociaux, dispositions dans le footer ?"). From 1000px the footer is a grid on the 1112px column (the
-   edges of every section: 157 to 1269px at 1440): the logo + "Be Chill" centred on top, a fine gold hairline across the whole column, then ONE row under it: address, phone and (c) on the left, the three icons on the
-   right (the legal text is left-aligned there). Below 1000px nothing changes (everything centred and stacked, icons under the logo). The hairline is a pseudo-element of the footer so it spans both columns.
-   Delete this block to go back to the icons under the logo. */
 @media (min-width: 1000px) {
     .footer_inner {
         display: grid;
@@ -6552,9 +5660,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Footer legal line centred from 600 to 999px (found while checking option 3): the old trick `left: 50%; transform: translateX(-50%)` with a 720px box put the line 39px off-centre at 768px and 23px past the
-   left edge of the screen (legal box x = -23 to 697 on a 753px page). Below 1000px the line is now a normal centred block (static, full width of the 40rem column, wrapping onto two lines). 1000px and up keep the
-   grid of the previous block, phones keep their stack. */
 @media (min-width: 600px) and (max-width: 999px) {
     footer .footer_legal {
         position: static;
@@ -6565,9 +5670,6 @@ header .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Footer: Salonkee booking link before the social icons (2026-12-07, the user: "ajoute le lien Salonkee à côté des réseaux sociaux, en premier ou en dernier?" - first: it is an action, not a network, and the
-   row reads left to right as "book, then follow"). A text link "Réserver" (DM Sans 14px weight 500, white 85%, pale gold on hover and focus), 44px tall, followed by a fine vertical divider (1px, pale gold 25%, 22px) before
-   the three icons; opens Salonkee in a new tab like the other Réserver buttons. aria-label "Réserver sur Salonkee (nouvel onglet)" contains the visible word. Delete the link and this block to remove it. */
 footer .social-icons-layout {
     align-items: center;
 }
@@ -6593,7 +5695,6 @@ footer .social-icons-layout {
     color: #E8D5A3;
 }
 
-/* The footer's generic rule `footer .social-icons a { width: 44px; height: 44px; justify-content: center }` squeezed the text link into a 44px box (the word overflowed its divider): the booking link overrides it. */
 footer .social-icons a.social-book {
     width: auto;
     height: auto;
@@ -6607,8 +5708,6 @@ footer .social-icons a.social-book {
     margin: 0 0.382rem 0 0;
 }
 
-/* Contact form feedback (2026-12-07): the honeypot field is moved off-screen (not display:none, which some bots detect) and hidden from assistive tech; the status line under the button is green-brown on success and
-   dark red on error, 16px, `#2f5d3a` (7.6:1 on cream) / `#8c1d18` (7.7:1). */
 .hp-field {
     position: absolute;
     left: -9999px;
@@ -6637,9 +5736,6 @@ footer .social-icons a.social-book {
     cursor: progress;
 }
 
-/* Contact form: lighter focus (2026-12-07, the user: "le outline du formulaire est noir quand on clique dedans, c'est trop lourd"). The global focus ring (2px solid #4A241D, offset 3px) is replaced on the three
-   fields by a 1px gold border (`#A07A22`, 3.9:1 on white: the 3:1 minimum for a focus indicator, WCAG 1.4.11 / 2.4.11) plus a soft 3px halo of the same gold at 18%, no outline. The buttons keep their own
-   ring. Delete this block to go back to the dark ring. */
 .contact-form input:focus,
 .contact-form input:focus-visible,
 .contact-form textarea:focus,
@@ -6649,7 +5745,6 @@ footer .social-icons a.social-book {
     box-shadow: 0 0 0 3px rgba(160, 122, 34, 0.18);
 }
 
-/* Footer booking link shows the Salonkee wordmark (2026-12-07, the user: "ok" to using the logo): white SVG 121 x 22 shown at 88 x 16px, 85% opacity, full white on hover and focus; the accessible name stays "Réserver sur Salonkee (nouvel onglet)" (aria-label). */
 footer .social-icons a.social-book img {
     display: block;
     width: 5.5rem;
@@ -6663,12 +5758,10 @@ footer .social-icons a.social-book:focus-visible img {
     opacity: 1;
 }
 
-/* Savoir-faire background a little darker (2026-12-07, the user's request): overlay 60% -> 70% over `savoir-faire-huile.jpg`; the text only gets more contrast. Delete the block to go back to 60%. */
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-huile.jpg");
 }
 
-/* Tile ampersand in Jost (2026-12-07, the user's request): the "&" of "Drainage & Silhouette" and "Soins visage & anti-âge" was DM Sans 300; now Jost 300 (already loaded for the nav and the reviews). Delete the block to go back to DM Sans. */
 .amp {
     font-family: 'Jost', sans-serif;
     font-weight: 300;
@@ -6678,52 +5771,43 @@ footer .social-icons a.social-book:focus-visible img {
     font-style: italic;
 }
 
-/* Tile ampersand: DM Sans 300 italic (2026-12-07, the user: "essaie avec la police précédente en italique"); replaces the Jost italic. Delete the block to return to Jost italic. */
 .amp {
     font-family: 'DM Sans', sans-serif;
 }
 
-/* Header Contact aligned by its text (2026-12-07, the user chose option A): the button's 22.4px side padding put the word "Contact" 23px short of the 1112px column edge. From 1000px a negative right margin of the same size (1.4rem) lets the button's fill overhang the edge while the text ends on it (x = 1269 at 1440, like the right edge of the sections). Delete the block to go back. */
 @media (min-width: 1000px) {
     header .contact-btn {
         margin-right: -1.4rem;
     }
 }
 
-/* Savoir-faire photo (2026-12-07, the user gave the Salonkee marketing image of the salon): `asset/savoir-faire-salonkee.jpg` (2340 x 1420, cut from the 2340 x 1800 original to remove the torn-paper edges at the top and bottom and the scroll bar at the foot), under the same 70% dark overlay. Photo centred on the face (`center 40%`). Delete the block to go back to the oil photo (`savoir-faire-huile.jpg`). */
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-salonkee.jpg");
     background-position: center 40%;
 }
 
-/* Savoir-faire photo, second try (2026-12-07, the user: "try this one but avoid the Be Chill logo, crop it"): the Salonkee cover image `asset/savoir-faire-cover.jpg` (1285 x 1050, cut from the 1785 x 1050 original from x = 500, which removes the Be Chill logo and the wall at the left), 70% overlay, positioned at 25% from the top so the face stays in view. Replaces the marketing image of the previous block; delete this block to go back to it. */
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-cover.jpg");
     background-position: center 25%;
 }
 
-/* Savoir-faire photo, third try (2026-12-07, the user: "try this one"): `asset/savoir-faire-madero.webp` (1440 x 1775, portrait, wooden madérothérapie tools on a white towel in a spot of light; no logo, no person), 70% overlay, `center 24%` so the tools fill the landscape band (about 41% of the photo's height shows at 1440). Replaces the cover photo of the previous block; delete this block to go back to it. */
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-madero.webp");
     background-position: center 24%;
 }
 
-/* Savoir-faire photo moved toward the top (2026-12-07, "centre it more to top"): `center 24%` -> `center 8%`, so the top of the tools (the cup and the pink roller) is in view and the lower towel is cropped. Delete the block to go back to 24%. */
 .formation-hero {
     background-position: center 8%;
 }
 
-/* Savoir-faire photo toward the bottom (2026-12-07, "sorry, to the bottom"): `center 8%` -> `center 50%`, so the wooden spatula and the lit towel come into view and the top of the tools is cropped. Delete the block to go back to 8%. */
 .formation-hero {
     background-position: center 50%;
 }
 
-/* Savoir-faire photo, a bit less low (2026-12-07, "less"): `center 50%` -> `center 35%`, between the earlier 24% and 50%. Delete the block to go back to 50%. */
 .formation-hero {
     background-position: center 35%;
 }
 
-/* Savoir-faire "du geste juste" in a refined gold (2026-12-07, the user: the yellow is cheap, "make it doré"). The flat `#D4A53F` read as yellow; the italic now has a soft metallic gold gradient, light champagne (#F0DFA8) at the top to antique gold (#C4A04E) at the foot, clipped to the letters, with a fine dark shadow for depth. Large text, so 3:1 is enough; the lowest stop on the darkened photo measures well above it (computed, not measured on the render). Falls back to the flat gold `#D9BE7C` where `background-clip: text` is unsupported. Delete the block to go back to the flat gold. */
 .formation-hero .hero-title span {
     color: #D9BE7C;
     background-image: linear-gradient(180deg, #F0DFA8 8%, #D8BC74 48%, #C4A04E 95%);
@@ -6733,13 +5817,11 @@ footer .social-icons a.social-book:focus-visible img {
     filter: drop-shadow(0 1px 1px rgba(19, 10, 5, 0.45));
 }
 
-/* "du geste juste" without glow (2026-12-07, the user: "remove the glow or the effect"): the drop-shadow of the gold block and the soft text-shadow inherited from the title (0 2px 24px, which showed as a halo) are removed on the italic span; the gold gradient stays. For a flat gold too, replace the gradient by `background: none; -webkit-text-fill-color: #D9BE7C`. Delete the block to bring the shadow back. */
 .formation-hero .hero-title span {
     filter: none;
     text-shadow: none;
 }
 
-/* Son parcours photo shorter (2026-12-07, the user: "je veux que la hauteur de la photo soit plus petite"; the top-crop of the file was reverted). From 1000px the photo box no longer fills the three paragraphs (637px at 1440): it keeps its 406px width and takes the ratio 1 : 1.272 (the square root of phi, one type step below the golden portrait), 516px high, aligned with the top of the first paragraph (`align-self: start`); the image fills it (cover). From 768 to 999px the photo is already 251 x 406 and is not touched. Delete the block to go back to the full height. */
 @media (min-width: 1000px) {
     .formation_bio > .formation_bio_photo {
         align-self: start;
@@ -6751,8 +5833,6 @@ footer .social-icons a.social-book:focus-visible img {
         height: 100%;
     }
 }
-
-/* Caption under the Son parcours photo (2026-12-07, the user: a legend with the name, "juste Ana, avec un n"). `<p class="bio_caption">Ana</p>` inside `.formation_bio_photo`: Playfair Display 1.272rem (20px), brown `#4A241D` (about 13:1 on the cream), 1rem under the photo. From 1000px it sits just under the photo box, outside it (the box keeps its 5px radius and shadow, which now sit on the image: `overflow: visible`, the image rounds its own corners); from 768 to 999px it is the next flex item under the image; hidden with the photo on phones. The photo is still a stock portrait (Jake Nackos): the caption names Ana, so replace the photo with hers before going live. Delete this block and the `<p>` to remove it. */
 
 @media (min-width: 768px) and (max-width: 999px) {
     .formation_bio_photo {
@@ -6770,19 +5850,6 @@ footer .social-icons a.social-book:focus-visible img {
     }
 }
 
-/* Caption "Ana" styled as a real caption (2026-12-07, the user: "la légende ne fait pas très légende"). A caption reads as a signature attached to the photo, not as a loose word: a fine gold line (1.618rem long, 1px, `#A07A22`) then the name in Playfair Display italic 1.272rem, `#4A241D`, on one baseline, 1.618rem under the photo (was 1rem) so the line and the name read as one unit under the image. The italic echoes the gold italic words of the titles. Delete the block to go back to the plain name. */
-
-/* Caption "Ana" centred under the photo (2026-12-07, "centre"): the caption spans the photo's width and centres the gold line and the name as one unit. Delete the block to go back to the left edge. */
-
-/* Caption "Ana" without the gold line (2026-12-07, "enlève la barre"): the `::before` line is removed; the name stays centred under the photo. Delete the rule to bring the line back. */
-
-/* Caption "Ana (Be Chill massage Uccle)" (2026-12-07, the user: "rajoute (Be Chill massage Uccle)"): the place and brand follow the name in a `<span>`: DM Sans 14px weight 400, `#5E4F44` (7.8:1 on the cream), upright, on the same line as the italic name. The caption is a centred block (not flex) so on a narrow photo (251px at 768px) the span drops to a second line instead of overflowing; from 1000px the box is 340px or more and it stays on one line. Delete the block (and the span) to go back to the name alone. */
-
-/* Caption: "(Be Chill Massage Uccle)" in the same type as "Ana" (2026-12-07, the user's request): Playfair Display italic, same weight and tracking, 1rem (16px, a step under the 20px name so the name stays first), colour `#5E4F44`. Delete the block to go back to DM Sans 14px. */
-
-/* Caption: "(Be Chill Massage Uccle)" at the same size as "Ana" (2026-12-07, the user: "même taille que Ana"): 1.272rem (20px) instead of 1rem. On narrow photos the span may wrap: `white-space: normal` so it drops to a second line instead of overflowing. Delete the block to go back to 16px. */
-
-/* Programme box: bigger step text (2026-12-07, the user: "le contenu de formation dans la box peut être plus grand en font size"). From 768px the eight steps go from 20px to 1.4rem (22.4px) and the numerals from 32px to 2.272rem (36.4px). The selectors repeat the `#programme` ones of the earlier programme block because an ID wins over a class. Phones unchanged. Delete the block to go back. */
 @media (min-width: 768px) {
     #programme li span:not(.programme_num) {
         font-size: 1.4rem;
@@ -6793,9 +5860,6 @@ footer .social-icons a.social-book:focus-visible img {
     }
 }
 
-/* "du geste juste" flat gold, and bigger overtitles (2026-12-07, the user: "il y a encore une sorte d'effet sur du geste juste" and "les sur titres devraient tous un peu plus grand, check la proportion").
-   1. The gold gradient clipped to the text (`background-clip: text`) is removed: the words are one flat colour `#D9BE7C` (the mid-tone of the old gradient), no gradient, no shadow, no filter.
-   2. Every overtitle (`.section_label`, the Philosophie and Savoir-faire tags, Adresse / Téléphone / Horaires) goes from 14px to 1rem (16px) from 768px, 0.9375rem (15px) on phones, tracking .16em to .14em so the caps do not spread. Proportion to the section title: 14/52 = 1 : 3.7 before, 16/52 = 1 : 3.25 now (phones 15/32 = 1 : 2.1, was 1 : 2.3); the title keeps 52px (60px for Philosophie). Delete the block to go back. */
 .formation-hero .hero-title span {
     background-image: none;
     -webkit-background-clip: border-box;
@@ -6829,30 +5893,21 @@ small.section_label,
     }
 }
 
-/* "du geste juste" shadow, second pass (2026-12-07): the soft dark text-shadow is set on the title (`.hero-title`) and is painted behind the gold words too, which still read as an effect. It is removed from the title (white on the 70% overlay is about 8:1 without it); the overtitle selectors above also cover `small.section_label` and the Contact label, whose rules were more specific. */
 .formation-hero .hero-title,
 .formation-hero .hero-title span {
     text-shadow: none;
 }
 
-/* Son parcours photo: lighter shadow (2026-12-07, the user: "diminue la shadow sur la photo portrait parcours"). The box carried the deep two-layer shadow of the 2026-11-11 pass (0 22px 48px .38 + 0 4px 10px .22); it now uses the shared photo shadow `--shadow-photo` (0 8px 24px .14), like the contact photo. Delete the block to go back to the deep shadow. */
 .formation_bio_photo {
     box-shadow: var(--shadow-photo);
 }
 
-/* FAQ "?" a little lower (2026-12-07, the user: "descends un peu le ? dans faq"): 1rem (16px; it was 2.618rem / 42px, then raised "un peu" at the user's request) lower than the centre of the title, from 768px. Horizontal position unchanged. Delete the block to go back. */
 @media (min-width: 768px) {
     .faq-section .section_title::before {
         transform: translate(-50%, calc(-50% + 1rem));
     }
 }
 
-/* Certification card: the look of the real certificates (2026-12-07, the user: add the motifs seen on the real certificates in the students photo, "réaliste et pas cheap"; and "Be Chill en italique" in the card title).
-   What the real certificates have (read from the photo): cream paper, soft apricot watercolour clouds along the corners and the bottom edge, a fine frame, the title in spaced serif capitals, and a small round gold seal at the bottom centre. What the card gets, with restraint:
-   1. paper: a very light cream-to-white base and four soft apricot clouds (radial gradients, 14 to 22% opacity, top corners and bottom edge) plus a faint dark paper grain (inline SVG feTurbulence, 4%), on `::before`;
-   2. a double fine gold frame (1px `#A07A22` at 30%, then 1px at 13% four pixels further in), on `::after`, 10px from the edge;
-   3. a gold seal (`asset/certificate-seal.svg`, a scalloped rosette with a gold gradient, two rings and a four-point star like `star.svg`) 3.618rem (58px) wide, centred on the bottom edge, slightly turned, with a soft shadow. It is decorative (aria-hidden). Restored on 2026-12-07 at the user's request ("revient à la première version ... il y avait le sceau avec, on l'enlèvera après si nécessaire").
-   The content sits above the layers; the text colours are unchanged (the clouds are light, gold title 4.5:1 or more on the wash). "Be Chill" in the title is the italic of the other section titles. The seal needs the card to keep `overflow: visible` (it does). Delete this block, the `<span class="certificate_seal">` and the `<i>` to go back. */
 .formation_certificate {
     position: relative;
     isolation: isolate;
@@ -6887,12 +5942,10 @@ small.section_label,
     font-style: italic;
 }
 
-/* Reviews: Monique's name closer to her quote (2026-12-07, the user's screenshot: the one-line quote "Très agréable expérience. Merci" had about 100px of empty space above the name). Cause: the two-line `min-height` added for the level names. It is removed (`min-height: 0`), so every name follows its own quote at the quote's bottom margin; names are now on three levels (one, two, three lines). Delete the block to bring the two-line minimum back. */
 .review-card p {
     min-height: 0;
 }
 
-/* Reviews: a decorative gold closing quote (2026-12-07, the user: "mais un quote doré déco de fermeture"). The inline curly marks were removed from the texts; the gold opening mark above the quote now has a matching gold closing mark `”` at the end of the last line (`::after`, inline, same Playfair face and gold `rgba(160,122,34,.45)`, the same size as the opening one (4.236rem, so the two marks match); line-height 0 keeps the line box unchanged). Decorative (generated content, not read out). Delete the block to remove it. */
 .review-card p::after {
     content: "\201D";
     display: inline;
@@ -6907,7 +5960,6 @@ small.section_label,
     user-select: none;
 }
 
-/* Reviews: the opening gold quote at the start of the text (2026-12-07, the user: "et mets le premier quote au début du texte de l'avis"). The opening mark is no longer a block above the quote: `::before` is inline, at the start of the first line, same size and gold as the closing mark (4.236rem, `rgba(160,122,34,.45)`, line-height 0 so the line box does not grow, `vertical-align -0.38em`). The two marks now frame the text. Delete the block to put the opening mark above the quote again. */
 .review-card p::before {
     display: inline;
     height: auto;
@@ -6917,7 +5969,6 @@ small.section_label,
     vertical-align: -0.38em;
 }
 
-/* Reviews: hanging opening quote (2026-12-07, the user: "pourquoi les autres lignes sont décalées ?"). With the opening mark inline, the first line started after the mark (0.418em advance + 0.12em gap) while the following lines started at the card edge. The mark now hangs in the left margin (hanging punctuation): `margin-left` is minus its advance plus the gap (-0.538em, advance measured with canvas.measureText on Playfair Display = 0.418em), so the first word starts exactly on the same left edge as the other lines. It hangs into the gap between cards (42px at 1440, mark ink about 32px wide). On phones the mark is 3rem so the hanging part stays inside the 24px gutter. Delete the block to go back to the inline mark that pushes the first line. */
 .review-card p::before {
     margin: 0 0.12em 0 -0.538em;
 }
@@ -6929,7 +5980,6 @@ small.section_label,
     }
 }
 
-/* Nos soins title and hero content on the left edge of the tile text (2026-12-07, the user's request). Same formula as the tile panels' side padding. The hero rule follows the desktop hero media query; phones are unchanged. */
 @media (min-width: 768px) {
     #soins_header {
         padding-left: max(2.618rem, calc(25% - 15.5rem));
@@ -6942,13 +5992,11 @@ small.section_label,
     }
 }
 
-/* Programme steps and review quotes in weight 300, like the rest of the body text (2026-12-07, the user's request). */
 #programme li span:not(.programme_num),
 .reviews .review-card p {
     font-weight: 300;
 }
 
-/* The Nos soins label and title were also centred in a 1112px column: start them on the header padding itself. */
 @media (min-width: 768px) {
     #soins_header .section_label,
     #soins_header .section_title {
@@ -6956,7 +6004,6 @@ small.section_label,
     }
 }
 
-/* Hero placement and type (2026-12-07, the user: keep full height, place the text where it looks most premium, check the font sizes). Desktop: the free space under the header is split 0.382 above the block and 0.618 below; subtitle 1rem under the title, button 2.618rem under the subtitle. All widths: subtitle 1.272rem like the page's intro text, button 1rem like the other buttons. The title size is unchanged. */
 @media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
     #top.hero-container {
         justify-content: flex-start;
@@ -6996,14 +6043,10 @@ small.section_label,
     font-size: 1rem;
 }
 
-/* The hero title is the page h1 (it was a paragraph): keep it in the regular weight. */
 .hero-container h1.hero-p1 {
     font-weight: 400;
 }
 
-/* Phone hero like the designers' mobile mockup (2026-12-07, Figma file WVzYmKMy310sC7cPATIKME, node 93:327, scaled x5.27 to 390px):
-   small dark hand logo under the header, large title in the upper third, no subtitle, brown button near the bottom, photo centred.
-   Differences kept: our line breaks, our header, and a soft shade behind the title only, so the white text stays readable. */
 @media (max-width: 699px) {
     #top.hero-container {
         justify-content: flex-start;
@@ -7055,7 +6098,6 @@ small.section_label,
     }
 }
 
-/* Hero button: the mockup's brown at every width (2026-12-07, the user's request). */
 #top.hero-container .cta1 {
     background-color: #4A241D;
     color: #fff;
@@ -7065,7 +6107,6 @@ small.section_label,
     background-color: #130A05;
 }
 
-/* Hero button in capitals from 700px, as on phones (2026-12-07, the user's request). */
 @media (min-width: 700px) {
     #top.hero-container .cta1 {
         text-transform: uppercase;
@@ -7073,7 +6114,6 @@ small.section_label,
     }
 }
 
-/* Tablet and desktop hero centred like the phone mockup (2026-12-07, the user chose "B"): dark hand logo, title on two lines, no subtitle, button right under the title. */
 @media (min-width: 700px) {
     #top.hero-container {
         align-items: center;
@@ -7114,7 +6154,6 @@ small.section_label,
     }
 }
 
-/* Centred hero on short landscape screens (phones held sideways): everything fits the first screen. */
 @media (min-width: 700px) and (orientation: landscape) and (max-height: 500px) {
     #top.hero-container {
         padding-top: 4.5rem;
@@ -7135,7 +6174,6 @@ small.section_label,
     }
 }
 
-/* Centred hero on shorter laptop screens: tighter, so the button stays above the face. */
 @media (min-width: 1000px) and (min-height: 501px) and (max-height: 800px) {
     #top.hero-container {
         padding-top: 4.5rem;
@@ -7154,21 +6192,17 @@ small.section_label,
     }
 }
 
-/* Portrait tablets: the face is higher there, so the button sits near the bottom, as on phones. */
 @media (min-width: 700px) and (max-width: 999px) and (orientation: portrait) {
     #top.hero-container .cta1 {
         margin-top: auto;
     }
 }
 
-/* Logos now carry width and height attributes: keep their proportions. */
 .logo_typo,
 .header_hand_logo {
     height: auto;
 }
 
-/* Every call to action in the hero button's brown, charcoal (header and footer) on hover (2026-12-07, the user's request).
-   Replaces the dark gold fill and its espresso hover. Keyboard focus keeps the resting colour and its ring. */
 body .soins .flex a,
 body .formation-hero .hero-button,
 body .nous_trouver .btn.cta,
@@ -7191,7 +6225,6 @@ body #top.hero-container .cta1:hover {
     color: #fff;
 }
 
-/* Skip link: hidden until reached with the keyboard, then shown over the header. */
 .skip_link {
     position: fixed;
     top: 0.618rem;
@@ -7215,7 +6248,6 @@ body #top.hero-container .cta1:hover {
     outline: none;
 }
 
-/* CTA hover in cream with brown text and outline (2026-12-07, the user: "try cream"). The inset line draws the outline without moving anything. */
 body .soins .flex a:hover,
 body .formation-hero .hero-button:hover,
 body .nous_trouver .btn.cta:hover,
@@ -7228,22 +6260,18 @@ body #top.hero-container .cta1:hover {
     box-shadow: inset 0 0 0 1px #4A241D;
 }
 
-/* Footer Salonkee logo hovers like the social icons (2026-12-07): same zoom and brightening, now eased (it jumped before, only its opacity was animated). */
 footer .social-icons a.social-book img {
     transition: transform 0.2s, opacity 0.2s;
 }
 
-/* Savoir-faire in the colours of the Son parcours photo (2026-12-07, the user: "as the portrait picture in parcours"): its black-olive, darker toward the edges so the wood glows in the middle. */
 .formation-hero {
     background-image: radial-gradient(ellipse 75% 90% at 50% 45%, rgba(10, 11, 6, 0.64) 0%, rgba(10, 11, 6, 0.8) 55%, rgba(10, 11, 6, 0.95) 100%), url("asset/savoir-faire-madero.webp");
 }
 
-/* Savoir-faire description in Playfair Display (2026-12-07, the user's request). Playfair's lightest weight is 400, so the earlier 200 renders as 400. */
 body .formation-hero .hero-lead {
     font-family: 'Playfair Display', serif;
 }
 
-/* Rounder CTAs (2026-12-07, the user: "add more border radius"): 0.618rem (about 10px, was 4px), not a pill (rejected earlier). */
 body .soins .flex a,
 body .formation-hero .hero-button,
 body .nous_trouver .btn.cta,
@@ -7254,14 +6282,12 @@ body header .contact-btn {
     border-radius: 0.618rem;
 }
 
-/* Certification band: a subtle paper texture (2026-12-07, the user's request), fine warm grain over soft mottling, on the same cream. CSS only. */
 .formation_band_students {
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 }
 
-/* Immersion drawing a step smaller (2026-12-07, the user: "slightly too big"): 1 / sqrt(phi) = 78.6% of its column, still on the right edge and bottom line. */
 @media (min-width: 768px) {
     .immersion_container .immersion_deco span {
         width: 78.6%;
@@ -7269,12 +6295,10 @@ body header .contact-btn {
     }
 }
 
-/* Header Contact with a thin pale-gold border (2026-12-07, the user's request). */
 body header .contact-btn {
     border: 1px solid rgba(232, 213, 163, 0.55);
 }
 
-/* Header Contact: cream hover like the other buttons, smaller radius (2026-12-07, the user's request): 0.382rem (6px, was 0.618rem). */
 body header .contact-btn {
     border-radius: 0.382rem;
 }
@@ -7287,7 +6311,6 @@ body header .contact-btn[aria-current="location"]:hover {
     box-shadow: none;
 }
 
-/* Heavier button text on hover (2026-12-07, the user: "too thin"): a fine stroke in the text colour, so the buttons do not change width as a weight change would. */
 body .soins .flex a:hover,
 body .formation-hero .hero-button:hover,
 body .nous_trouver .btn.cta:hover,
@@ -7301,28 +6324,24 @@ body header .contact-btn:hover {
     -webkit-text-stroke: 0.5px currentColor;
 }
 
-/* Header Contact in capitals (2026-12-07, the user's request), tracked like the other capital buttons; a size step down so the word does not look larger than the links. */
 body header .contact-btn {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-size: 0.9375rem;
 }
 
-/* Nous trouver map a step taller (2026-12-07, the user's question): ratio phi squared (2.618 : 1) instead of 3.236 : 1; phones unchanged. */
 @media (min-width: 768px) {
     .nous_trouver .nous_map {
         aspect-ratio: 2.618 / 1;
     }
 }
 
-/* Contact photo ends level with the submit button (2026-12-07, the user's request; it ended with the message field before). Its top stays on the first field. */
 @media (min-width: 768px) {
     .contact-section .contact_photo {
         height: calc(100% - 1.774rem);
     }
 }
 
-/* The confirmation line sits under the form without taking room, so the form ends at the button (at every width). */
 .contact-section .contact-form {
     position: relative;
 }
@@ -7335,7 +6354,6 @@ body header .contact-btn {
     margin: 0.618rem 0 0;
 }
 
-/* All buttons in capitals, with the same letter spacing (2026-12-07, the user's request). */
 body .soins .flex a,
 body .formation-hero .hero-button,
 body .nous_trouver .btn.cta,
@@ -7347,14 +6365,12 @@ body header .contact-btn {
     letter-spacing: 0.06em;
 }
 
-/* Very narrow phones: slightly smaller hints, so "Comment vous appelez-vous ?" is not cut off. */
 @media (max-width: 374px) {
     .contact-section .contact-form input::placeholder {
         font-size: 0.875rem;
     }
 }
 
-/* Form field focus in the contact photo's blue (2026-12-07, the user's request): a deeper shade of the towel blue for the line (visible on white), the towel blue itself for the halo. */
 body .contact-section .contact-form input:focus,
 body .contact-section .contact-form textarea:focus {
     border-color: #5F7C87;
@@ -7362,27 +6378,23 @@ body .contact-section .contact-form textarea:focus {
     outline: none;
 }
 
-/* Header Contact: pale-gold text and border (2026-12-07, the user's request), also while the Contact section is on screen. Hover is unchanged. */
 body header .contact-btn:not(:hover),
 body header .contact-btn[aria-current="location"]:not(:hover) {
     color: #E8D5A3;
     border-color: #E8D5A3;
 }
 
-/* Header Contact heavier, resting and hover (2026-12-07, the user's request): weight 500 (was 300). The hover stroke is no longer needed. */
 body header .contact-btn,
 body header .contact-btn:hover {
     font-weight: 500;
     -webkit-text-stroke: 0;
 }
 
-/* Keep the 1px border on hover, so the button does not change size. */
 body header .contact-btn:hover {
     border-width: 1px;
     border-style: solid;
 }
 
-/* Menu links: hover, pressed and current section in a soft gold (2026-12-07, the user's request) instead of the bright #FFD074. */
 body header .burger-menu a:hover,
 body header .burger-menu a:active,
 body header .burger-menu a:focus-visible,
@@ -7394,17 +6406,14 @@ body header .header_nav_right a[aria-current="location"] {
     color: #D9BE7C;
 }
 
-/* "Savoir-faire" overtitle in the same gold as "du geste juste" (2026-12-07, the user's request). */
 body .formation-hero .hero-tag {
     color: #D9BE7C;
 }
 
-/* Savoir-faire halfway between the black-olive and the candlelight try (2026-12-07, the user: "in between"). Delete this block to go back to the black-olive. */
 .formation-hero {
     background-image: linear-gradient(to bottom, rgba(20, 12, 5, 0.3) 0%, rgba(20, 12, 5, 0.3) 18%, rgba(20, 12, 5, 0) 34%), radial-gradient(ellipse 75% 90% at 50% 45%, rgba(42, 25, 8, 0.63) 0%, rgba(31, 18, 7, 0.79) 55%, rgba(19, 12, 6, 0.945) 100%), url("asset/savoir-faire-madero.webp");
 }
 
-/* Savoir-faire button with a shadow to lift it off the dark band (2026-12-07, the user's request). The hover keeps its inner outline plus the same shadow. */
 body .formation-hero .hero-button:not(:hover) {
     box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
 }
@@ -7413,7 +6422,6 @@ body .formation-hero .hero-button:hover {
     box-shadow: inset 0 0 0 1px #4A241D, 0 0.382rem 1rem rgba(0, 0, 0, 0.35);
 }
 
-/* The other filled buttons get the same shadow (2026-12-07, the user: "same on the other buttons"): softer on the light sections, deeper on the hero photo. */
 body .soins .flex a:not(:hover),
 body .nous_trouver .btn.cta:not(:hover),
 body .info-localisation .btn:not(:hover),
@@ -7436,7 +6444,6 @@ body #top.hero-container .cta1:hover {
     box-shadow: inset 0 0 0 1px #4A241D, 0 0.382rem 1rem rgba(0, 0, 0, 0.2);
 }
 
-/* Savoir-faire: a subtle shadow on the other elements (2026-12-07, the user's request). Text gets a short, tight shadow (not the wide halo removed earlier); the pills take the button's shadow. */
 body .formation-hero .hero-tag,
 body .formation-hero .hero-title,
 body .formation-hero .hero-title span,
@@ -7448,7 +6455,6 @@ body .formation-hero .hero-credentials span {
     box-shadow: 0 0.382rem 1rem rgba(0, 0, 0, 0.35), 0 0.146rem 0.236rem rgba(0, 0, 0, 0.25);
 }
 
-/* Savoir-faire "lamp on the wood" (2026-12-07, colour review by a design agent): dark only behind the words, edges open so wood and towel keep their real colours. Delete this block to go back. */
 .formation-hero {
     background-image: radial-gradient(ellipse 110% 78% at 50% 42%, rgba(28, 16, 8, 0.82) 0%, rgba(28, 16, 8, 0.73) 55%, rgba(28, 16, 8, 0.4) 100%), url("asset/savoir-faire-madero.webp");
 }
@@ -7464,7 +6470,6 @@ body .formation-hero .hero-title span {
     color: #E8CF93;
 }
 
-/* Savoir-faire letter spacing (2026-12-07, the user's request): pills like the button, "du geste juste" back to the font's own spacing. */
 body .formation-hero .hero-credentials span {
     letter-spacing: 0.06em;
 }
@@ -7473,27 +6478,23 @@ body .formation-hero .hero-title span {
     letter-spacing: normal;
 }
 
-/* Reviewer names slightly bigger (2026-12-07): one square-root-of-phi step above the body text, medium weight against the light quotes. */
 body .reviews .review-card span {
     font-size: 1.272rem;
     font-weight: 500;
 }
 
-/* Savoir-faire pills two by two (2026-12-07, the user's choice after comparing with three plus one). */
 @media (min-width: 1000px) {
     body .formation-hero .hero-credentials {
         max-width: 36rem;
     }
 }
 
-/* The longer pills on the first line (2026-12-07, kept by the user). Delete this block to put Magic Hands back first. */
 @media (min-width: 1000px) {
     body .formation-hero .hero-credentials span:nth-child(-n + 2) {
         order: 2;
     }
 }
 
-/* Light navbar, brown Contact button and flat brown footer (2026-12-07, the user: "do the three points" of the colour audit). Delete this block to go back to the charcoal. */
 body header {
     background-color: rgba(250, 248, 243, 0.96);
     background-image: none;
@@ -7582,7 +6583,6 @@ body #toTop:not(:hover) {
     background-color: rgba(74, 36, 29, 0.92);
 }
 
-/* Light navbar, type and states (2026-12-07, the user: "apply everything" after the re-audit). */
 body header .header_aside .burger-menu a,
 body header .header_aside .header_nav_right a {
     font-family: 'Jost', sans-serif;
@@ -7591,7 +6591,6 @@ body header .header_aside .header_nav_right a {
     letter-spacing: 0.02em;
 }
 
-/* Current section: gold, a touch heavier (no width change) and a small dot */
 body header .header_aside .burger-menu a[aria-current="location"],
 body header .header_aside .header_nav_right a[aria-current="location"] {
     color: #7F5E10;
@@ -7622,13 +6621,11 @@ body header .header_aside-right .contact-btn:active:not(.x) {
     color: #4A241D;
 }
 
-/* Contact section on screen: thin gold ring */
 body header .header_aside-right .contact-btn[aria-current="location"],
 body header .header_aside-right .contact-btn[aria-current="location"]:hover {
     box-shadow: 0 0 0 2px #FAF8F3, 0 0 0 3px #A07A22;
 }
 
-/* Keyboard focus: brown ring, visible on the cream bar */
 body header .header_container a:focus-visible,
 body header .header_container button:focus-visible,
 body header .header_container .header_aside .burger-menu a:focus-visible,
@@ -7656,14 +6653,12 @@ body header .header_container .header_aside-right .contact-btn:focus-visible {
     }
 }
 
-/* Solid navbar (2026-12-08, the user: "remove the navbar transparence") */
 body header {
     background-color: #FAF8F3;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
-/* Navbar cream, a touch warmer than white (2026-12-08); phone menu and Contact hover match. */
 body header,
 body header .burger-menu,
 body header .header_aside-right .contact-btn:hover,
@@ -7687,7 +6682,6 @@ body header .header_aside-right .contact-btn[aria-current="location"]:hover {
     }
 }
 
-/* Current section: the brand's four-point star instead of the dot (2026-12-08). Delete this block for the dot. */
 body header .header_aside .burger-menu a[aria-current="location"],
 body header .header_aside .header_nav_right a[aria-current="location"] {
     background-image: url("asset/star.svg");
@@ -7702,24 +6696,20 @@ body header .header_aside .header_nav_right a[aria-current="location"] {
     }
 }
 
-/* Hours note aligned left, like the day names (2026-12-08, the user's request) */
 body .nous_trouver .horaires .horaires_note {
     text-align: left;
 }
 
-/* No line under the navbar (2026-12-08, the user's request) */
 body header {
     border-bottom: 0;
     box-shadow: none;
 }
 
-/* Hero title: a tight shadow that follows the letters, at every width (2026-12-08, the user: "sharper, not as a background") */
 body .hero-container h1,
 body .hero-container h1 * {
     text-shadow: 0 1px 2px rgba(19, 10, 5, 0.55);
 }
 
-/* Footer a bit darker (2026-12-08); back-to-top matches. */
 body footer {
     background-color: #3A1B15;
 }
@@ -7728,20 +6718,17 @@ body #toTop:not(:hover) {
     background-color: rgba(58, 27, 21, 0.92);
 }
 
-/* Fine linen-like grain on the brown footer (2026-12-08); no gradient. */
 body footer {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .88 0 0 0 0 .72 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 240px 240px;
     background-repeat: repeat;
 }
 
-/* No line on top of the footer (2026-12-08, the user's request) */
 body footer {
     border-top: 0;
     box-shadow: none;
 }
 
-/* On desktop the star sits left of the current link, as in the phone menu (2026-12-08, the user's choice) */
 @media (min-width: 1000px) {
     body header .header_aside .burger-menu a,
     body header .header_aside .header_nav_right a {
@@ -7766,7 +6753,6 @@ body footer {
     }
 }
 
-/* Header Contact smaller (2026-12-08): 38px tall to the eye; the invisible edge keeps a 44px tap area. */
 body header .header_aside-right a.contact-btn.contact-btn {
     position: relative;
     box-sizing: border-box;
@@ -7793,7 +6779,6 @@ body header .header_aside-right a.contact-btn.contact-btn::after {
     }
 }
 
-/* Buttons: espresso brown */
 html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
     background-color: #4A2E22 !important;
     border-color: #4A2E22 !important;
@@ -7808,7 +6793,6 @@ html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-butto
     box-shadow: inset 0 0 0 1px #4A2E22 !important;
 }
 
-/* Footer: no line above the address */
 body footer .footer_legal {
     border-top: 0;
 }
@@ -7819,7 +6803,6 @@ body footer .footer_legal {
     }
 }
 
-/* Header Contact: no border or ring; the keyboard focus outline stays */
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn,
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn:hover,
 html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-current] {
