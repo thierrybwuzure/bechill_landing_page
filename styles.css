@@ -946,6 +946,85 @@ body .hero-container h1 * {
     }
 }
 
+/* ===== Philosophie ===== */
+
+.philo_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--white-color-primary);
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    padding-bottom: calc(6.854rem - 1.309rem);
+}
+
+.philo_container small {
+    font-family: 'DM Sans';
+    font-weight: 500;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.philo_container h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 300;
+    margin: 1rem 0 1.45rem;
+    margin-bottom: 1.1rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.philo_container p {
+    font-family: 'DM Sans';
+    width: 80%;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 2.5rem;
+    text-wrap: balance;
+    max-width: 36rem;
+}
+
+.star_icon {
+    height: 2.618rem;
+    width: auto;
+}
+
+.philo_container .star_icon {
+    margin-top: 1.9rem;
+}
+
+@media (max-width: 767px) {
+    .philo_container {
+        padding-top: 4.236rem;
+        padding-bottom: calc(4.236rem - 1.309rem);
+    }
+
+    .philo_container p {
+        font-size: 1.1rem;
+        width: min(100%, 34rem);
+        text-align: left;
+        line-height: 1.65;
+    }
+}
+
+@media (min-width: 768px) {
+    .philo_container {
+        padding-top: 6.854rem;
+    }
+
+    .philo_container h2 {
+        font-size: 3.75rem;
+    }
+
+    .philo_container p {
+        width: 602px;
+        font-size: 1.25rem;
+        line-height: 1.65;
+    }
+}
+
 /* ===== Not merged yet ===== */
 
 .cta {
@@ -960,54 +1039,6 @@ body .hero-container h1 * {
     background-color: #2C2822;
     color: #FAF8F3;
     text-decoration: none;
-}
-
-.philo_container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--white-color-primary);
-    padding: 3.5rem 1.5rem;
-    text-align: center;
-}
-
-.philo_container small,
-.philo_container p {
-    font-family: 'DM Sans';
-    font-size: 1rem;
-}
-
-.philo_container h2 {
-    font-family: var(--font-heading);
-    font-size: 2.2rem;
-    font-weight: 300;
-    margin: 1rem 0 1.45rem;
-}
-
-.philo_h2-span {
-    color: #E8D5A3;
-}
-
-.philo_container small {
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #C9A84C;
-}
-
-.philo_container p {
-    width: 80%;
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 300;
-    color: #8A7A6A;
-    line-height: 2.5rem;
-}
-
-.star_icon {
-    margin-top: 2rem;
 }
 
 .soins_container {
@@ -2170,21 +2201,6 @@ h2.section_title {
     .flex_reverse {
         flex-direction: row-reverse;
     }
-
-    .philo_container {
-        padding-block: 6rem 7.5rem;
-    }
-
-    .philo_container h2 {
-        font-size: 3.75rem;
-        line-height: 5.5rem;
-    }
-
-    .philo_container p {
-        width: 602px;
-        font-size: 1.25rem;
-        line-height: 1.65;
-    }
 }
 
 @media (min-width: 1600px) {
@@ -2222,15 +2238,6 @@ h2.section_title {
         font-size: 0.875rem;
         line-height: 1.5rem;
         margin-bottom: 1.5rem;
-    }
-
-    .philo_container h2 {
-        line-height: 2.7rem;
-    }
-
-    .philo_container p {
-        font-size: 1.1rem;
-        line-height: 2.05rem;
     }
 
     .horaire-item {
@@ -2501,14 +2508,6 @@ small.section_label,
 .info-localisation .btn,
 footer p {
     font-size: 0.875rem;
-}
-
-@media (max-width: 767px) {
-    .philo_container p {
-        width: min(100%, 34rem);
-        text-align: left;
-        line-height: 1.65;
-    }
 }
 
 .faq-item {
@@ -4472,14 +4471,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) {
-    .philo_container {
-        padding-block: 6.854rem;
-    }
-
-    .philo_container h2 {
-        line-height: 1.15;
-    }
-
     .immersion_header {
         padding-top: 6.854rem;
     }
@@ -4498,10 +4489,6 @@ footer .social-icons a {
 }
 
 @media (max-width: 767px) {
-    .philo_container {
-        padding-block: 4.236rem;
-    }
-
     .immersion_header {
         padding-top: 4.236rem;
     }
@@ -4725,39 +4712,6 @@ footer .social-icons a {
 
 .immersion_texte h3 {
     color: #3A1B15;
-}
-
-.star_icon {
-    height: 2.618rem;
-    width: auto;
-}
-
-.philo_container h2 {
-    margin-bottom: 1.1rem;
-}
-
-.philo_container .star_icon {
-    margin-top: 1.9rem;
-}
-
-.philo_container p {
-    text-wrap: balance;
-    max-width: 36rem;
-}
-
-.philo_container h2 {
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-}
-
-.philo_container {
-    padding-bottom: calc(6.854rem - 1.309rem);
-}
-
-@media (max-width: 767px) {
-    .philo_container {
-        padding-bottom: calc(4.236rem - 1.309rem);
-    }
 }
 
 .soins .flex a,
