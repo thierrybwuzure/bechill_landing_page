@@ -13,9 +13,6 @@ html {
 /* Design tokens. */
 :root {
     --white-color-primary: #fff;
-    --light-color-primary: #f9edd4;
-    --light-color-secondary: #ffd074;
-    --accent-color-yellow: #ffd074;
     --text-color-light: #faf8f3;
     --golden-ratio: 1.618;
     --shadow-photo: 0 8px 24px rgba(0, 0, 0, 0.14);
@@ -23,7 +20,6 @@ html {
     --font-playfair: 'Playfair Display', serif;
     --gold-on-light: #8F6B14;
     --gold-numeral-on-light: #A07A22;
-    --contact-bg: #735F52;
     --card-color-primary: #76564A;
 }
 
@@ -168,8 +164,6 @@ body header :focus-visible {
 }
 
 .header_burger-btn:focus-visible {
-    outline: 2px solid #FFD074;
-    outline-offset: 2px;
     border-radius: 4px;
 }
 
@@ -288,11 +282,6 @@ body header .header_container .header_aside .burger-menu a:focus-visible {
     border-radius: 4px;
 }
 
-.header_logo_link:focus-visible {
-    outline: 2px solid #FFD074;
-    outline-offset: 4px;
-}
-
 .header_hand_logo {
     width: 60%;
 }
@@ -342,19 +331,8 @@ body header .header_container .header_aside .header_nav_right a:focus-visible {
     display: inline-flex;
     align-items: center;
     margin-left: 0.5em;
-    background: transparent;
     line-height: 1;
     font-family: 'Jost', sans-serif;
-}
-
-.contact-btn:hover {
-    background: #FFD074;
-}
-
-.contact-btn:focus-visible {
-    background: #FFD074;
-    outline: 2px solid #FFD074;
-    outline-offset: 3px;
 }
 
 header .contact-btn[aria-current="location"]:focus-visible:not(:hover) {
@@ -470,12 +448,7 @@ html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-
     }
 
     .burger-menu.open {
-        position: static;
-        display: flex;
-        min-width: 0;
-        border-radius: 0;
         box-shadow: none;
-        animation: none;
         background: none;
     }
 
@@ -585,8 +558,6 @@ html body header .header_aside-right a.contact-btn.contact-btn.contact-btn[aria-
     }
 
     .header_nav_right a:focus-visible {
-        outline: 2px solid #FFD074;
-        outline-offset: 4px;
         border-radius: 4px;
     }
 
@@ -2761,11 +2732,6 @@ body .formation-hero .hero-button:not(:hover) {
     font-weight: 500;
 }
 
-.info-localisation .btn:hover,
-.info-localisation .btn:focus-visible {
-    background: var(--light-color-secondary);
-}
-
 .horaires {
     width: calc(100% - 3rem);
     flex: 1;
@@ -3294,17 +3260,11 @@ body .contact-section .contact-form textarea:focus {
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    background: #4A241D;
     font-weight: 500;
     margin-top: 0.618rem;
     width: auto;
     padding-inline: 2.618rem;
     align-self: flex-start;
-}
-
-.contact-form button:hover,
-.contact-form button:focus-visible {
-    background: #FFD074;
 }
 
 .contact-form button[disabled] {
@@ -3875,11 +3835,6 @@ h2.section_title {
     font-size: 2rem;
     font-weight: 400;
     line-height: 1.15;
-}
-
-.soins .flex a:focus-visible,
-.nous_trouver .btn.cta:focus-visible {
-    color: #4A241D;
 }
 
 .soins .flex a,
