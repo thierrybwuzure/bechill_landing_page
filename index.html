@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Be Chill Massages</title>
     <meta name="description" content="Massage personnalisé, Head Spa, drainage et soins du visage chez Be Chill à Uccle (Bruxelles). Réservez votre moment de détente en ligne.">
-    <!-- Favicon: the hand logo in white on the dark brown of the header (asset/favicon-32.png, favicon-64.png, apple-touch-icon.png) -->
     <link rel="icon" type="image/png" sizes="32x32" href="./asset/favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="./asset/favicon-64.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./asset/apple-touch-icon.png">
@@ -23,7 +22,6 @@
         <div class="header_container">
             <div class="header_aside header_aside-left">
 
-                <!-- Burger -->
                 <button type="button" class="header_burger-btn" id="burgerBtn" aria-label="Ouvrir le menu" aria-controls="burgerMenu"
                     aria-expanded="false">
                     <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
@@ -36,7 +34,6 @@
                     <ul>
                         <li><a href="#top">Accueil</a></li>
                         <li><a href="#soins_header">Services</a></li>
-                        <!-- <li><a href="#tarifs">Tarifs</a></li> -->
                         <li><a href="#formation">Formations</a></li>
                         <li><a href="#formation-details">Parcours</a></li>
                         <li class="nav_right_copy"><a href="#faq">FAQ</a></li>
@@ -64,24 +61,16 @@
 
     <main id="main" tabindex="-1">
 
-    <!-- Section 1 - Hero -->
+    <!-- Hero -->
 
     <div id="top" class="hero-container">
-        <!-- Hero video disabled for now so the hero image shows
-        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true"
-            poster="./asset/hero-poster.jpg">
-            <source src="./asset/professional-masseuse-gently-applying-pressure-to-2026-01-21-16-33-57-utc.mp4"
-                type="video/mp4">
-        </video> -->
         <img class="logo_typo" src="./asset/logo-hands-480.webp" alt="Be Chill logo" width="480" height="419">
         <h1 class="hero-p1"><span class="nw">Prenez soin</span> <span class="nw">de&nbsp;votre esprit</span><br><span class="hero-p1-span"><i><span class="nw">en prenant soin</span> <span class="nw">de&nbsp;votre corps</span></i></span></h1>
         <p class="hero-p2">Massage personnalisé & rituels de bien-être</p>
         <a class="cta1" href="https://salonkee.be/salon/be-chill" target="_blank" rel="noopener">S'offrir un instant</a>
-        <!-- TRIAL option 1: the two texts in a line at the bottom of the hero (compare with option 3 in Philosophie) -->
-        
     </div>
 
-    <!-- Section 2 - Philosophy-->
+    <!-- Philosophie -->
 
     <div class="philo_container">
         <small>Notre philosophie</small>
@@ -94,7 +83,7 @@
         <img class="star_icon" src="./asset/star.svg" alt="star icon" width="25" height="25">
     </div>
 
-    <!-- Section 3 - Nos Soins -->
+    <!-- Nos soins -->
 
     <div class="soins_container">
 
@@ -220,7 +209,7 @@
         </div>
     </div>
 
-    <!-- SECTION FORMATION / SAVOIR-FAIRE -->
+    <!-- Savoir-faire -->
     <section id="formation" class="formation-hero">
 
         <div class="hero-overlay">
@@ -250,7 +239,7 @@
 
     </section>
 
-    <!-- Formation details: bio, programme, certificate, students -->
+    <!-- Son parcours, Formation (programme), Certification -->
     <section id="formation-details" class="formation-details">
 
         <div class="formation_band formation_band_bio">
@@ -330,8 +319,7 @@
 
     </section>
 
-    <!-- Section Contact -->
-    <!-- Section FAQ -->
+    <!-- FAQ -->
     <section id="faq" class="faq-section">
         <small class="section_label">FAQ</small>
         <h2 class="section_title">Questions<br><span>fréquentes</span></h2>
@@ -356,7 +344,7 @@
         </div>
     </section>
 
-    <!-- Section Horaires -->
+    <!-- Nous trouver: address, opening hours, map -->
 
     <div id="nous_trouver" class="nous_trouver">
         <div class="nous_header">
@@ -385,13 +373,6 @@
                     </a>
                 </div>
             </div>
-
-            <!-- TODO (map trial): the Google Maps embed is commented out for now. Decide whether to remove it
-                 (and the .localisation_map CSS) or bring it back, e.g. at a larger size.
-            <iframe class="localisation_map" title="Carte : Be Chill, Chaussée d'Alsemberg 842, 1180 Uccle"
-                src="https://www.google.com/maps?q=Chauss%C3%A9e+d%27Alsemberg+842,+1180+Uccle,+Belgique&output=embed"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            -->
         </section>
 
         <section class="horaires">
@@ -433,13 +414,13 @@
         </div>
     </div>
 
-    <!-- Reviews Carousel -->
+    <!-- Avis clients -->
 
     <section id="avis" class="reviews" aria-label="Avis clients">
 
         <small class="section_label reviews_label">Avis clients</small>
 
-        <!-- Looping strip: script.js clones the first cards at the end and slides one card at a time -->
+        <!-- Looping strip: script.js clones the first cards at the end and scrolls it continuously -->
         <div class="reviews_viewport">
             <div class="carousel-track">
 
@@ -491,8 +472,7 @@
         </div>
     </section>
 
-
-    <!-- Section Contact -->
+    <!-- Contact -->
     <section id="contact" class="contact-section">
         <small class="section_label">CONTACT</small>
         <h2 class="section_title">Parlons<br><span>ensemble</span></h2>
