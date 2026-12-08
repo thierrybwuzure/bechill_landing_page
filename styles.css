@@ -1896,6 +1896,152 @@ body .formation-hero .hero-credentials span {
     }
 }
 
+/* ===== Formation (programme) ===== */
+
+.formation_band_programme {
+    background-color: var(--white-color-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #fff 0%, #fbf8f1 100%);
+}
+
+#programme {
+    scroll-margin-top: 63px;
+}
+
+.formation_band_programme .section_label {
+    text-align: center;
+    color: var(--gold-on-light);
+}
+
+.formation_band_programme .section_title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.formation_band_programme .section_title span {
+    color: var(--gold-numeral-on-light);
+}
+
+.formation_programme {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid #e3e3e3;
+    background-color: var(--white-color-primary);
+    color: #222;
+}
+
+.formation_band_programme .formation_programme {
+    max-width: 44rem;
+    margin-inline: auto;
+}
+
+.programme_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.programme_list li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #ececec;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #2C2822;
+}
+
+.programme_num {
+    flex-grow: 0;
+    flex-shrink: 0;
+    font-family: var(--font-heading);
+    flex-basis: 2.75rem;
+    font-size: 1.5rem;
+    color: var(--gold-numeral-on-light);
+}
+
+.programme_list li span:not(.programme_num) {
+    text-wrap: balance;
+}
+
+.programme_list li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 767px) {
+    .formation_band_programme {
+        row-gap: 0;
+    }
+
+    .formation_band_programme .section_title {
+        margin-top: 0.95rem;
+    }
+
+    .formation_band_programme .formation_programme {
+        margin-top: 2.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .formation_band_programme {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+        column-gap: 3rem;
+        align-items: start;
+        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
+        grid-template-rows: auto auto 1fr;
+        row-gap: 0;
+    }
+
+    .formation_band_programme::after {
+        content: "";
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: start;
+        margin-top: 2.618rem;
+        width: 72%;
+        aspect-ratio: 1.19 / 1;
+        background-color: #A07A22;
+        opacity: 0.35;
+        -webkit-mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
+        mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
+        pointer-events: none;
+    }
+
+    .formation_band_programme .section_label {
+        grid-column: 1;
+        text-align: left;
+        padding-inline: 0;
+        margin-inline: 0;
+        margin-bottom: 0;
+    }
+
+    .formation_band_programme .section_title {
+        grid-column: 1;
+        text-align: left;
+        padding-inline: 0;
+        margin-inline: 0;
+        margin-top: 0.95rem;
+    }
+
+    .formation_band_programme .formation_programme {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        width: auto;
+        max-width: none;
+        margin: 0;
+    }
+
+    .programme_list li {
+        font-size: 1.1rem;
+    }
+
+    #programme .programme_num {
+        flex-basis: 3.5rem;
+        font-size: 2.272rem;
+    }
+}
+
 /* ===== Not merged yet ===== */
 
 .cta {
@@ -1941,10 +2087,6 @@ body .formation-hero .hero-credentials span {
     color: var(--text-color-light);
 }
 
-.formation_band_programme {
-    background-color: var(--white-color-primary);
-}
-
 .formation_bio,
 .formation_programme,
 .formation_certificate,
@@ -1980,41 +2122,6 @@ body .formation-hero .hero-credentials span {
     width: 100%;
     height: auto;
     border-radius: 3px;
-}
-
-.formation_programme {
-    padding: 0.5rem 1.5rem;
-    border: 1px solid #e3e3e3;
-    border-radius: 8px;
-    background-color: var(--white-color-primary);
-    color: #222;
-}
-
-.programme_list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.programme_list li {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    border-bottom: 1px solid #ececec;
-}
-
-.programme_list li:last-child {
-    border-bottom: none;
-}
-
-.programme_num {
-    flex: 0 0 2rem;
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    color: #C9A84C;
 }
 
 .formation_certificate {
@@ -2594,26 +2701,9 @@ h2.section_title {
         padding-block: 5rem;
     }
 
-    .formation_band_programme {
-        display: grid;
-        grid-template-columns: 1.618fr 1fr;
-        column-gap: 3rem;
-        align-items: start;
-        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
-    }
-
-    .formation_band_programme .formation_programme {
-        width: auto;
-        margin: 0;
-    }
-
     .students_photo {
         width: min(100%, 480px);
         margin-inline: auto;
-    }
-
-    .programme_list li {
-        font-size: 1rem;
     }
 
     h2.section_title {
@@ -2952,10 +3042,6 @@ header,
         margin: 0;
     }
 
-    .formation_band_programme {
-        align-items: stretch;
-    }
-
     .immersion_box,
     hr {
         grid-column: 1;
@@ -3113,18 +3199,6 @@ footer p {
     border-radius: 5px;
 }
 
-.programme_list li {
-    font-size: 1rem;
-    line-height: 1.5;
-    color: #2C2822;
-}
-
-.programme_num {
-    flex-basis: 2.75rem;
-    font-size: 1.5rem;
-    color: var(--gold-numeral-on-light);
-}
-
 .formation_certificate h3 {
     font-size: 1.75rem;
 }
@@ -3147,12 +3221,6 @@ footer p {
 .certificate_stats span {
     font-size: 0.875rem;
     color: #5F5043;
-}
-
-@media (min-width: 768px) {
-    .programme_list li {
-        font-size: 1.1rem;
-    }
 }
 
 .formation_certificate {
@@ -3247,49 +3315,6 @@ footer p {
     .students_row picture {
         display: block;
         align-self: center;
-    }
-
-    .formation_band_programme {
-        display: block;
-        padding-inline: 0;
-    }
-
-    .formation_band_programme .formation_programme {
-        width: min(1112px, 100% - 3rem);
-        margin-inline: auto;
-    }
-}
-
-.programme_list li span:not(.programme_num) {
-    text-wrap: balance;
-}
-
-.formation_band_programme .section_label,
-.formation_band_programme .section_title {
-    text-align: center;
-}
-
-.formation_band_programme .section_label {
-    color: var(--gold-on-light);
-}
-
-.formation_band_programme .section_title {
-    margin-bottom: 0.5rem;
-    color: #000;
-}
-
-.formation_band_programme .section_title span {
-    color: var(--gold-numeral-on-light);
-}
-
-.formation_band_programme .formation_programme {
-    max-width: 44rem;
-    margin-inline: auto;
-}
-
-@media (min-width: 768px) {
-    .formation_band_programme .formation_programme {
-        margin-top: 2.618rem;
     }
 }
 
@@ -3613,11 +3638,6 @@ footer p {
         display: inline-block;
         padding-left: 0.2em;
     }
-}
-
-.formation_band_programme {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #fff 0%, #fbf8f1 100%);
 }
 
 .formation_certificate {
@@ -4009,10 +4029,6 @@ footer .social-icons a {
     scroll-margin-top: 63px;
 }
 
-#programme {
-    scroll-margin-top: 63px;
-}
-
 .formation_band_bio,
 .formation_band_students,
 .nous_trouver,
@@ -4207,7 +4223,22 @@ footer .social-icons a {
 
 @media (min-width: 768px) {
     .immersion_texte p,
-    #programme li span:not(.programme_num),
+    #programme li span:not(.programme_num) {
+        font-size: 1.2rem;
+    }
+}
+
+/* ===== Formation (programme) ===== */
+
+@media (min-width: 768px) {
+    #programme li span:not(.programme_num) {
+        font-size: 1.4rem;
+    }
+}
+
+/* ===== Not merged yet ===== */
+
+@media (min-width: 768px) {
     .faq-item p {
         font-size: 1.2rem;
     }
@@ -4541,19 +4572,6 @@ footer .social-icons a {
 }
 
 @media (min-width: 768px) {
-    .formation_band_programme .formation_programme {
-        max-width: 50rem;
-    }
-
-    #programme li span:not(.programme_num) {
-        font-size: 1.25rem;
-    }
-
-    #programme .programme_num {
-        flex-basis: 3.5rem;
-        font-size: 2rem;
-    }
-
     .faq-section::after {
         justify-self: center;
         align-self: center;
@@ -4567,61 +4585,6 @@ footer .social-icons a {
     .faq-section::after {
         font-style: normal;
         transform: none;
-    }
-
-    .formation_band_programme {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-        column-gap: 3rem;
-        align-items: start;
-        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
-    }
-
-    .formation_band_programme .section_label,
-    .formation_band_programme .section_title {
-        grid-column: 1;
-        text-align: left;
-    }
-
-    .formation_band_programme .formation_programme {
-        grid-column: 2;
-        grid-row: 1 / span 3;
-        width: auto;
-        max-width: none;
-        margin: 0;
-    }
-
-    .formation_band_programme::after {
-        content: "";
-        grid-column: 1;
-        grid-row: 3;
-        justify-self: start;
-        margin-top: 2.618rem;
-        width: 72%;
-        aspect-ratio: 1.19 / 1;
-        background-color: #A07A22;
-        opacity: 0.35;
-        -webkit-mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
-        mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
-        pointer-events: none;
-    }
-
-    .formation_band_programme .section_label,
-    .formation_band_programme .section_title {
-        padding-inline: 0;
-        margin-inline: 0;
-    }
-
-    .formation_band_programme {
-        grid-template-rows: auto auto 1fr;
-    }
-
-    .formation_band_programme .section_title {
-        margin-top: 1rem;
-    }
-
-    .formation_band_programme .section_label {
-        margin-bottom: 0;
     }
 
     .faq-section {
@@ -4726,22 +4689,6 @@ footer {
     align-self: flex-start;
 }
 
-@media (min-width: 768px) {
-    .formation_band_programme {
-        row-gap: 0;
-    }
-
-    .formation_band_programme .section_title {
-        margin-top: 0.95rem;
-    }
-}
-
-@media (max-width: 767px) {
-    .formation_band_programme .section_title {
-        margin-top: 0.95rem;
-    }
-}
-
 .reviews {
     --review-gap: 1.618rem;
 }
@@ -4749,16 +4696,6 @@ footer {
 @media (min-width: 768px) {
     .reviews {
         --review-gap: 2.618rem;
-    }
-}
-
-@media (max-width: 767px) {
-    .formation_band_programme {
-        row-gap: 0;
-    }
-
-    .formation_band_programme .formation_programme {
-        margin-top: 2.5rem;
     }
 }
 
@@ -4978,16 +4915,6 @@ footer .social-icons a.social-book img {
 footer .social-icons a.social-book:hover img,
 footer .social-icons a.social-book:focus-visible img {
     opacity: 1;
-}
-
-@media (min-width: 768px) {
-    #programme li span:not(.programme_num) {
-        font-size: 1.4rem;
-    }
-
-    #programme .programme_num {
-        font-size: 2.272rem;
-    }
 }
 
 small.section_label,
