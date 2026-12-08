@@ -81,6 +81,13 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
+/* ===== Shared layout, overridden by the sections below ===== */
+
+.formation_band {
+    display: flex;
+    gap: 2.5rem;
+}
+
 /* ===== Not merged yet ===== */
 
 .header_container {
@@ -532,9 +539,7 @@ header {
 }
 
 .formation_band {
-    display: flex;
     flex-direction: column;
-    gap: 2.5rem;
     padding-block: 3.5rem;
 }
 
