@@ -2,34 +2,36 @@
 const burgerBtn = document.getElementById('burgerBtn');
 const burgerMenu = document.getElementById('burgerMenu');
 
-const setMenu = (open) => {
-    burgerMenu.classList.toggle('open', open);
-    burgerBtn.setAttribute('aria-expanded', String(open));
-    burgerBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-};
+if (burgerBtn && burgerMenu) {
+    const setMenu = (open) => {
+        burgerMenu.classList.toggle('open', open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        burgerBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    };
 
-burgerBtn.addEventListener('click', () => {
-    setMenu(!burgerMenu.classList.contains('open'));
-});
+    burgerBtn.addEventListener('click', () => {
+        setMenu(!burgerMenu.classList.contains('open'));
+    });
 
-burgerMenu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) {
-        setMenu(false);
-    }
-});
+    burgerMenu.addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+            setMenu(false);
+        }
+    });
 
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && burgerMenu.classList.contains('open')) {
-        setMenu(false);
-        burgerBtn.focus();
-    }
-});
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && burgerMenu.classList.contains('open')) {
+            setMenu(false);
+            burgerBtn.focus();
+        }
+    });
 
-window.addEventListener('click', (e) => {
-    if (!burgerBtn.contains(e.target) && !burgerMenu.contains(e.target)) {
-        setMenu(false);
-    }
-});
+    window.addEventListener('click', (e) => {
+        if (!burgerBtn.contains(e.target) && !burgerMenu.contains(e.target)) {
+            setMenu(false);
+        }
+    });
+}
 
 // Current section: the menu link of the section under the header gets aria-current="location"
 const navLinks = [...document.querySelectorAll('#burgerMenu a, .header_nav_right a, .contact-btn')];
