@@ -2572,21 +2572,329 @@ body .formation-hero .hero-credentials span {
     }
 }
 
-/* ===== Not merged yet ===== */
+/* ===== Nous trouver ===== */
+
+.nous_trouver {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4.236rem;
+    padding-bottom: 4.236rem;
+    background-size: 240px 240px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+}
+
+#nous_trouver {
+    scroll-margin-top: 63px;
+}
+
+.nous_header {
+    color: #f5f3f0;
+    width: 100%;
+    text-align: left;
+}
+
+.nous_trouver .nous_header {
+    background-color: transparent;
+}
+
+.localisation {
+    padding: 0 1.5rem 2.5rem;
+    color: #f5f3f0;
+}
+
+.nous_trouver .localisation {
+    background-color: transparent;
+}
+
+.container-localisation {
+    width: 100%;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+}
+
+.nous_trouver .container-localisation {
+    background-color: transparent;
+}
+
+.info-localisation {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    font-family: 'DM Sans', sans-serif;
+    min-width: 0;
+}
+
+.nous_trouver .info-localisation {
+    background-color: transparent;
+}
+
+.adresse {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.adresse a {
+    text-decoration: none;
+}
+
+.adresse a:hover {
+    text-decoration: underline;
+}
+
+.nous_trouver a {
+    color: #4A241D;
+}
+
+.adresse + p {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+.info-localisation .info_label {
+    margin-top: 0.618rem;
+}
+
+.telephone {
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.telephone a {
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+}
 
 .cta {
     flex: 1;
-    width: auto;
     text-align: center;
-    padding: 26px 18px;
     font-family: "DM Sans";
-    font-size: 16px;
-    text-transform: uppercase;
-    border: none;
-    background-color: #2C2822;
-    color: #FAF8F3;
     text-decoration: none;
 }
+
+.btn {
+    background: transparent;
+    margin-left: 0;
+}
+
+.info-localisation .btn {
+    margin-top: 1.5rem;
+    line-height: 1.5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    width: fit-content;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0.875rem 1.4rem;
+    border: 1px solid #FFFFFF;
+    font-weight: 500;
+}
+
+.info-localisation .btn:hover,
+.info-localisation .btn:focus-visible {
+    background: var(--light-color-secondary);
+}
+
+.horaires {
+    width: calc(100% - 3rem);
+    flex: 1;
+    margin-bottom: 60px;
+    padding: 0;
+    color: whitesmoke;
+}
+
+.nous_trouver .horaires {
+    background-color: transparent;
+}
+
+.horaire-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0 16px;
+    line-height: 1.55;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+.jour {
+    font-weight: 300;
+}
+
+.nous_trouver .jour {
+    color: #4A241D;
+}
+
+.heure {
+    font-weight: 300;
+}
+
+.nous_trouver .heure {
+    color: #4A241D;
+}
+
+.horaire-item:last-of-type {
+    border-bottom: none;
+}
+
+.nous_trouver .horaire-item {
+    border-color: rgba(44, 40, 34, 0.12);
+}
+
+.nous_trouver .jour.dimanche,
+.nous_trouver .heure.dimanche {
+    color: #6F6155;
+}
+
+.horaires_note {
+    margin: 1.25rem 0 0;
+    font-style: italic;
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+body .nous_trouver .horaires .horaires_note {
+    text-align: left;
+}
+
+.horaires_note a {
+    white-space: nowrap;
+    text-decoration-color: rgba(232, 213, 163, 0.5);
+}
+
+.nous_trouver .horaires_note a {
+    color: #7F5E10;
+}
+
+.nous_map {
+    display: block;
+    margin: 2rem 24px 2.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+}
+
+.nous_trouver .nous_map {
+    border-color: rgba(44, 40, 34, 0.15);
+}
+
+.nous_map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 767px) {
+    .horaire-item {
+        line-height: 1.68;
+    }
+
+    .nous_map {
+        width: calc(100% - 48px);
+        height: 260px;
+    }
+}
+
+@media (min-width: 768px) {
+    .nous_trouver {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        align-items: start;
+        column-gap: 3rem;
+        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
+        padding-top: 6.854rem;
+        padding-bottom: 6.854rem;
+        row-gap: 2.618rem;
+    }
+
+    .nous_header {
+        flex: 0 0 100%;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .nous_header small.section_label,
+    .nous_header h2.section_title {
+        width: 100%;
+    }
+
+    .localisation {
+        position: relative;
+        grid-column: 1;
+        grid-row: 2;
+        padding: 0;
+    }
+
+    .container-localisation {
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .adresse,
+    .telephone {
+        font-size: 1.2rem;
+    }
+
+    .horaires {
+        grid-column: 2;
+        width: auto;
+        padding: 0;
+        font-weight: 200;
+    }
+
+    .nous_trouver .horaires {
+        margin: 0;
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin-top: 8.375rem;
+        position: static;
+        top: auto;
+    }
+
+    .horaire-item {
+        flex: none;
+        font-size: 1.2rem;
+    }
+
+    .nous_map {
+        min-height: 0;
+        position: static;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        align-self: auto;
+        width: 100%;
+        height: auto;
+        margin: 0;
+    }
+}
+
+.nous_map {
+    margin-top: 1.618rem;
+}
+
+@media (min-width: 768px) {
+    .nous_trouver .nous_map {
+        aspect-ratio: 2.618 / 1;
+    }
+}
+
+/* ===== Not merged yet ===== */
 
 .soins img {
     box-shadow: var(--shadow-photo);
@@ -2623,190 +2931,6 @@ body .formation-hero .hero-credentials span {
 .formation_students {
     width: min(1112px, 100% - 3rem);
     margin-inline: auto;
-}
-
-.horaires {
-    width: calc(100% - 3rem);
-    flex: 1;
-    margin-bottom: 60px;
-    padding: 0;
-    color: whitesmoke;
-}
-
-.horaires small {
-    display: block;
-    text-transform: uppercase;
-    font-size: 1rem;
-    color: #FFD074;
-}
-
-.horaire-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 0 16px;
-    line-height: 1.55;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.horaire-item:last-of-type {
-    border-bottom: none;
-}
-
-.jour {
-    font-weight: 300;
-}
-
-.heure {
-    font-weight: 300;
-    color: whitesmoke;
-}
-
-.dimanche {
-    color: lightgray;
-}
-
-.horaires_note {
-    margin: 1.25rem 0 0;
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--text-color-light);
-}
-
-.horaires_note a {
-    color: var(--light-color-secondary);
-    white-space: nowrap;
-}
-
-.nous_trouver {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--card-color-primary);
-}
-
-.nous_header {
-    background-color: var(--card-color-primary);
-    color: #f5f3f0;
-    width: 100%;
-    padding: 60px 0 43px;
-    text-align: left;
-}
-
-.nous_header small {
-    display: block;
-    text-transform: uppercase;
-    font-size: 1rem;
-    color: #FFD074;
-}
-
-.nous_header h2 {
-    font-family: var(--font-heading);
-    font-size: 52px;
-    font-weight: 300;
-    line-height: 55px;
-    margin-top: 12px;
-}
-
-.nous_header span {
-    color: #FFD074;
-}
-
-.btn {
-    display: block;
-    width: 200px;
-    background: transparent;
-    border: 1px solid whitesmoke;
-    margin-top: 25px;
-    margin-left: 0;
-}
-
-.localisation > small,
-.info_label {
-    display: block;
-    text-transform: uppercase;
-    font-size: 1rem;
-    color: var(--light-color-secondary);
-}
-
-.info_label {
-    margin-top: 3rem;
-}
-
-.telephone {
-    margin: 1rem 0 0;
-    font-weight: 400;
-}
-
-.telephone a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.localisation {
-    padding: 0 1.5rem 2.5rem;
-    color: #f5f3f0;
-    background-color: var(--card-color-primary);
-}
-
-.container-localisation {
-    width: 100%;
-    display: flex;
-    gap: 50px;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    flex-wrap: wrap;
-}
-
-.info-localisation {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    min-width: 300px;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.adresse {
-    margin-top: 20px;
-    margin-bottom: 0;
-    font-weight: 400;
-}
-
-.adresse + p {
-    margin-top: 0.3rem;
-    font-size: 0.9rem;
-    font-weight: 300;
-    line-height: 1.55;
-    color: rgba(245, 243, 240, 0.7);
-}
-
-.adresse a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.adresse a:hover {
-    text-decoration: underline;
-}
-
-.info-localisation .btn {
-    align-self: flex-start;
-    width: auto;
-    margin-top: 1.5rem;
-    padding: 0.7rem 1.25rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    letter-spacing: 0.1em;
-    border-radius: 4px;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.info-localisation .btn:hover,
-.info-localisation .btn:focus-visible {
-    background: var(--light-color-secondary);
-    border-color: var(--light-color-secondary);
-    color: #4A241D;
 }
 
 footer {
@@ -3095,15 +3219,31 @@ h2.section_title {
 
     .nous_header {
         padding: 60px 0 43px;
-        margin-left: 0;
     }
+}
 
+/* ===== Nous trouver ===== */
+
+.nous_header {
+    padding: 0 0 2.618rem;
+}
+
+@media (min-width: 768px) {
+    .nous_header {
+        padding: 0;
+    }
+}
+
+/* ===== Not merged yet ===== */
+
+@media (min-width: 768px) {
     #soins_header {
         margin-left: 0;
         background-color: transparent;
     }
 
-    .immersion_header {
+    .immersion_header,
+    .nous_header {
         margin-left: 0;
     }
 }
@@ -3120,10 +3260,6 @@ h2.section_title {
     .immersion_header,
     .nous_header {
         background-color: transparent;
-    }
-
-    .nous_header {
-        flex: 0 0 100%;
     }
 
     .contact-section {
@@ -3169,61 +3305,6 @@ h2.section_title {
         font-size: 1.2rem;
     }
 
-    .nous_trouver {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto 1fr;
-        align-items: start;
-        column-gap: 3rem;
-        padding-inline: calc(max(1.5rem, (100% - 1112px) / 2) + 3rem);
-        padding-bottom: 60px;
-    }
-
-    .nous_header {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .nous_header small.section_label,
-    .nous_header h2.section_title {
-        width: 100%;
-    }
-
-    .localisation {
-        position: relative;
-        grid-column: 1;
-        grid-row: 2;
-        padding: 0;
-    }
-
-    .container-localisation {
-        flex: 1;
-        justify-content: flex-start;
-    }
-
-    .horaires {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        align-self: center;
-        width: auto;
-        margin: 62px 0 0;
-        padding: 0;
-        font-weight: 200;
-    }
-
-    .horaire-item {
-        flex: none;
-    }
-}
-
-@media (max-width: 767px) {
-    .horaire-item {
-        font-size: 0.875rem;
-        line-height: 1.68;
-    }
-}
-
-@media (min-width: 768px) {
     .soins_header .section_label,
     .soins_header .section_title,
     .immersion_header .section_label {
@@ -3380,10 +3461,6 @@ h2.section_title {
         margin-left: max(1.5rem, calc((100% - 1112px) / 2));
         margin-right: auto;
     }
-
-    .nous_trouver {
-        padding-inline: max(1.5rem, calc((100% - 1112px) / 2));
-    }
 }
 
 .philo_container small,
@@ -3437,12 +3514,6 @@ header,
     --focus-ring: #FFD074;
 }
 
-.telephone a {
-    display: inline-block;
-    padding-block: 12px;
-    margin-block: -12px;
-}
-
 .social-icons a {
     display: inline-block;
     padding: 6px;
@@ -3465,12 +3536,6 @@ header,
 @media (min-width: 768px) {
     .contact_layout {
         margin-top: 43px;
-    }
-
-    .horaires {
-        grid-row: 2;
-        align-self: start;
-        margin: 0;
     }
 
     .immersion_box,
@@ -3535,126 +3600,6 @@ footer p {
 }
 
 /* ===== Not merged yet ===== */
-
-.adresse,
-.telephone {
-    font-size: 1.1rem;
-    font-weight: 400;
-}
-
-.adresse + p {
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.6;
-}
-
-.horaire-item {
-    font-size: 1.1rem;
-    font-weight: 300;
-    border-bottom-color: rgba(255, 255, 255, 0.14);
-}
-
-.jour,
-.heure {
-    font-weight: 300;
-}
-
-.horaires_note {
-    font-size: 1rem;
-    font-weight: 300;
-}
-
-.info-localisation .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    align-self: flex-start;
-    width: fit-content;
-    min-height: 48px;
-    box-sizing: border-box;
-    padding: 0.875rem 1.4rem;
-    border: 1px solid #FFFFFF;
-    border-radius: 4px;
-    background-color: #FFFFFF;
-    color: #2C2822;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.info-localisation .btn::after {
-    content: "\2192";
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.info-localisation .btn:hover,
-.info-localisation .btn:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-    color: #2C2822;
-}
-
-.info-localisation .btn:hover::after,
-.info-localisation .btn:focus-visible::after {
-    transform: translateX(4px);
-}
-
-@media (min-width: 768px) {
-    .adresse,
-    .telephone {
-        font-size: 1.2rem;
-    }
-
-    .horaire-item {
-        font-size: 1.2rem;
-    }
-}
-
-.info-localisation {
-    min-width: 0;
-}
-
-.container-localisation {
-    flex-wrap: nowrap;
-}
-
-.nous_trouver small,
-.nous_header span,
-.nous_header span i,
-.horaires_note a {
-    color: #E8D5A3;
-}
-
-.horaires_note a {
-    text-decoration-color: rgba(232, 213, 163, 0.5);
-}
-
-.nous_map {
-    display: block;
-    margin: 2rem 24px 2.5rem;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-}
-
-@media (min-width: 768px) {
-    .nous_trouver .horaires {
-        grid-row: 2;
-        align-self: start;
-        margin: 0;
-    }
-
-    .nous_map {
-        position: relative;
-        grid-column: 2;
-        grid-row: 1;
-        align-self: stretch;
-        margin: 60px 0 34px;
-        min-height: 0;
-    }
-}
 
 .reviews .reviews_label {
     text-align: center;
@@ -3767,34 +3712,6 @@ footer p {
 @media (min-width: 768px) {
     .contact-section {
         padding-bottom: 6.854rem;
-    }
-}
-
-.nous_trouver {
-    padding-top: 4.236rem;
-    padding-bottom: 4.236rem;
-}
-
-@media (min-width: 768px) {
-    .nous_trouver {
-        padding-top: 6.854rem;
-        padding-bottom: 6.854rem;
-        row-gap: 2.618rem;
-    }
-
-    .nous_map {
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-}
-
-.nous_header {
-    padding: 0 0 2.618rem;
-}
-
-@media (min-width: 768px) {
-    .nous_header {
-        padding: 0;
     }
 
     .contact_layout {
@@ -3996,25 +3913,6 @@ footer .social-icons a {
     }
 }
 
-.nous_trouver {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 90% 50% at 50% 115%, rgba(0, 0, 0, 0.14), transparent 70%);
-    background-size: 240px 240px, 100% 100%;
-    background-repeat: repeat, no-repeat;
-}
-
-.nous_trouver .localisation,
-.nous_trouver .container-localisation,
-.nous_trouver .info-localisation,
-.nous_trouver .horaires,
-.nous_trouver .nous_header {
-    background-color: transparent;
-}
-
-#nous_trouver {
-    scroll-margin-top: 63px;
-}
-
 #formation,
 #formation-details,
 #contact {
@@ -4079,45 +3977,6 @@ footer .social-icons a {
 .nous_trouver p,
 .nous_trouver .horaires_note {
     color: #5E4F44;
-}
-
-.nous_trouver a {
-    color: #4A241D;
-}
-
-.nous_trouver .horaires_note a {
-    color: #7F5E10;
-}
-
-.nous_trouver .btn.cta {
-    background-color: #4A241D;
-    border-color: #4A241D;
-    color: #fff;
-}
-
-.nous_trouver .btn.cta:hover,
-.nous_trouver .btn.cta:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-    color: #4A241D;
-}
-
-.nous_trouver .horaire-item {
-    border-color: rgba(44, 40, 34, 0.12);
-}
-
-.nous_trouver .jour,
-.nous_trouver .heure {
-    color: #4A241D;
-}
-
-.nous_trouver .jour.dimanche,
-.nous_trouver .heure.dimanche {
-    color: #6F6155;
-}
-
-.nous_trouver .nous_map {
-    border-color: rgba(44, 40, 34, 0.15);
 }
 
 .contact-section input,
@@ -4303,76 +4162,6 @@ footer .social-icons a {
 @media (min-width: 768px) {
     .contact_photo {
         height: calc(100% - 3.25rem - 1.618rem - 0.618rem);
-    }
-
-    .nous_map {
-        position: static;
-        grid-column: 1 / -1;
-        grid-row: 3;
-        align-self: auto;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3.236 / 1;
-        margin: 0;
-    }
-}
-
-.nous_map iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-@media (max-width: 767px) {
-    .nous_map {
-        width: calc(100% - 48px);
-        height: 260px;
-    }
-}
-
-.info-localisation .btn::after {
-    content: none;
-}
-
-.info-localisation .info_label {
-    margin-top: 1.618rem;
-}
-
-.nous_map {
-    margin-top: 1.618rem;
-}
-
-@media (min-width: 768px) {
-    .nous_trouver .horaires {
-        grid-row: 1 / span 2;
-        align-self: start;
-    }
-
-    .nous_trouver .horaires {
-        align-self: center;
-    }
-}
-
-.info-localisation .info_label {
-    margin-top: 0.618rem;
-}
-
-.nous_trouver .horaires_note {
-    text-align: center;
-}
-
-@media (min-width: 768px) {
-    .nous_trouver .horaires {
-        position: relative;
-        top: 1rem;
-    }
-
-    .nous_trouver .horaires {
-        align-self: start;
-        margin-top: 8.375rem;
-        position: static;
-        top: auto;
     }
 
     .contact_photo {
@@ -4888,10 +4677,6 @@ body #top.hero-container .cta1:hover {
 }
 
 @media (min-width: 768px) {
-    .nous_trouver .nous_map {
-        aspect-ratio: 2.618 / 1;
-    }
-
     .contact-section .contact_photo {
         height: calc(100% - 1.774rem);
     }
@@ -4960,10 +4745,6 @@ body footer {
 
 body #toTop:not(:hover) {
     background-color: rgba(74, 36, 29, 0.92);
-}
-
-body .nous_trouver .horaires .horaires_note {
-    text-align: left;
 }
 
 body footer {
