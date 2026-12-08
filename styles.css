@@ -1781,6 +1781,121 @@ body .formation-hero .hero-credentials span {
     }
 }
 
+/* ===== Son parcours ===== */
+
+.formation_bio .section_title {
+    margin: 0 0 1.5rem;
+}
+
+.formation_bio p {
+    max-width: 44rem;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.65;
+}
+
+.formation_divider {
+    max-width: 44rem;
+    height: 1px;
+    margin: 1.5rem 0;
+}
+
+.formation_band_bio .formation_divider {
+    background-color: rgba(160, 122, 34, 0.4);
+}
+
+.formation_bio_photo {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .formation_bio {
+        display: grid;
+        column-gap: 3rem;
+        grid-template-columns: 1fr 1.618fr;
+    }
+
+    .formation_bio > .section_title {
+        grid-column: 2;
+    }
+
+    .formation_bio p {
+        font-size: 1.2rem;
+    }
+
+    .formation_bio > :not(.section_title):not(.formation_bio_photo) {
+        grid-column: 2;
+    }
+
+    .formation_bio_photo {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+    }
+
+    .formation_bio > .formation_bio_photo {
+        grid-column: 1;
+        grid-row: 2 / span 5;
+    }
+
+    .formation_bio_photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+    .formation_bio_photo {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: auto;
+        overflow: visible;
+        position: relative;
+    }
+
+    .formation_bio_photo::before {
+        content: "";
+        flex: 0.382 1 0;
+    }
+
+    .formation_bio_photo::after {
+        content: "";
+        flex-shrink: 1;
+        flex-basis: 0px;
+        flex-grow: 0.618;
+    }
+
+    .formation_bio_photo img {
+        position: static;
+        flex: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.618;
+        border-radius: 5px;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+}
+
+@media (min-width: 1000px) {
+    .formation_bio > .formation_bio_photo {
+        align-self: start;
+        height: auto;
+        aspect-ratio: 1 / 1.272;
+        overflow: visible;
+    }
+
+    .formation_bio_photo img {
+        height: 100%;
+        border-radius: 5px;
+    }
+}
+
 /* ===== Not merged yet ===== */
 
 .cta {
@@ -1959,30 +2074,6 @@ body .formation-hero .hero-credentials span {
 .certificate_stats span {
     font-size: 0.75rem;
     color: #8A7A6A;
-}
-
-.formation_bio_photo {
-    display: none;
-}
-
-.formation_bio .section_title {
-    margin: 0 0 1.5rem;
-    color: var(--text-color-light);
-}
-
-.formation_bio p {
-    max-width: 44rem;
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--text-color-light);
-}
-
-.formation_divider {
-    max-width: 44rem;
-    height: 1px;
-    margin: 1.5rem 0;
-    background-color: rgba(255, 208, 116, 0.5);
 }
 
 .horaires {
@@ -2503,33 +2594,6 @@ h2.section_title {
         padding-block: 5rem;
     }
 
-    .formation_bio {
-        display: grid;
-        grid-template-columns: 1.618fr 1fr;
-        column-gap: 3rem;
-    }
-
-    .formation_bio > * {
-        grid-column: 1;
-    }
-
-    .formation_bio_photo {
-        display: block;
-        position: relative;
-        grid-column: 2;
-        grid-row: 1 / span 6;
-        overflow: hidden;
-        border-radius: 5px;
-    }
-
-    .formation_bio_photo img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
     .formation_band_programme {
         display: grid;
         grid-template-columns: 1.618fr 1fr;
@@ -3041,25 +3105,6 @@ footer p {
 @media (min-width: 768px) {
     .faq-item p {
         margin-top: -15px;
-    }
-}
-
-.formation_bio p {
-    font-size: 1.1rem;
-    font-weight: 300;
-    line-height: 1.65;
-}
-
-@media (min-width: 768px) {
-    .formation_bio p {
-        font-size: 1.2rem;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 999px) {
-    .formation_bio_photo {
-        align-self: start;
-        aspect-ratio: 1 / 1.618;
     }
 }
 
@@ -3642,7 +3687,18 @@ footer p {
     }
 }
 
-.formation_bio_photo,
+.formation_bio_photo {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* ===== Son parcours ===== */
+
+.formation_bio_photo {
+    box-shadow: var(--shadow-photo);
+}
+
+/* ===== Not merged yet ===== */
+
 .students_photo,
 .formation_certificate {
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
@@ -3953,12 +4009,6 @@ footer .social-icons a {
     scroll-margin-top: 63px;
 }
 
-@media (min-width: 1000px) {
-    .formation_bio_photo {
-        grid-row: 2 / span 5;
-    }
-}
-
 #programme {
     scroll-margin-top: 63px;
 }
@@ -4003,10 +4053,6 @@ footer .social-icons a {
 .nous_trouver p,
 .nous_trouver .horaires_note {
     color: #5E4F44;
-}
-
-.formation_band_bio .formation_divider {
-    background-color: rgba(160, 122, 34, 0.4);
 }
 
 .nous_trouver a {
@@ -4060,38 +4106,6 @@ footer .social-icons a {
 
 .faq-list {
     border: 1px solid rgba(44, 40, 34, 0.1);
-}
-
-@media (min-width: 768px) and (max-width: 999px) {
-    .formation_bio_photo {
-        grid-row: 2 / span 5;
-        align-self: stretch;
-        display: flex;
-        flex-direction: column;
-        aspect-ratio: auto;
-        overflow: visible;
-        box-shadow: none;
-    }
-
-    .formation_bio_photo::before,
-    .formation_bio_photo::after {
-        content: "";
-        flex: 0.382 1 0;
-    }
-
-    .formation_bio_photo::after {
-        flex-grow: 0.618;
-    }
-
-    .formation_bio_photo img {
-        position: static;
-        flex: none;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1.618;
-        border-radius: 5px;
-        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.22);
-    }
 }
 
 .formation_certificate h3,
@@ -4540,38 +4554,10 @@ footer .social-icons a {
         font-size: 2rem;
     }
 
-    .formation_bio {
-        grid-template-columns: 1fr 1.618fr;
-    }
-
-    .formation_bio > :not(.section_title):not(.formation_bio_photo) {
-        grid-column: 2;
-    }
-
-    .formation_bio > .formation_bio_photo {
-        grid-column: 1;
-    }
-
-    .formation_bio > .section_title {
-        grid-column: 1 / -1;
-    }
-
     .faq-section::after {
         justify-self: center;
         align-self: center;
         margin-top: 0;
-    }
-
-    .formation_bio > .section_title {
-        grid-column: 2;
-    }
-
-    .formation_bio > .formation_bio_photo {
-        grid-row: 1 / span 6;
-    }
-
-    .formation_bio > .formation_bio_photo {
-        grid-row: 2 / span 5;
     }
 
     .faq-section::after {
@@ -4994,34 +4980,6 @@ footer .social-icons a.social-book:focus-visible img {
     opacity: 1;
 }
 
-@media (min-width: 1000px) {
-    .formation_bio > .formation_bio_photo {
-        align-self: start;
-        height: auto;
-        aspect-ratio: 1 / 1.272;
-    }
-
-    .formation_bio_photo img {
-        height: 100%;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 999px) {
-    .formation_bio_photo {
-        position: relative;
-    }
-}
-
-@media (min-width: 1000px) {
-    .formation_bio > .formation_bio_photo {
-        overflow: visible;
-    }
-
-    .formation_bio_photo img {
-        border-radius: 5px;
-    }
-}
-
 @media (min-width: 768px) {
     #programme li span:not(.programme_num) {
         font-size: 1.4rem;
@@ -5055,13 +5013,7 @@ small.section_label,
     .nous_trouver .horaires small {
         font-size: 1rem;
     }
-}
 
-.formation_bio_photo {
-    box-shadow: var(--shadow-photo);
-}
-
-@media (min-width: 768px) {
     .faq-section .section_title::before {
         transform: translate(-50%, calc(-50% + 1rem));
     }
