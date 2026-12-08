@@ -2042,6 +2042,340 @@ body .formation-hero .hero-credentials span {
     }
 }
 
+/* ===== Certification ===== */
+
+.formation_students .section_label {
+    width: auto;
+    margin-inline: 0;
+    text-align: center;
+}
+
+.formation_students .section_title {
+    width: auto;
+    margin-inline: 0;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.students_row {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.618rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.students_photo {
+    display: block;
+    height: auto;
+}
+
+.students_row .students_photo {
+    width: 100%;
+    margin-inline: 0;
+}
+
+.formation_band_students .students_photo {
+    box-shadow: none;
+    border-radius: 0.236rem;
+}
+
+.formation_certificate {
+    --cert-gold: #A07A22;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(44, 40, 34, 0.1);
+    position: relative;
+    isolation: isolate;
+    background-color: #fffdf9;
+}
+
+.students_row .formation_certificate {
+    width: auto;
+    margin: 0;
+}
+
+.formation_band_students .formation_certificate {
+    box-shadow: var(--shadow-photo);
+}
+
+.formation_certificate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(ellipse 46% 26% at 4% 0%, rgba(238, 196, 156, 0.30), transparent 72%),
+        radial-gradient(ellipse 34% 20% at 99% 3%, rgba(241, 207, 172, 0.24), transparent 72%),
+        radial-gradient(ellipse 52% 18% at 24% 100%, rgba(238, 198, 160, 0.22), transparent 74%),
+        radial-gradient(ellipse 38% 15% at 88% 100%, rgba(241, 206, 168, 0.18), transparent 74%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.formation_certificate::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgba(160, 122, 34, 0.30);
+    box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0), inset 0 0 0 5px rgba(160, 122, 34, 0.13);
+}
+
+.certificate_icon {
+    line-height: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline: auto;
+    border-radius: 50%;
+    background-color: rgba(255, 208, 116, 0.2);
+    font-size: 1rem;
+}
+
+.formation_band_students .certificate_icon {
+    color: #8F6B14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formation_band_students .certificate_icon svg {
+    display: block;
+    width: 50%;
+    height: 50%;
+}
+
+.formation_certificate h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    margin: 1.25rem 0 0;
+    font-size: 1.75rem;
+    letter-spacing: 0.01em;
+    margin-top: 1rem;
+    padding-bottom: 0;
+    background: none;
+    color: var(--gold-numeral-on-light);
+}
+
+.formation_certificate h3 i {
+    font-style: italic;
+}
+
+.formation_certificate p {
+    margin: 1.1rem 0 0;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #5F5043;
+    text-wrap: balance;
+}
+
+.formation_band_students .formation_certificate > p {
+    font-size: 1.2rem;
+}
+
+.certificate_stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
+    list-style: none;
+    margin: 1.75rem 0 0;
+    gap: 0.618rem;
+    margin-top: 1.618rem;
+    border-top: 0;
+}
+
+.certificate_stats li {
+    padding: 0.75rem 0.25rem;
+    border: 1px solid rgba(44, 40, 34, 0.05);
+    border-radius: 4px;
+    background: #faf8f3;
+}
+
+.certificate_stats strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: var(--gold-numeral-on-light);
+}
+
+.certificate_stats span {
+    color: #5F5043;
+}
+
+.formation_band_students .certificate_stats span {
+    font-size: 0.875rem;
+}
+
+.certificate_stats li + li {
+    border-left: 1px solid rgba(44, 40, 34, 0.05);
+}
+
+@media (max-width: 1099px) {
+    .formation_certificate {
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .formation_certificate {
+        padding-inline: 0.5rem;
+    }
+
+    .certificate_stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.3rem;
+    }
+
+    .certificate_stats li {
+        min-width: 0;
+        padding-inline: 0;
+    }
+
+    .certificate_stats strong {
+        font-size: 1.4rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .students_row {
+        gap: 3rem;
+        align-items: stretch;
+        max-width: 934px;
+        margin-inline: auto;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    }
+
+    .students_row picture {
+        display: block;
+        align-self: center;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+    .formation_band_students .students_row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.618rem;
+        height: auto;
+    }
+
+    .formation_band_students .students_photo {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.618 / 1;
+        object-fit: cover;
+        object-position: 50% 30%;
+    }
+
+    .formation_band_students .formation_certificate {
+        width: 100%;
+        height: auto;
+    }
+
+    .formation_band_students .certificate_stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.618rem;
+    }
+}
+
+@media (min-width: 1000px) {
+    .formation_band_students .students_row > picture {
+        order: 2;
+    }
+
+    .students_row .students_photo {
+        height: auto;
+        aspect-ratio: 480 / 460;
+        object-fit: cover;
+        object-position: center bottom;
+    }
+
+    .formation_band_students .students_row > .formation_certificate {
+        order: 1;
+    }
+
+    .certificate_icon {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.35rem;
+    }
+
+    .formation_certificate h3 {
+        margin-top: 1.618rem;
+        font-size: 2.05rem;
+        white-space: nowrap;
+    }
+}
+
+.formation_certificate h3 {
+    text-wrap: balance;
+}
+
+@media (min-width: 1000px) {
+    .formation_certificate p {
+        margin-top: 1.25rem;
+    }
+
+    .certificate_stats {
+        gap: 0.75rem;
+        margin-top: 3rem;
+    }
+
+    .certificate_stats li {
+        padding: 1.45rem 0.25rem;
+    }
+
+    .certificate_stats strong {
+        font-size: 2.1rem;
+    }
+
+    .certificate_stats span {
+        margin-top: 0.25rem;
+    }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+    .formation_band_students .students_row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .formation_band_students .students_row > picture {
+        position: relative;
+        align-self: stretch;
+    }
+
+    .formation_band_students .students_photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: 50% 100%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .students_row {
+        max-width: 1112px;
+    }
+
+    .formation_band_students .students_row {
+        gap: 2.618rem;
+        grid-template-columns: 1fr 480px;
+    }
+
+    .formation_certificate {
+        padding-inline: 3rem;
+    }
+}
+
 /* ===== Not merged yet ===== */
 
 .cta {
@@ -2093,94 +2427,6 @@ body .formation-hero .hero-credentials span {
 .formation_students {
     width: min(1112px, 100% - 3rem);
     margin-inline: auto;
-}
-
-.formation_students .section_label,
-.formation_students .section_title {
-    width: auto;
-    margin-inline: 0;
-    text-align: center;
-}
-
-.formation_students .section_title {
-    margin-bottom: 2.5rem;
-    color: var(--text-color-light);
-}
-
-.formation_students .section_title span {
-    color: var(--light-color-secondary);
-}
-
-.formation_band_students {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 208, 116, 0.16), transparent 70%),
-        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0, 0, 0, 0.18), transparent 70%);
-}
-
-.students_photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 3px;
-}
-
-.formation_certificate {
-    padding: 1.75rem 1.5rem;
-    border: 1px solid rgba(201, 168, 76, 0.5);
-    border-radius: 8px;
-    background-color: var(--text-color-light);
-    text-align: center;
-}
-
-.certificate_icon {
-    display: block;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: #C9A84C;
-}
-
-.formation_certificate h3 {
-    margin: 0.75rem 0 0.5rem;
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    font-weight: 400;
-    color: #222;
-}
-
-.formation_certificate p {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: #8A7A6A;
-}
-
-.certificate_stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.certificate_stats li {
-    padding: 0.9rem 0.25rem;
-    border: 1px solid rgba(201, 168, 76, 0.5);
-    border-radius: 6px;
-    background-color: var(--white-color-primary);
-}
-
-.certificate_stats strong {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: #C9A84C;
-}
-
-.certificate_stats span {
-    font-size: 0.75rem;
-    color: #8A7A6A;
 }
 
 .horaires {
@@ -2701,11 +2947,6 @@ h2.section_title {
         padding-block: 5rem;
     }
 
-    .students_photo {
-        width: min(100%, 480px);
-        margin-inline: auto;
-    }
-
     h2.section_title {
         font-size: 3.25rem;
     }
@@ -3199,124 +3440,13 @@ footer p {
     border-radius: 5px;
 }
 
-.formation_certificate h3 {
-    font-size: 1.75rem;
-}
-
-.formation_certificate p {
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.65;
-    color: #5F5043;
-}
-
-.certificate_stats li {
-    border-radius: 4px;
-}
-
-.certificate_stats strong {
-    font-size: 1.75rem;
-}
-
-.certificate_stats span {
-    font-size: 0.875rem;
-    color: #5F5043;
-}
+/* ===== Certification ===== */
 
 .formation_certificate {
-    --cert-gold: #A07A22;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2.5rem 2rem;
-    border: 1px solid rgba(160, 122, 34, 0.55);
-    border-radius: 5px;
-    background-color: #FBF8F1;
-    text-align: center;
-}
-
-.certificate_icon {
-    display: block;
-    color: var(--cert-gold);
-    font-size: 1.25rem;
-    line-height: 1;
-}
-
-.formation_certificate h3 {
-    margin: 1.25rem 0 0;
-    padding-bottom: 1.1rem;
-    background: linear-gradient(rgba(160, 122, 34, 0.55), rgba(160, 122, 34, 0.55)) bottom center / 2.5rem 1px no-repeat;
-    font-size: 1.75rem;
-    letter-spacing: 0.01em;
-}
-
-.formation_certificate p {
-    margin: 1.1rem 0 0;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    font-style: normal;
-    font-weight: 300;
-    line-height: 1.65;
-    color: #5F5043;
-}
-
-.certificate_stats {
-    gap: 0;
-    margin: 1.75rem 0 0;
-    border-top: 1px solid rgba(160, 122, 34, 0.35);
-}
-
-.certificate_stats li {
-    padding: 1.1rem 0.25rem 0;
-    border: 0;
     border-radius: 0;
-    background: none;
 }
 
-.certificate_stats li + li {
-    border-left: 1px solid rgba(160, 122, 34, 0.25);
-}
-
-.certificate_stats strong {
-    color: var(--cert-gold);
-}
-
-@media (max-width: 1099px) {
-    .formation_certificate {
-        padding-inline: 1.5rem;
-    }
-}
-
-.students_row {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 2.618rem;
-}
-
-.students_row .students_photo {
-    width: 100%;
-    margin-inline: 0;
-}
-
-.students_row .formation_certificate {
-    width: auto;
-    margin: 0;
-}
-
-@media (min-width: 768px) {
-    .students_row {
-        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-        gap: 3rem;
-        align-items: stretch;
-        max-width: 934px;
-        margin-inline: auto;
-    }
-
-    .students_row picture {
-        display: block;
-        align-self: center;
-    }
-}
+/* ===== Not merged yet ===== */
 
 .adresse,
 .telephone {
@@ -3400,16 +3530,6 @@ footer p {
 
 .container-localisation {
     flex-wrap: nowrap;
-}
-
-.students_row {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 768px) {
-    .students_row {
-        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-    }
 }
 
 .nous_trouver small,
@@ -3637,73 +3757,6 @@ footer p {
     .faq-section .section_title span {
         display: inline-block;
         padding-left: 0.2em;
-    }
-}
-
-.formation_certificate {
-    background-color: #fff;
-    border: 1px solid rgba(44, 40, 34, 0.1);
-    border-radius: 12px;
-}
-
-.certificate_icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-inline: auto;
-    border-radius: 50%;
-    background-color: rgba(255, 208, 116, 0.2);
-    color: var(--gold-numeral-on-light);
-    font-size: 1rem;
-}
-
-.formation_certificate h3 {
-    margin-top: 1rem;
-    padding-bottom: 0;
-    background: none;
-    color: var(--gold-numeral-on-light);
-}
-
-.certificate_stats {
-    gap: 0.618rem;
-    margin-top: 1.618rem;
-    border-top: 0;
-}
-
-.certificate_stats li {
-    padding: 0.75rem 0.25rem;
-    border: 1px solid rgba(44, 40, 34, 0.05);
-    border-radius: 4px;
-    background: #faf8f3;
-}
-
-.certificate_stats li + li {
-    border-left: 1px solid rgba(44, 40, 34, 0.05);
-}
-
-.certificate_stats strong {
-    color: var(--gold-numeral-on-light);
-}
-
-@media (max-width: 359px) {
-    .formation_certificate {
-        padding-inline: 0.5rem;
-    }
-
-    .certificate_stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.3rem;
-    }
-
-    .certificate_stats li {
-        min-width: 0;
-        padding-inline: 0;
-    }
-
-    .certificate_stats strong {
-        font-size: 1.4rem;
     }
 }
 
@@ -3941,69 +3994,6 @@ footer .social-icons a {
     }
 }
 
-@media (min-width: 1000px) {
-    .certificate_icon {
-        width: 3rem;
-        height: 3rem;
-        font-size: 1.35rem;
-    }
-
-    .formation_certificate h3 {
-        margin-top: 1.618rem;
-        font-size: 2.05rem;
-        white-space: nowrap;
-    }
-
-    .formation_certificate p {
-        margin-top: 1.25rem;
-        font-size: 1.15rem;
-    }
-
-    .certificate_stats {
-        gap: 0.75rem;
-        margin-top: 3rem;
-    }
-
-    .certificate_stats li {
-        padding: 1.45rem 0.25rem;
-    }
-
-    .certificate_stats strong {
-        font-size: 2.1rem;
-    }
-
-    .certificate_stats span {
-        margin-top: 0.25rem;
-        font-size: 0.9rem;
-    }
-
-    .students_row .students_photo {
-        height: auto;
-        aspect-ratio: 480 / 460;
-        object-fit: cover;
-        object-position: center bottom;
-    }
-}
-
-@media (min-width: 1200px) {
-    .students_row {
-        grid-template-columns: 480px minmax(0, 1fr);
-        max-width: 1112px;
-    }
-
-    .formation_certificate {
-        padding-inline: 3rem;
-    }
-}
-
-.formation_certificate {
-    border-radius: 0;
-}
-
-.students_row .students_photo {
-    border-radius: 12px;
-}
-
 .nous_trouver {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         radial-gradient(ellipse 90% 50% at 50% 115%, rgba(0, 0, 0, 0.14), transparent 70%);
@@ -4030,11 +4020,29 @@ footer .social-icons a {
 }
 
 .formation_band_bio,
-.formation_band_students,
+.formation_band_students {
+    background-color: #faf8f3;
+    background-image: none;
+}
+
 .nous_trouver,
 .contact-section,
 #contact {
     background-color: #faf8f3;
+}
+
+/* ===== Certification ===== */
+
+.formation_band_students {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+/* ===== Not merged yet ===== */
+
+.nous_trouver,
+.contact-section,
+#contact {
     background-image: none;
 }
 
@@ -4122,11 +4130,6 @@ footer .social-icons a {
 
 .faq-list {
     border: 1px solid rgba(44, 40, 34, 0.1);
-}
-
-.formation_certificate h3,
-.formation_certificate p {
-    text-wrap: balance;
 }
 
 .soins .flex a,
@@ -4445,18 +4448,6 @@ footer .social-icons a {
     box-shadow: none;
 }
 
-.formation_band_students .certificate_icon {
-    color: #8F6B14;
-}
-
-.formation_band_students .formation_certificate > p {
-    font-size: 1.2rem;
-}
-
-.formation_band_students .certificate_stats span {
-    font-size: 0.875rem;
-}
-
 .review-card p {
     font-size: 1.35rem;
     line-height: 1.55;
@@ -4469,106 +4460,6 @@ footer .social-icons a {
 
 .reviews_rating .avis {
     font-size: 0.9375rem;
-}
-
-.formation_band_students .students_photo {
-    box-shadow: none;
-}
-
-.formation_band_students .formation_certificate {
-    box-shadow: var(--shadow-photo);
-}
-
-.formation_band_students .certificate_icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.formation_band_students .certificate_icon svg {
-    display: block;
-    width: 50%;
-    height: 50%;
-}
-
-@media (min-width: 1200px) {
-    .formation_band_students .students_row {
-        gap: 2.618rem;
-        grid-template-columns: 480px 1fr;
-    }
-}
-
-@media (min-width: 1000px) and (max-width: 1199px) {
-    .formation_band_students .students_row {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .formation_band_students .students_row > picture {
-        position: relative;
-        align-self: stretch;
-    }
-
-    .formation_band_students .students_photo {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
-        object-fit: cover;
-        object-position: 50% 100%;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 999px) {
-    .formation_band_students .students_row {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.618rem;
-        height: auto;
-    }
-
-    .formation_band_students .students_photo {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1.618 / 1;
-        object-fit: cover;
-        object-position: 50% 30%;
-    }
-
-    .formation_band_students .formation_certificate {
-        width: 100%;
-        height: auto;
-    }
-
-    .formation_band_students .certificate_stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.618rem;
-    }
-}
-
-.formation_band_students .students_photo {
-    border-radius: 0;
-}
-
-@media (min-width: 1000px) {
-    .formation_band_students .students_row > picture {
-        order: 2;
-    }
-
-    .formation_band_students .students_row > .formation_certificate {
-        order: 1;
-    }
-}
-
-@media (min-width: 1200px) {
-    .formation_band_students .students_row {
-        grid-template-columns: 1fr 480px;
-    }
-}
-
-.formation_band_students .students_photo {
-    border-radius: 0.236rem;
 }
 
 @media (min-width: 768px) {
@@ -4946,39 +4837,6 @@ small.section_label,
     }
 }
 
-.formation_certificate {
-    position: relative;
-    isolation: isolate;
-    background-color: #fffdf9;
-}
-
-.formation_certificate::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(ellipse 46% 26% at 4% 0%, rgba(238, 196, 156, 0.30), transparent 72%),
-        radial-gradient(ellipse 34% 20% at 99% 3%, rgba(241, 207, 172, 0.24), transparent 72%),
-        radial-gradient(ellipse 52% 18% at 24% 100%, rgba(238, 198, 160, 0.22), transparent 74%),
-        radial-gradient(ellipse 38% 15% at 88% 100%, rgba(241, 206, 168, 0.18), transparent 74%),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-.formation_certificate::after {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    z-index: -1;
-    pointer-events: none;
-    border: 1px solid rgba(160, 122, 34, 0.30);
-    box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0), inset 0 0 0 5px rgba(160, 122, 34, 0.13);
-}
-
-.formation_certificate h3 i {
-    font-style: italic;
-}
-
 .review-card p {
     min-height: 0;
 }
@@ -5110,11 +4968,6 @@ body header .contact-btn {
 }
 
 /* ===== Not merged yet ===== */
-
-.formation_band_students {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-}
 
 body .soins .flex a:hover,
 body .formation-hero .hero-button:hover,
