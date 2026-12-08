@@ -5,16 +5,18 @@
 <FilesMatch "\.(md|MD)$">
     Require all denied
 </FilesMatch>
-<FilesMatch "^config(\.example)?\.php$">
+# (no "$" at the end, so that backup copies such as config.php.bak are refused too)
+<FilesMatch "^config(\.example)?\.php">
     Require all denied
 </FilesMatch>
 
 RewriteEngine On
 
 # Hidden files and folders (.git, .ddev, .gitignore...) are refused,
-# except .well-known, used to issue the HTTPS certificate
-RewriteRule ^\.well-known/ - [L]
-RewriteRule (^|/)\. - [F]
+# except the .well-known folder itself, used to issue the HTTPS certificate
+RewriteRule /\. - [F]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^\. - [F]
 
 # No folder listing: a folder without an index page is refused
 RewriteCond %{REQUEST_FILENAME} -d
