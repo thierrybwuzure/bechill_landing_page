@@ -24,7 +24,7 @@ Built during a **hackathon at EFP (École de Formation des Professions)** by a c
 | HTML5 | Semantic structure, accessibility |
 | CSS3 | Layout, animations, responsive design |
 | Vanilla JavaScript | Carousel, burger menu |
-| Google Fonts | Playfair Display, DM Sans |
+| Google Fonts | Playfair Display, DM Sans, Jost |
 | Git / GitHub Pages | Version control & deployment |
 
 No frameworks, no libraries — pure HTML/CSS/JS.
@@ -39,7 +39,7 @@ No frameworks, no libraries — pure HTML/CSS/JS.
 
 ## Features
 
-- Full-screen video hero section
+- Full-screen photo hero section
 - Responsive navigation with burger menu
 - Services section (Massage, Head Spa, Drainage, Soin visage)
 - Immersion experience section (step-by-step ritual)
@@ -58,7 +58,7 @@ No frameworks, no libraries — pure HTML/CSS/JS.
 
 - **Playfair Display** — headings, editorial feel
 - **DM Sans** — body text, UI elements
-- **Kiona** — display / accent
+- **Jost** — navigation and accents
 
 ---
 
