@@ -1025,6 +1025,280 @@ body .hero-container h1 * {
     }
 }
 
+/* ===== Nos soins ===== */
+
+.soins_container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--card-color-primary);
+    color: white;
+}
+
+#soins_header {
+    padding-right: 0px;
+    padding-left: 0px;
+    scroll-margin-top: 63px;
+    background-position: center 58%;
+    background-size: 240px 240px, 100% 100%, 100% 100%;
+    background-repeat: repeat, no-repeat, no-repeat;
+    border-bottom: 0;
+    background-image: none;
+    padding-block: 2.618rem;
+}
+
+#soins_header .section_label {
+    width: auto;
+    margin-inline: auto;
+    text-align: center;
+    color: #7F5E10;
+}
+
+#soins_header .section_title {
+    width: auto;
+    margin-inline: auto;
+    text-align: center;
+    color: #4A241D;
+}
+
+.soins_header span {
+    display: block;
+}
+
+#soins_header .section_title span,
+#soins_header .section_title i {
+    color: var(--gold-numeral-on-light);
+}
+
+.soins {
+    background-color: #fff;
+}
+
+.soins picture {
+    display: contents;
+}
+
+.soins_img {
+    width: 100%;
+    aspect-ratio: 74 / 87;
+    height: auto;
+    object-fit: cover;
+}
+
+.soins_img_massage {
+    aspect-ratio: 74 / 31;
+    object-position: 0 0;
+}
+
+.flex {
+    padding: 1rem 2.6rem 1.25rem;
+}
+
+.soins .flex {
+    background-size: 240px 240px, 100% 100%, 100% 100%;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-color: #fff;
+    background-image: none;
+}
+
+.soins h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+}
+
+.soins .flex h3 {
+    font-weight: 300;
+    letter-spacing: normal;
+    font-size: 1.5rem;
+    margin-left: 0;
+    padding: 0 0 1rem;
+    margin-bottom: 0;
+    color: #4A241D;
+}
+
+.soins p {
+    margin: 1.25rem 0 1.5rem;
+    font-family: 'DM Sans';
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.soins .flex p {
+    font-weight: 300;
+    margin-left: 0;
+    max-width: 31rem;
+    padding: 0;
+    margin-top: 0;
+    margin-bottom: 1.618rem;
+    color: #5E4F44;
+}
+
+.soins a {
+    text-decoration: none;
+}
+
+.soins .flex a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    width: fit-content;
+    min-height: 48px;
+    box-sizing: border-box;
+    margin-block: 0;
+    padding: 0.875rem 1.4rem;
+    border: 1px solid #FFFFFF;
+    font-weight: 500;
+    margin-left: 0;
+}
+
+.soins .flex a:active {
+    transform: translateY(1px);
+}
+
+.soins img[src*="service-soin-visage"] {
+    object-position: 50% 8%;
+}
+
+.amp {
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+}
+
+@media (max-width: 767px) {
+    .soins img.soins_img_landscape {
+        height: auto;
+        aspect-ratio: 1.618 / 1;
+    }
+
+    .soins .flex {
+        padding-inline: 1.5rem;
+    }
+
+    .soins .flex p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .soins_container {
+        width: 100%;
+    }
+
+    #soins_header {
+        padding-right: 0px;
+        position: relative;
+        padding-left: max(2.618rem, calc(25% - 15.5rem));
+    }
+
+    #soins_header .section_label,
+    #soins_header .section_title {
+        width: min(1112px, 100% - 3rem);
+        margin-right: auto;
+        text-align: left;
+        margin-left: 0;
+    }
+
+    .soins {
+        display: flex;
+        width: 100%;
+        font-family: 'DM Sans';
+        font-weight: 300;
+        color: var(--text-color-light);
+    }
+
+    .soins img.soins_img_landscape {
+        height: auto;
+        aspect-ratio: 1.618 / 1;
+    }
+
+    .soins img {
+        flex: 0 0 50%;
+        width: 50%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .flex {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .flex::before {
+        content: "";
+        flex: 1 1 0;
+    }
+
+    .flex::after {
+        content: "";
+        flex-shrink: 1;
+        flex-basis: 0px;
+    }
+
+    .soins .flex {
+        flex: 0 0 50%;
+        width: 50%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding-inline: max(2.618rem, calc(25% - 15.5rem));
+    }
+
+    .soins .flex::before,
+    .soins .flex::after {
+        flex-grow: 1;
+    }
+
+    .soins .flex h3 {
+        text-wrap: balance;
+    }
+
+    .soins p {
+        font-size: 1.2rem;
+    }
+
+    .flex_reverse {
+        flex-direction: row-reverse;
+    }
+
+    .soins.flex_reverse .flex {
+        padding-inline: max(2.618rem, calc(25% - 15.5rem));
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+    .soins_container {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: auto repeat(4, 1fr);
+    }
+
+    .soins_container > div:not(.soins_header) {
+        display: contents;
+    }
+
+    .soins {
+        min-height: 21.2rem;
+    }
+
+    .soins .flex {
+        padding-block: 1.75rem;
+    }
+
+    .soins .flex h3 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .soins .flex h3 {
+        font-size: 2rem;
+    }
+}
+
 /* ===== Not merged yet ===== */
 
 .cta {
@@ -1041,84 +1315,22 @@ body .hero-container h1 * {
     text-decoration: none;
 }
 
-.soins_container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    background-color: var(--card-color-primary);
-    color: white;
+.soins img {
+    box-shadow: var(--shadow-photo);
 }
 
-.soins {
-    background-color: var(--card-color-primary);
+/* ===== Nos soins ===== */
+
+.soins img {
+    box-shadow: none;
 }
 
-#soins_header {
-    padding: 1.1rem 0 2.3rem;
-    background-color: var(--card-color-primary);
-}
+/* ===== Not merged yet ===== */
 
-.soins_header span {
-    display: block;
-    color: var(--light-color-secondary);
-}
-
-.soins_img {
-    width: 100%;
-    aspect-ratio: 74 / 87;
-    height: auto;
-    object-fit: cover;
-}
-
-.soins_img_massage {
-    aspect-ratio: 74 / 31;
-}
-
-.soins picture {
-    display: contents;
-}
-
-.soins img,
 .formation_bio_photo,
 .students_photo,
 .contact_photo {
     box-shadow: var(--shadow-photo);
-}
-
-.soins h3 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: 1.125rem;
-    letter-spacing: 0.07em;
-    color: var(--accent-color-yellow);
-}
-
-.flex {
-    padding: 1rem 2.6rem 1.25rem;
-}
-
-.soins p {
-    margin: 1.25rem 0 1.5rem;
-    font-family: 'DM Sans';
-    font-weight: 400;
-    font-size: 0.875rem;
-    line-height: 1.65;
-    color: var(--text-color-light);
-}
-
-.soins a {
-    display: block;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--white-color-primary);
-}
-
-.soins a::after {
-    content: ' →';
 }
 
 .immersion_container {
@@ -2025,11 +2237,29 @@ h2.section_title {
         font-size: 3.25rem;
     }
 
-    #soins_header,
     .immersion_header,
     .nous_header {
         padding: 60px 0 43px;
         margin-left: 0;
+    }
+
+    #soins_header {
+        margin-left: 0;
+        background-color: transparent;
+    }
+}
+
+/* ===== Nos soins ===== */
+
+#soins_header {
+    background-color: #faf8f3;
+}
+
+/* ===== Not merged yet ===== */
+
+@media (min-width: 768px) {
+    .immersion_header,
+    .nous_header {
         background-color: transparent;
     }
 
@@ -2134,72 +2364,6 @@ h2.section_title {
 
     .horaire-item {
         flex: none;
-    }
-
-    .soins {
-        display: flex;
-        width: 100%;
-        font-family: 'DM Sans';
-        font-weight: 300;
-        color: var(--text-color-light);
-        background-color: var(--card-color-primary);
-    }
-
-    .soins h3 {
-        color: var(--accent-color-yellow);
-        padding: 0 20px 20px;
-        font-size: 1.6rem;
-        margin-left: 40px;
-    }
-
-    .soins p {
-        max-width: 80%;
-        font-size: 1.2rem;
-        margin-left: 40px;
-        padding: 0 20px;
-        color: var(--text-color-light);
-    }
-
-    .soins a {
-        display: block;
-        color: var(--white-color-primary);
-        margin-left: 60px;
-    }
-
-    .soins_container {
-        width: 100%;
-    }
-
-    .soins img {
-        flex: 1;
-        width: 50%;
-        height: 400px;
-    }
-
-    .soins img.soins_img_landscape {
-        height: auto;
-        aspect-ratio: 4 / 3;
-    }
-
-    .flex {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        padding: 0;
-    }
-
-    .flex::before,
-    .flex::after {
-        content: "";
-        flex: 1 1 0;
-    }
-
-    .flex::after {
-        flex-grow: var(--golden-ratio);
-    }
-
-    .flex_reverse {
-        flex-direction: row-reverse;
     }
 }
 
@@ -2326,16 +2490,6 @@ header,
 .nous_trouver,
 .contact-section {
     --focus-ring: #FFD074;
-}
-
-.soins .flex a:hover {
-    color: #fff;
-}
-
-.soins .flex a {
-    display: block;
-    padding-block: 14px;
-    margin-block: -14px;
 }
 
 .telephone a {
@@ -2485,10 +2639,6 @@ header,
     .review-card {
         flex-basis: calc((100% - var(--review-gap)) / 2);
     }
-
-    .soins .flex {
-        padding-block: 1.75rem;
-    }
 }
 
 .philo_container small,
@@ -2610,134 +2760,6 @@ footer p {
     .faq-item p {
         margin-top: -15px;
     }
-
-    .soins img.soins_img_landscape {
-        aspect-ratio: 1.618 / 1;
-    }
-
-    .soins_img_massage {
-        object-position: 50% 0;
-    }
-}
-
-#soins_header {
-    background-color: #2D2D2D;
-}
-
-.soins .flex h3 {
-    font-weight: 300;
-    letter-spacing: normal;
-    color: #E8D5A3;
-}
-
-.soins .flex p {
-    font-weight: 300;
-}
-
-.soins .flex h3 {
-    font-size: 1.5rem;
-}
-
-@media (min-width: 768px) and (max-width: 1099px) {
-    .soins .flex h3 {
-        font-size: 1.75rem;
-    }
-}
-
-@media (min-width: 1100px) {
-    .soins .flex h3 {
-        font-size: 2rem;
-    }
-
-    #soins_header {
-        padding-top: 70px;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1099px) {
-    .soins {
-        min-height: 19.25rem;
-    }
-}
-
-.soins_img_massage {
-    object-position: 0 0;
-}
-
-@media (max-width: 767px) {
-    .soins img.soins_img_landscape {
-        height: auto;
-        aspect-ratio: 1.618 / 1;
-    }
-
-    .soins .flex {
-        padding-inline: 1.5rem;
-    }
-}
-
-.soins .flex a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    align-self: flex-start;
-    width: fit-content;
-    min-height: 48px;
-    box-sizing: border-box;
-    margin-block: 0;
-    padding: 0.875rem 1.4rem;
-    border: 1px solid #FFFFFF;
-    border-radius: 4px;
-    background-color: #FFFFFF;
-    color: #2C2822;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.soins .flex a::after {
-    content: "→";
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.soins .flex a:hover,
-.soins .flex a:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-    color: #2C2822;
-}
-
-.soins .flex a:hover::after,
-.soins .flex a:focus-visible::after {
-    transform: translateX(4px);
-}
-
-.soins .flex a:active {
-    transform: translateY(1px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .soins .flex a,
-    .soins .flex a::after {
-        transition: none;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1099px) {
-    .soins {
-        min-height: 21.2rem;
-    }
-}
-
-#soins_header {
-    scroll-margin-top: 63px;
-}
-
-#soins_header {
-    background-color: #2D2D2D;
-    background-image: linear-gradient(rgba(19, 10, 5, 0.68), rgba(19, 10, 5, 0.68)), url("asset/soins-header.jpg");
-    background-size: cover;
-    background-position: center 58%;
 }
 
 .formation-hero {
@@ -3528,29 +3550,6 @@ footer p {
     background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 
-.soins img[src*="service-massage"] {
-    filter: sepia(0.28) saturate(1.1) brightness(0.98) contrast(1.03);
-}
-
-.soins img[src*="service-head-spa"] {
-    filter: hue-rotate(14deg) saturate(0.4) sepia(0.45) brightness(1) contrast(1.05);
-}
-
-.soins img[src*="service-drainage"] {
-    filter: sepia(0.18) saturate(0.85) brightness(1.02);
-}
-
-.soins img[src*="service-soin-visage"] {
-    filter: sepia(0.2) saturate(0.82) hue-rotate(-6deg) brightness(1.01);
-}
-
-.soins .flex {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 90% 60% at 50% 115%, rgba(0, 0, 0, 0.14), transparent 70%);
-    background-size: 240px 240px, 100% 100%;
-    background-repeat: repeat, no-repeat;
-}
-
 footer {
     height: auto;
     padding: 4.236rem 1.5rem 2.618rem;
@@ -3838,127 +3837,6 @@ footer .social-icons a {
     scroll-margin-top: 63px;
 }
 
-.soins img[src*="service-massage"] {
-    filter: sepia(0.42) saturate(1.2) brightness(0.98) contrast(1.03);
-}
-
-.soins img[src*="service-head-spa"] {
-    filter: hue-rotate(24deg) saturate(0.45) sepia(0.62) brightness(1) contrast(1.05);
-}
-
-.soins img[src*="service-drainage"] {
-    filter: sepia(0.34) saturate(1) brightness(1.02);
-}
-
-.soins img[src*="service-soin-visage"] {
-    filter: sepia(0.34) saturate(0.92) hue-rotate(-4deg) brightness(1.01);
-}
-
-#soins_header {
-    padding-bottom: 4.236rem;
-}
-
-#soins_header {
-    background-color: #fff;
-    background-image: none;
-}
-
-#soins_header .section_label {
-    color: var(--gold-on-light);
-}
-
-#soins_header .section_title {
-    color: #000;
-}
-
-#soins_header .section_title span,
-#soins_header .section_title i {
-    color: var(--gold-numeral-on-light);
-}
-
-#soins_header .section_label,
-#soins_header .section_title {
-    width: auto;
-    margin-inline: auto;
-    text-align: center;
-}
-
-#soins_header {
-    background-color: #f9f5ec;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #fbf8f1 0%, #f6f1e7 100%);
-    background-size: 240px 240px, 100% 100%;
-    background-repeat: repeat, no-repeat;
-}
-
-#soins_header .section_label {
-    color: #7F5E10;
-}
-
-#soins_header {
-    background-color: var(--card-color-primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 90% 60% at 50% 115%, rgba(0, 0, 0, 0.14), transparent 70%);
-    background-size: 240px 240px, 100% 100%;
-    background-repeat: repeat, no-repeat;
-}
-
-#soins_header .section_label {
-    color: #E8D5A3;
-}
-
-#soins_header .section_title {
-    color: #fff;
-}
-
-#soins_header .section_title span,
-#soins_header .section_title i {
-    color: #E8D5A3;
-}
-
-@media (min-width: 768px) {
-    #soins_header .section_label,
-    #soins_header .section_title {
-        width: min(1112px, 100% - 3rem);
-        margin-inline: auto;
-        text-align: left;
-    }
-
-    #soins_header {
-        position: relative;
-    }
-
-    #soins_header::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: max(1.5rem, calc((100% - 1112px) / 2));
-        width: clamp(200px, 22vw, 300px);
-        aspect-ratio: 1.19 / 1;
-        background-color: #E8D5A3;
-        opacity: 0.3;
-        -webkit-mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
-        mask: url("asset/BE CHILL illu.png") 42% 15% / 161% auto no-repeat;
-        transform: translateY(-50%);
-        pointer-events: none;
-    }
-}
-
-#soins_header,
-.soins .flex {
-    background-color: #5B392D;
-}
-
-#soins_header,
-.soins .flex {
-    background-color: var(--card-color-primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 208, 116, 0.07), transparent 70%),
-        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0, 0, 0, 0.1), transparent 70%);
-    background-size: 240px 240px, 100% 100%, 100% 100%;
-    background-repeat: repeat, no-repeat, no-repeat;
-}
-
 .formation-hero .hero-credentials {
     display: flex;
     flex-wrap: nowrap;
@@ -4039,32 +3917,6 @@ footer .social-icons a {
     content: none;
 }
 
-#soins_header {
-    border-bottom: 1px solid rgba(232, 213, 163, 0.35);
-}
-
-@media (min-width: 768px) {
-    #soins_header::after {
-        right: calc(max(1.5rem, (100% - 1112px) / 2) + 9rem);
-    }
-}
-
-.soins img,
-.soins img[src*="service-massage"],
-.soins img[src*="service-head-spa"],
-.soins img[src*="service-drainage"],
-.soins img[src*="service-soin-visage"] {
-    filter: none;
-}
-
-.soins img[src*="service-soin-visage"] {
-    object-position: 50% 8%;
-}
-
-.soins .flex a::after {
-    content: none;
-}
-
 .formation-hero .hero-lead {
     margin-bottom: 0;
 }
@@ -4088,102 +3940,6 @@ footer .social-icons a {
     .formation-hero {
         padding-block: 4.236rem;
     }
-}
-
-.soins .flex h3,
-.soins .flex p,
-.soins .flex a {
-    margin-left: 0;
-}
-
-.soins .flex h3 {
-    padding: 0 0 1rem;
-    margin-bottom: 0;
-}
-
-.soins .flex p {
-    max-width: 31rem;
-    padding: 0;
-    margin-top: 0;
-    margin-bottom: 1.618rem;
-}
-
-@media (min-width: 768px) {
-    .soins img,
-    .soins .flex {
-        flex: 0 0 50%;
-        width: 50%;
-        min-width: 0;
-        box-sizing: border-box;
-    }
-
-    .soins .flex {
-        padding-inline: 3.75rem max(3.75rem, calc(50% - 556px));
-    }
-
-    .soins.flex_reverse .flex {
-        padding-inline: max(3.75rem, calc(50% - 556px)) 3.75rem;
-    }
-}
-
-@media (max-width: 767px) {
-    .soins .flex p {
-        font-size: 1rem;
-        margin-bottom: 1.5rem;
-    }
-}
-
-#soins_header {
-    border-bottom: 0;
-}
-
-#soins_header {
-    background-color: #faf8f3;
-    background-image: none;
-}
-
-#soins_header .section_label {
-    color: #7F5E10;
-}
-
-#soins_header .section_title {
-    color: #4A241D;
-}
-
-#soins_header .section_title span,
-#soins_header .section_title i {
-    color: var(--gold-numeral-on-light);
-}
-
-#soins_header::after {
-    background-color: #C9A84C;
-    opacity: 0.4;
-}
-
-.soins .flex {
-    background-color: #fff;
-    background-image: none;
-}
-
-.soins .flex h3 {
-    color: #4A241D;
-}
-
-.soins .flex p {
-    color: #5E4F44;
-}
-
-.soins .flex a {
-    background-color: #4A241D;
-    border-color: #4A241D;
-    color: #fff;
-}
-
-.soins .flex a:hover,
-.soins .flex a:focus-visible {
-    background-color: #FFD074;
-    border-color: #FFD074;
-    color: #4A241D;
 }
 
 .formation_band_bio,
@@ -4283,38 +4039,6 @@ footer .social-icons a {
 
 .faq-list {
     border: 1px solid rgba(44, 40, 34, 0.1);
-}
-
-@media (min-width: 768px) {
-    .soins .flex,
-    .soins.flex_reverse .flex {
-        padding-inline: max(2.618rem, calc(25% - 15.5rem));
-    }
-
-    .soins .flex::before,
-    .soins .flex::after {
-        flex-grow: 1;
-    }
-
-    .soins .flex h3 {
-        text-wrap: balance;
-    }
-}
-
-.soins {
-    background-color: #fff;
-}
-
-@media (min-width: 768px) and (max-width: 1099px) {
-    .soins_container {
-        display: grid;
-        grid-template-columns: 100%;
-        grid-template-rows: auto repeat(4, 1fr);
-    }
-
-    .soins_container > div:not(.soins_header) {
-        display: contents;
-    }
 }
 
 @media (min-width: 768px) and (max-width: 999px) {
@@ -4689,10 +4413,6 @@ footer .social-icons a {
 
 .contact-form button {
     align-self: flex-start;
-}
-
-.soins img {
-    box-shadow: none;
 }
 
 @media (min-width: 768px) {
@@ -5322,19 +5042,6 @@ footer {
     scroll-margin-top: 63px;
 }
 
-#soins_header::after {
-    content: none;
-}
-
-.amp {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-}
-
-.amp {
-    font-weight: 300;
-}
-
 @media (min-width: 1100px) {
     .review-card {
         flex-basis: calc((100% - 2 * var(--review-gap)) / 2.5);
@@ -5361,14 +5068,6 @@ footer {
     .review-card p {
         font-size: 1.5rem;
     }
-}
-
-#soins_header {
-    padding-block: 1.618rem;
-}
-
-#soins_header {
-    padding-block: 2.618rem;
 }
 
 .footer_logo {
@@ -5532,19 +5231,6 @@ footer .social-icons a.social-book:focus-visible img {
 
 .formation-hero {
     background-image: linear-gradient(rgba(19, 10, 5, 0.7), rgba(19, 10, 5, 0.7)), url("asset/savoir-faire-huile.jpg");
-}
-
-.amp {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-}
-
-.amp {
-    font-style: italic;
-}
-
-.amp {
-    font-family: 'DM Sans', sans-serif;
 }
 
 .formation-hero {
@@ -5745,22 +5431,9 @@ small.section_label,
     }
 }
 
-@media (min-width: 768px) {
-    #soins_header {
-        padding-left: max(2.618rem, calc(25% - 15.5rem));
-    }
-}
-
 #programme li span:not(.programme_num),
 .reviews .review-card p {
     font-weight: 300;
-}
-
-@media (min-width: 768px) {
-    #soins_header .section_label,
-    #soins_header .section_title {
-        margin-left: 0;
-    }
 }
 
 .logo_typo,
