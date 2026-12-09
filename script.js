@@ -222,9 +222,30 @@ const toTop = document.getElementById("toTop");
 if (toTop) {
     let ticking = false;
 
+    // On phones the button would cover text and controls, so it only shows while the visitor scrolls up, then fades after a moment
+    const phoneToTop = window.matchMedia("(max-width: 767px)");
+    let lastScrollY = window.scrollY;
+    let hideTimer = 0;
+
+    function hideToTop() {
+        clearTimeout(hideTimer);
+        toTop.classList.remove("is-visible");
+    }
+
     function updateToTop() {
         ticking = false;
-        toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+        const y = window.scrollY;
+        const past = y > window.innerHeight * 0.8;
+        if (!phoneToTop.matches) {
+            toTop.classList.toggle("is-visible", past);
+        } else if (!past || y > lastScrollY) {
+            hideToTop();
+        } else if (y < lastScrollY - 2) {
+            toTop.classList.add("is-visible");
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(hideToTop, 2200);
+        }
+        lastScrollY = y;
     }
 
     window.addEventListener("scroll", () => {
