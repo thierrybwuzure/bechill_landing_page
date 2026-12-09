@@ -1226,16 +1226,37 @@ body #top.hero-container .cta1:not(:hover) {
 .soins .flex a {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     align-self: flex-start;
     width: fit-content;
-    min-height: 48px;
+    min-height: 44px;
     box-sizing: border-box;
-    margin-block: 0;
-    padding: 0.875rem 1.4rem;
-    border: 1px solid #FFFFFF;
-    font-weight: 500;
-    margin-left: 0;
+    /* The tap area is 44px tall; the equal negative margins keep the text where a 15px line would sit. */
+    margin: -0.9rem 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4A2E22;
+}
+
+.soins .flex a::after {
+    content: "\2192";
+    content: "\2192" / "";
+}
+
+.soins .flex a:hover,
+.soins .flex a:focus-visible {
+    color: #2C2822;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
 }
 
 .soins .flex a:active {
@@ -3850,7 +3871,6 @@ header,
     transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-body .soins .flex a,
 body .formation-hero .hero-button,
 body .nous_trouver .btn.cta,
 body .info-localisation .btn,
@@ -3861,17 +3881,16 @@ body header .contact-btn {
 }
 
 /* Final button colour; !important beats the older, more specific button rules. */
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
+html body :is(.hero-container .cta1, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):not(:hover) {
     background-color: #4A2E22 !important;
     border-color: #4A2E22 !important;
 }
 
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):hover {
+html body :is(.hero-container .cta1, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button, header .contact-btn):hover {
     border-color: #4A2E22 !important;
     color: #4A2E22 !important;
 }
 
-body .soins .flex a,
 body .formation-hero .hero-button,
 body .nous_trouver .btn.cta,
 body .info-localisation .btn,
@@ -3882,7 +3901,6 @@ body #top.hero-container .cta1 {
     letter-spacing: 0.06em;
 }
 
-body .soins .flex a:hover,
 body .formation-hero .hero-button:hover,
 body .nous_trouver .btn.cta:hover,
 body .info-localisation .btn:hover,
@@ -3892,7 +3910,7 @@ body #top.hero-container .cta1:hover {
     -webkit-text-stroke: 0.35px currentColor;
 }
 
-html body :is(.hero-container .cta1, .soins .flex a, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
+html body :is(.hero-container .cta1, .formation-hero .hero-button, .nous_trouver .btn.cta, .contact-form button):hover {
     box-shadow: inset 0 0 0 1px #4A2E22 !important;
 }
 
@@ -3968,21 +3986,18 @@ h2.section_title {
     line-height: 1.15;
 }
 
-.soins .flex a,
 .nous_trouver .btn.cta,
 .contact-form button,
 .formation-hero .hero-button {
     font-size: 1rem;
 }
 
-.soins .flex a:focus-visible:not(:hover),
 .formation-hero .hero-button:focus-visible:not(:hover),
 .nous_trouver .btn.cta:focus-visible:not(:hover),
 .contact-section .contact-form button:focus-visible:not(:hover) {
     box-shadow: none;
 }
 
-.soins .flex a:focus-visible:not(:hover),
 .formation-hero .hero-button:focus-visible:not(:hover),
 .nous_trouver .btn.cta:focus-visible:not(:hover),
 .info-localisation .btn:focus-visible:not(:hover),
@@ -3990,7 +4005,6 @@ h2.section_title {
     color: var(--white-color-primary);
 }
 
-body .soins .flex a:not(:hover),
 body .nous_trouver .btn.cta:not(:hover),
 body .info-localisation .btn:not(:hover),
 body .contact-section .contact-form button:not(:hover) {
