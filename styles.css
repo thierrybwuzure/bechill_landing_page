@@ -1083,7 +1083,7 @@ body #top.hero-container .cta1:not(:hover) {
     .philo_container p {
         font-size: 1.1rem;
         width: min(100%, 34rem);
-        text-align: left;
+        text-align: center;
         line-height: 1.65;
     }
 }
