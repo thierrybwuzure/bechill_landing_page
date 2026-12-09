@@ -3197,6 +3197,11 @@ body .reviews .review-card span {
     .reviews .reviews_label {
         padding-top: 0;
     }
+
+    /* The strip keeps one fixed height (no layout shift while it scrolls); the stars sit closer to it. */
+    .reviews_rating {
+        margin-top: 0.618rem;
+    }
 }
 
 @media (min-width: 768px) {
