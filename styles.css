@@ -2694,6 +2694,17 @@ body .formation-hero .hero-button:not(:hover) {
     }
 }
 
+@media (max-width: 767px) {
+    .faq-item summary {
+        padding-inline: 1.25rem;
+        gap: 0.5rem;
+    }
+
+    .faq-item p {
+        padding-inline: 1.25rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .faq-item summary span:last-child,
     .faq-item[open] p {
