@@ -2944,6 +2944,7 @@ body .nous_trouver .horaires .horaires_note {
     .nous_map {
         width: calc(100% - 48px);
         height: 260px;
+        margin-bottom: 0;
     }
 }
 
@@ -3190,6 +3191,11 @@ body .reviews .review-card span {
     .review-card p::before,
     .review-card p::after {
         font-size: 3rem;
+    }
+
+    /* The label already sits one section padding under the map: no extra padding on phones. */
+    .reviews .reviews_label {
+        padding-top: 0;
     }
 }
 
