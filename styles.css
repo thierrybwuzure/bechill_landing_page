@@ -3334,6 +3334,12 @@ body .contact-section .contact-form input:focus {
     min-height: 15.3rem;
 }
 
+@media (max-width: 767px) {
+    .contact-form textarea {
+        min-height: 10rem;
+    }
+}
+
 .contact-form textarea::placeholder {
     color: #6b6258;
     opacity: 1;
