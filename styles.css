@@ -2333,13 +2333,25 @@ body .formation-hero .hero-button:not(:hover) {
     }
 }
 
+/* The third tile holds the longest label ("Satisfaction") and gets a wider column. */
+@media (max-width: 767px) {
+    .certificate_stats {
+        grid-template-columns: 1fr 1fr 1.2fr;
+        gap: 0.382rem;
+    }
+
+    .certificate_stats li {
+        padding-inline: 0;
+    }
+}
+
 @media (max-width: 359px) {
     .formation_certificate {
         padding-inline: 0.5rem;
     }
 
     .certificate_stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
         gap: 0.3rem;
     }
 
