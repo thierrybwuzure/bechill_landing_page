@@ -1231,16 +1231,16 @@ body #top.hero-container .cta1:not(:hover) {
     width: fit-content;
     min-height: 44px;
     box-sizing: border-box;
-    /* The tap area is 44px tall; the equal negative margins keep the text where a 15px line would sit. */
-    margin: -0.9rem 0;
+    /* The tap area is 44px tall; the equal negative margins keep the text where a 17px line would sit. */
+    margin: -0.8rem 0;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 400;
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1.25;
     letter-spacing: 0.1em;
     text-transform: uppercase;
